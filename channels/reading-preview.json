@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "repository": "hilt21/project-router",
-  "version": "v0.3.0-rc.2",
-  "commit_sha": "38fc1213b3551f4abfe60c24754504e6e05549ba",
+  "version": "v0.3.0",
+  "commit_sha": "9333a7b3de71099292b474c79cd32c9d07017c06",
   "routes": {
     "interactive-reading": "routes/interactive-reading.md"
   },
-  "created_at": "2026-10-30T09:49:27.103862+00:00",
+  "created_at": "2026-11-29T11:28:23.439443+00:00",
   "maturity": "preview",
   "verification": {
     "static": "passed",
@@ -14,17 +14,15 @@
     "work_compaction": "not-run",
     "private_repository": "not-run",
     "github_ci": "passed",
-    "bootstrap_dependency_regression": "passed",
-    "legacy_route_regression": "passed-static",
+    "deterministic_routing": "passed",
+    "unit_tests": "passed",
     "host_mode_transition": "not-run",
     "site_write": "not-run"
   },
-  "scope": "Isolated companion-reading preview with bootstrap dependency validation; no stable or academic-preview promotion.",
+  "scope": "Formal v0.3.0 publication of the interactive-reading expression handoff through its existing project-specific reading-preview channel. Global stable and academic preview are outside the release. Work host maturity remains preview until end-to-end acceptance.",
   "evidence": {
-    "source_ci": "https://github.com/hilt21/project-router/actions/runs/41036067583",
-    "change_pr": "https://github.com/hilt21/project-router/pull/14",
-    "tests": "tests/test_bootstraps.py",
-    "local_tests": "119 unit tests; 60 deterministic routing cases",
-    "legacy_comparison": "Missing reading-preview: old validate passed, new validate blocked"
+    "source_ci": "https://github.com/hilt21/project-router/actions/runs/46257297289",
+    "change_pr": "https://github.com/hilt21/project-router/pull/20",
+    "qa_plan": "docs/qa/reading-expression-handoff.md"
   }
 }
