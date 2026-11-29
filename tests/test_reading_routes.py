@@ -32,6 +32,18 @@ class ReadingRouteTests(unittest.TestCase):
                 self.assertNotIn("workflows/academic-state.md", paths)
                 self.assertLess(len(core.packet(ROOT, result).encode()), 40000)
 
+    def test_expression_handoff_is_present_without_crossing_mode_boundaries(self):
+        read_packet = core.packet(ROOT, self.plan("read"))
+        curate_packet = core.packet(ROOT, self.plan("curate", "先给草稿"))
+        for packet in (read_packet, curate_packet):
+            self.assertIn("Expression Record", packet)
+            self.assertIn("expression_id", packet)
+        self.assertIn("## 记录表达件", read_packet)
+        self.assertNotIn("## 逐项验收", read_packet)
+        self.assertIn("## 逐项盘点表达件", curate_packet)
+        self.assertIn("## 逐项验收", curate_packet)
+        self.assertNotIn("## 记录表达件", curate_packet)
+
     def test_site_tools_are_optional_for_drafts_and_never_grant_actions(self):
         draft = self.plan("curate", "先给草稿")
         self.assertEqual(draft["status"], "ready")

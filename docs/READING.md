@@ -67,3 +67,9 @@ site-read、site-write、site-deploy、browser-inspect 为宿主能力声明：�
 本次实际检查结果与未测范围见 [验证记录](qa/reading-workflows.md)。
 
 404 反馈修复与 stable 资格评估见 [独立预览发布检查](qa/reading-preview-release.md)。
+
+## 表达件的交接与验收
+
+read 在生成图、表、卡片、代码和交互时登记 Expression Records。curate 按章节逐项定位、恢复并验收；即使两张图讲的是同一主题，也按它们各自回答的问题核对。发布时同时交付可点开的对照清单和证据缺口。
+
+[合成回归用例](qa/reading-expression-handoff.md) 验证原图漏项、静态控件误报和发布后的逐项回读。执行包检查只证明规则已载入，真实 Work 结果须单独记录。
