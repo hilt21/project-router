@@ -1,15 +1,17 @@
 """Resolve portable design packages using the consumer's project configuration."""
 from __future__ import annotations
 
-import hashlib
 import itertools
 import json
 import re
 import unicodedata
 from typing import NamedTuple
 
-from .repository import DIGEST, ID, SHA, RouterError, config, git_identity, load_json, safe_path, strings
-from .routing import route_config
+from .repository import (
+    DIGEST, ID, SHA, RouterError, config, file_digests, git_identity, load_json, safe_path,
+    sha256_hex as digest, strings,
+)
+from .routing import load_route
 
 PACKAGE = "skills/design-library"
 INDEX = f"{PACKAGE}/index.json"
@@ -19,10 +21,6 @@ ADAPTER = "design-library"
 
 def alias_key(value):
     return unicodedata.normalize("NFKC", value).strip().casefold()
-
-
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def files_digest(files):
@@ -62,63 +60,71 @@ class DesignIndex(NamedTuple):
     bindings: dict
 
 
+def _legacy_entries(index):
+    entries = {}
+    # Support the first published import while its consumer migrates.
+    for eid, old in index["entries"].items():
+        prefix = f"entries/{eid}/"
+        files = {path.removeprefix(prefix): value for path, value in old["files"].items()}
+        entries[eid] = {**old, "entry": old["entry"].removeprefix(prefix),
+                        "required": [p.removeprefix(prefix) for p in old["dependencies"]],
+                        "resources": {}, "files": files, "content_sha256": files_digest(files),
+                        "base": f"{PACKAGE}/entries/{eid}"}
+    return entries
+
+
+def _snapshot_entries(root, index):
+    entries = {}
+    snapshot = index.get("snapshot")
+    if (not isinstance(snapshot, str) or not re.fullmatch(r"snapshots/[0-9a-f]{40}-[0-9a-f]{12}", snapshot)
+            or not snapshot.startswith(f"snapshots/{index['commit_sha']}-")):
+        raise RouterError("Invalid snapshot path")
+    base = f"{PACKAGE}/{snapshot}"
+    expected = index.get("files")
+    if not isinstance(expected, dict):
+        raise RouterError("Missing snapshot file inventory")
+    if file_digests(root, base) != expected:
+        raise RouterError("Design snapshot file drift")
+    for eid in strings(index, "entries", True):
+        if not ID.fullmatch(eid):
+            raise RouterError("Invalid design entry ID")
+        entry = load_json(root, f"{base}/manifests/{eid}.json")
+        entries[eid] = {**entry, "base": f"{base}/entries/{eid}"}
+    return entries
+
+
+def _check_manifest(root, eid, entry, capabilities):
+    if entry.get("id") != eid or not ID.fullmatch(eid):
+        raise RouterError("Design manifest identity mismatch")
+    if not strings(entry, "stages", True):
+        raise RouterError("Design entry needs stages")
+    if set(strings(entry, "required_capabilities", True)) - set(capabilities):
+        raise RouterError(f"Unknown design capability: {eid}")
+    files = entry["files"]
+    if not isinstance(files, dict) or not isinstance(entry["resources"], dict):
+        raise RouterError(f"Invalid design resource inventory: {eid}")
+    paths = [entry["entry"], *strings(entry, "required", True), *entry["resources"]]
+    if len(paths) != len(set(paths)) or set(paths) != set(files) or entry["content_sha256"] != files_digest(files):
+        raise RouterError(f"Invalid design file declaration: {eid}")
+    for path, expected in files.items():
+        file = safe_path(root, f"{entry['base']}/{path}")
+        if not isinstance(expected, str) or not DIGEST.fullmatch(expected) or digest(file.read_bytes()) != expected:
+            raise RouterError(f"Design file digest mismatch: {eid}/{path}")
+
+
 def read_index(root, cfg) -> DesignIndex:
     consumer = bindings(root, cfg)
     index = load_json(root, INDEX)
     if (index.get("schema_version") not in {1, 2} or index.get("repository") != consumer["repository"]
             or not SHA.fullmatch(str(index.get("commit_sha", "")))):
         raise RouterError("Invalid Design Library index")
-    entries = {}
     if index["schema_version"] == 1:
-        # Support the first published import while its consumer migrates.
-        for eid, old in index["entries"].items():
-            prefix = f"entries/{eid}/"
-            files = {path.removeprefix(prefix): value for path, value in old["files"].items()}
-            entries[eid] = {**old, "entry": old["entry"].removeprefix(prefix),
-                            "required": [p.removeprefix(prefix) for p in old["dependencies"]],
-                            "resources": {}, "files": files, "content_sha256": files_digest(files),
-                            "base": f"{PACKAGE}/entries/{eid}"}
+        entries = _legacy_entries(index)
     else:
-        snapshot = index.get("snapshot")
-        if (not isinstance(snapshot, str) or not re.fullmatch(r"snapshots/[0-9a-f]{40}-[0-9a-f]{12}", snapshot)
-                or not snapshot.startswith(f"snapshots/{index['commit_sha']}-")):
-            raise RouterError("Invalid snapshot path")
-        base = f"{PACKAGE}/{snapshot}"
-        expected = index.get("files")
-        if not isinstance(expected, dict):
-            raise RouterError("Missing snapshot file inventory")
-        actual = {}
-        folder = safe_path(root, base)
-        for path in folder.rglob("*"):
-            rel = path.relative_to(folder).as_posix()
-            safe_path(root, f"{base}/{rel}")
-            if path.is_file():
-                actual[rel] = digest(path.read_bytes())
-        if actual != expected:
-            raise RouterError("Design snapshot file drift")
-        for eid in strings(index, "entries", True):
-            if not ID.fullmatch(eid):
-                raise RouterError("Invalid design entry ID")
-            entry = load_json(root, f"{base}/manifests/{eid}.json")
-            entries[eid] = {**entry, "base": f"{base}/entries/{eid}"}
+        entries = _snapshot_entries(root, index)
     aliases = {}
     for eid, entry in entries.items():
-        if entry.get("id") != eid or not ID.fullmatch(eid):
-            raise RouterError("Design manifest identity mismatch")
-        if not strings(entry, "stages", True):
-            raise RouterError("Design entry needs stages")
-        if set(strings(entry, "required_capabilities", True)) - set(cfg["capabilities"]):
-            raise RouterError(f"Unknown design capability: {eid}")
-        paths = [entry["entry"], *strings(entry, "required", True), *entry["resources"]]
-        files = entry["files"]
-        if not isinstance(files, dict) or not isinstance(entry["resources"], dict):
-            raise RouterError(f"Invalid design resource inventory: {eid}")
-        if len(paths) != len(set(paths)) or set(paths) != set(files) or entry["content_sha256"] != files_digest(files):
-            raise RouterError(f"Invalid design file declaration: {eid}")
-        for path, expected in files.items():
-            file = safe_path(root, f"{entry['base']}/{path}")
-            if not isinstance(expected, str) or not DIGEST.fullmatch(expected) or digest(file.read_bytes()) != expected:
-                raise RouterError(f"Design file digest mismatch: {eid}/{path}")
+        _check_manifest(root, eid, entry, cfg["capabilities"])
         for alias in [eid, *strings(entry, "aliases", True)]:
             key = alias_key(alias)
             if not key or key in aliases:
@@ -204,7 +210,7 @@ def validate_receipt(data, root, artifact_root=None):
     if root is None:
         raise RouterError("Design receipts need the corresponding router snapshot root")
     cfg = config(root)
-    if data["mode"] not in route_config(root, data["project_id"])["modes"]:
+    if data["mode"] not in load_route(root, data["project_id"], cfg)["modes"]:
         raise RouterError("Design receipt has an unsupported mode")
     requests, resources = [], []
     index = read_index(root, cfg)

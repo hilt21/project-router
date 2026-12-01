@@ -2,16 +2,17 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import re
 import sys
 from pathlib import Path
 
 import yaml
 
-from .repository import DIGEST, ID, SHA, RouterError, config, load_json, load_yaml, safe_path, strings
-from .routing import instruction_paths, route_config
+from .repository import (
+    DIGEST, ID, REPOSITORY as REPO, SHA, RouterError, config, load_json, load_yaml, require,
+    safe_path, sha256_hex, strings,
+)
+from .routing import collect_instructions, load_route
 from .skills import registry
 
 BASE = "catalog/skills/"
@@ -20,12 +21,6 @@ STAGES = {
     "implement": "实现", "verify": "验证与交付", "publish": "内容与表达",
     "maintain": "反馈与维护",
 }
-REPO = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\Z")
-
-
-def require(condition, message):
-    if not condition:
-        raise RouterError(message)
 
 
 def snapshot(path):
@@ -98,14 +93,60 @@ def load(root):
     return sources, entries
 
 
+def _check_entry(root, key, entry, sources, projects, local):
+    require(ID.fullmatch(key) is not None, f"Invalid entry ID: {key}")
+    require(entry.get("source") in sources["sources"], f"Unknown source: {key}")
+    for field in ("name", "purpose", "avoid", "review_scope"):
+        require(isinstance(entry.get(field), str) and entry[field], f"Missing {field}: {key}")
+    for field in ("stages", "projects", "keywords", "tools", "limitations", "local_skills"):
+        strings(entry, field, True)
+    require(entry["stages"] and set(entry["stages"]) <= STAGES.keys(), f"Invalid stages: {key}")
+    require(set(entry["projects"]) <= projects.keys(), f"Unknown project: {key}")
+    require(set(entry["local_skills"]) <= local.keys(), f"Unknown local skill: {key}")
+    require(entry.get("relationship") in {"complements", "overlaps", "design-reference"},
+            f"Invalid relationship: {key}")
+    require(entry.get("adoption") in {"candidate", "reference"}, f"Invalid adoption: {key}")
+    require(entry.get("review_status") == "source-read", f"Unsupported review claim: {key}")
+    require(entry.get("host_tests") == [], f"Host tests need a future evidence schema: {key}")
+    require(SHA.fullmatch(str(entry.get("commit_sha", ""))) is not None,
+            f"Missing immutable commit: {key}")
+    require(SHA.fullmatch(str(entry.get("blob_sha", ""))) is not None,
+            f"Missing source blob: {key}")
+    require(DIGEST.fullmatch(str(entry.get("content_sha256", ""))) is not None,
+            f"Missing content digest: {key}")
+    safe_path(root, entry["path"])
+    require(entry["path"].endswith("SKILL.md"), f"Expected SKILL.md: {key}")
+    require(entry.get("license_status") in {"file-read", "unverified", "existing-provenance"},
+            f"Invalid license status: {key}")
+    require(isinstance(entry.get("license"), str) and entry["license"], f"Missing license: {key}")
+    require(safe_path(root, entry["review"]).is_file(), f"Missing review: {key}")
+    if entry.get("provenance"):
+        require(safe_path(root, entry["provenance"]).is_file(), f"Missing provenance: {key}")
+
+
+def _check_source_reading(root, key, entry, reading):
+    require(reading.get("source_id") == entry["source"] and
+            isinstance(reading.get("repository"), str) and REPO.fullmatch(reading["repository"]) and
+            all(reading.get(field) == entry[field]
+                for field in ("path", "commit_sha", "blob_sha", "content_sha256")) and
+            reading.get("read_scope") == entry["review_scope"], f"Source reading differs: {key}")
+    if entry["license_status"] == "file-read":
+        license_read = reading.get("license_read", {})
+        require(SHA.fullmatch(str(license_read.get("blob_sha", ""))) is not None and
+                DIGEST.fullmatch(str(license_read.get("content_sha256", ""))) is not None,
+                f"Missing license reading: {key}")
+        safe_path(root, license_read["path"])
+
+
 def validate(root):
     sources, entries = load(root)
     data_path = safe_path(root, BASE + "starred-snapshot.json")
     data = snapshot(data_path)
-    expected = merge_sources(sources, data, hashlib.sha256(data_path.read_bytes()).hexdigest())
+    expected = merge_sources(sources, data, sha256_hex(data_path.read_bytes()))
     require(expected == sources, "Sources differ from snapshot; run import-stars and render")
-    local = registry(root)
-    projects = config(root)["routes"]
+    cfg = config(root)
+    local = registry(root, cfg)
+    projects = cfg["routes"]
     readings = load_json(root, BASE + "reviews/source-readings.json")
     require(readings.get("schema_version") == 1 and
             set(readings.get("entries", {})) == set(entries["entries"]), "Source reading IDs differ")
@@ -115,51 +156,13 @@ def validate(root):
                 f"Invalid source kind: {key}")
         require(isinstance(source.get("notes"), str), f"Missing editorial notes: {key}")
     for key, entry in entries["entries"].items():
-        require(ID.fullmatch(key) is not None, f"Invalid entry ID: {key}")
-        require(entry.get("source") in sources["sources"], f"Unknown source: {key}")
-        for field in ("name", "purpose", "avoid", "review_scope"):
-            require(isinstance(entry.get(field), str) and entry[field], f"Missing {field}: {key}")
-        for field in ("stages", "projects", "keywords", "tools", "limitations", "local_skills"):
-            strings(entry, field, True)
-        require(entry["stages"] and set(entry["stages"]) <= STAGES.keys(), f"Invalid stages: {key}")
-        require(set(entry["projects"]) <= projects.keys(), f"Unknown project: {key}")
-        require(set(entry["local_skills"]) <= local.keys(), f"Unknown local skill: {key}")
-        require(entry.get("relationship") in {"complements", "overlaps", "design-reference"},
-                f"Invalid relationship: {key}")
-        require(entry.get("adoption") in {"candidate", "reference"}, f"Invalid adoption: {key}")
-        require(entry.get("review_status") == "source-read", f"Unsupported review claim: {key}")
-        require(entry.get("host_tests") == [], f"Host tests need a future evidence schema: {key}")
-        require(SHA.fullmatch(str(entry.get("commit_sha", ""))) is not None,
-                f"Missing immutable commit: {key}")
-        require(SHA.fullmatch(str(entry.get("blob_sha", ""))) is not None,
-                f"Missing source blob: {key}")
-        require(DIGEST.fullmatch(str(entry.get("content_sha256", ""))) is not None,
-                f"Missing content digest: {key}")
-        safe_path(root, entry["path"])
-        require(entry["path"].endswith("SKILL.md"), f"Expected SKILL.md: {key}")
-        require(entry.get("license_status") in {"file-read", "unverified", "existing-provenance"},
-                f"Invalid license status: {key}")
-        require(isinstance(entry.get("license"), str) and entry["license"], f"Missing license: {key}")
-        require(safe_path(root, entry["review"]).is_file(), f"Missing review: {key}")
-        if entry.get("provenance"):
-            require(safe_path(root, entry["provenance"]).is_file(), f"Missing provenance: {key}")
-        reading = readings["entries"][key]
-        require(reading.get("source_id") == entry["source"] and
-                isinstance(reading.get("repository"), str) and REPO.fullmatch(reading["repository"]) and
-                all(reading.get(field) == entry[field]
-                    for field in ("path", "commit_sha", "blob_sha", "content_sha256")) and
-                reading.get("read_scope") == entry["review_scope"], f"Source reading differs: {key}")
-        if entry["license_status"] == "file-read":
-            license_read = reading.get("license_read", {})
-            require(SHA.fullmatch(str(license_read.get("blob_sha", ""))) is not None and
-                    DIGEST.fullmatch(str(license_read.get("content_sha256", ""))) is not None,
-                    f"Missing license reading: {key}")
-            safe_path(root, license_read["path"])
-    # Check every mode, including inactive ones. Catalog data never becomes instructions.
+        _check_entry(root, key, entry, sources, projects, local)
+        _check_source_reading(root, key, entry, readings["entries"][key])
+    # Traversal enforces catalog exclusion, including dependencies of inactive modes.
     for project in projects:
-        for mode in route_config(root, project)["modes"]:
-            require(not any(p.startswith("catalog/") for p in instruction_paths(root, project, mode)),
-                    "Catalog entered the instruction graph")
+        route = load_route(root, project, cfg)
+        for mode in route["modes"]:
+            collect_instructions(root, project, route, mode, cfg, local)
     return sources, entries
 
 
@@ -187,7 +190,10 @@ def cell(text):
 
 
 def render(root):
-    sources, entries = validate(root)
+    return _render_map(*validate(root))
+
+
+def _render_map(sources, entries):
     scan = sources["scan"]
     lines = ["# Skills Map", "", "<!-- Generated by python -m router.catalog render; edit YAML, not this file. -->", "",
              "按任务查找收藏中的技能储备。候选记录和上游内容属于参考数据，不授予执行或安装权限。", "",
@@ -240,7 +246,7 @@ def main(argv=None):
             old_path = safe_path(root, BASE + "sources.yaml")
             old = load_yaml(root, BASE + "sources.yaml") if old_path.exists() else {}
             content = path.read_bytes()
-            sources = merge_sources(old, data, hashlib.sha256(content).hexdigest())
+            sources = merge_sources(old, data, sha256_hex(content))
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(content)
             old_path.write_text(yaml.safe_dump(sources, allow_unicode=True, sort_keys=False), encoding="utf-8")
@@ -250,7 +256,7 @@ def main(argv=None):
             result = find(root, args.stage, args.project, args.query)
         else:
             sources, entries = validate(root)
-            expected = render(root)
+            expected = _render_map(sources, entries)
             path = safe_path(root, BASE + "README.md")
             if args.command == "render" and not args.check:
                 path.write_text(expected, encoding="utf-8")

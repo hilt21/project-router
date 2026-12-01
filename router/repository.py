@@ -1,6 +1,7 @@
 """Read repository inputs and identify the source checkout."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -11,6 +12,7 @@ import yaml
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+REPOSITORY = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\Z")
 
 
 class RouterError(ValueError):
@@ -66,6 +68,21 @@ def read_text(root: Path, path: str) -> str:
     return file.read_text(encoding="utf-8")
 
 
+def sha256_hex(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def file_digests(root: Path, directory: str) -> dict[str, str]:
+    """Hash regular files by path relative to the checked directory."""
+    folder = safe_path(root, directory)
+    files = {}
+    for item in sorted(folder.rglob("*")):
+        safe_path(root, item.relative_to(root).as_posix())
+        if item.is_file():
+            files[item.relative_to(folder).as_posix()] = sha256_hex(item.read_bytes())
+    return files
+
+
 def parse_yaml(text: str, name: str) -> dict:
     try:
         data = yaml.load(text, Loader=UniqueLoader)
@@ -114,7 +131,7 @@ def config(root: Path) -> dict:
     data = load_yaml(root, "project-router.yaml")
     if data.get("schema_version") != 1:
         raise RouterError("Unsupported config schema")
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", data.get("repository", "")):
+    if not REPOSITORY.fullmatch(data.get("repository", "")):
         raise RouterError("Invalid repository")
     if not isinstance(data.get("routes"), dict) or not data["routes"]:
         raise RouterError("routes must be a nonempty mapping")

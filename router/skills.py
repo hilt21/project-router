@@ -1,10 +1,9 @@
 """Validate the active skill registry and its file inventory."""
 from __future__ import annotations
 
-import hashlib
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
-from .repository import ID, RouterError, config, document, load_json, load_yaml, safe_path, strings
+from .repository import ID, RouterError, config, document, file_digests, load_json, load_yaml, strings
 
 
 def registry(root: Path, cfg=None) -> dict:
@@ -37,13 +36,8 @@ def skill_lock(root: Path) -> dict:
 def _file_inventory(root: Path, skills: dict) -> dict:
     entries = {}
     for name, entry in sorted(skills.items()):
-        folder = safe_path(root, entry["path"]).parent
-        files = {}
-        for file in sorted(folder.rglob("*")):
-            relative = file.relative_to(root).as_posix()
-            safe_path(root, relative)
-            if file.is_file():
-                files[relative] = hashlib.sha256(file.read_bytes()).hexdigest()
+        folder = PurePosixPath(entry["path"]).parent.as_posix()
+        files = {f"{folder}/{path}": digest for path, digest in file_digests(root, folder).items()}
         entries[name] = {"path": entry["path"], "activation": entry["activation"], "files": files}
     return {"schema_version": 1, "skills": entries}
 

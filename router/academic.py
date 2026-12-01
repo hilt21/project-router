@@ -1,11 +1,11 @@
 """Read-only consistency checks for research records; never establish scientific truth."""
 from __future__ import annotations
 
-import hashlib
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
-from .repository import DIGEST, ID, SHA, RouterError, safe_path
+from .repository import DIGEST, ID, SHA, RouterError, require, safe_path, sha256_hex
 
 STAGES = {"scope", "literature", "math", "experiment", "write", "review", "submission"}
 CHECKS = {"coverage", "reference-existence", "claim-support", "mathematical-rigor",
@@ -19,11 +19,6 @@ CLAIM_CHECKS = {
     "interpretation": {"claim-support"},
 }
 STATUSES = {"passed", "failed", "unknown", "not-run", "not-applicable"}
-
-
-def require(condition, message):
-    if not condition:
-        raise RouterError(message)
 
 
 def mapping(value, name):
@@ -74,12 +69,15 @@ def binding_map(value, name):
     return value
 
 
-def check_records(passport_path: Path, research_root: Path, research_id: str,
-                  snapshot_sha: str, submission=False) -> dict:
-    """Validate explicit local files and surface stale checks without editing any record."""
-    require(isinstance(research_id, str) and ID.fullmatch(research_id), "Invalid research ID")
-    require(isinstance(snapshot_sha, str) and SHA.fullmatch(snapshot_sha), "Full workflow SHA required")
-    root = research_root.absolute()
+@dataclass
+class ClaimLedger:
+    artifact_id: str
+    coverage: dict
+    claims: dict
+    active: dict
+
+
+def _read_passport(passport_path, root, research_id):
     passport_path = passport_path.absolute()
     require(passport_path.is_relative_to(root), "Passport escapes research root")
     passport = read_object(safe_path(root, passport_path.relative_to(root).as_posix()))
@@ -92,10 +90,10 @@ def check_records(passport_path: Path, research_root: Path, research_id: str,
             "Invalid academic stage status")
     rows(passport.get("pending_decisions"), "pending_decisions")
     nonempty(passport.get("next_step"), "next_step")
-    issues = []
-    if passport["workflow_sha"] != snapshot_sha:
-        issues.append("workflow-snapshot-mismatch")
+    return passport
 
+
+def _inspect_artifacts(passport, root):
     artifacts = {}
     for entry in rows(passport.get("artifacts"), "artifacts"):
         entry = mapping(entry, "artifact")
@@ -105,13 +103,24 @@ def check_records(passport_path: Path, research_root: Path, research_id: str,
         require(isinstance(entry.get("sha256"), str) and DIGEST.fullmatch(entry["sha256"]), "Invalid artifact digest")
         path = safe_path(root, entry.get("path"))
         try:
-            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+            actual = sha256_hex(path.read_bytes())
         except OSError:
             actual = None
-        artifacts[artifact_id] = {**entry, "actual_sha256": actual, "current": actual == entry["sha256"]}
-        if actual != entry["sha256"]:
-            issues.append(f"artifact-stale-or-missing:{artifact_id}")
+        artifacts[artifact_id] = {**entry, "current": actual == entry["sha256"]}
+    return artifacts
 
+
+def _evidence_refs(value, label, artifacts):
+    refs = rows(value, label)
+    for ref in refs:
+        ref = mapping(ref, label)
+        require(isinstance(ref.get("artifact_id"), str) and ref["artifact_id"] in artifacts,
+                f"Unknown evidence artifact: {label}")
+        nonempty(ref.get("locator"), f"{label} locator")
+    return refs
+
+
+def _read_claims(passport, root, research_id, artifacts):
     claims_id = passport.get("claim_ledger")
     require(isinstance(claims_id, str) and claims_id in artifacts, "Unknown claim ledger artifact")
     claim_ledger = read_object(safe_path(root, artifacts[claims_id]["path"]))
@@ -120,15 +129,6 @@ def check_records(passport_path: Path, research_root: Path, research_id: str,
     require(coverage.get("semantic_extraction") in {"unknown", "human-attested"}, "Invalid semantic coverage label")
     candidates = rows(coverage.get("unregistered_candidates"), "unregistered_candidates")
     require(all(isinstance(x, str) and x.strip() for x in candidates), "Invalid unregistered candidate")
-
-    def evidence_refs(value, label):
-        refs = rows(value, label)
-        for ref in refs:
-            ref = mapping(ref, label)
-            require(isinstance(ref.get("artifact_id"), str) and ref["artifact_id"] in artifacts,
-                    f"Unknown evidence artifact: {label}")
-            nonempty(ref.get("locator"), f"{label} locator")
-        return refs
 
     claims = {}
     for claim in rows(claim_ledger.get("claims"), "claims"):
@@ -141,20 +141,39 @@ def check_records(passport_path: Path, research_root: Path, research_id: str,
         if claim.get("disposition") == "withdrawn":
             nonempty(claim.get("withdrawal_reason"), "withdrawal_reason")
         nonempty(claim.get("text"), "claim text")
-        evidence_refs([claim.get("manuscript")], "claim manuscript")
-        evidence_refs(claim.get("evidence"), "claim evidence")
+        _evidence_refs([claim.get("manuscript")], "claim manuscript", artifacts)
+        _evidence_refs(claim.get("evidence"), "claim evidence", artifacts)
         claims[claim_id] = claim
     active_claims = {key: claim for key, claim in claims.items() if claim.get("disposition", "active") == "active"}
+    return ClaimLedger(claims_id, coverage, claims, active_claims)
 
+
+def _check_pass_bindings(audit, current, ledger, evidence, bindings):
+    if audit["status"] not in {"passed", "not-applicable"}:
+        return
+    required_inputs = {ledger.artifact_id}
+    # Historical audits bind an earlier claim population. They remain
+    # stale records; new evidence must not retroactively alter their
+    # schema requirements. Current passes still bind every input.
+    if current and audit["status"] == "passed":
+        bound_claims = ledger.active.values()
+        if audit["check"] not in GLOBAL_CHECKS:
+            bound_claims = [ledger.claims[key] for key in audit["claim_ids"]]
+        for claim in bound_claims:
+            required_inputs.add(claim["manuscript"]["artifact_id"])
+            required_inputs.update(ref["artifact_id"] for ref in claim["evidence"])
+        required_inputs.update(ref["artifact_id"] for ref in evidence)
+    require(required_inputs <= set(bindings), "Audit omits required input bindings")
+
+
+def _read_audits(passport, root, research_id, ledger, artifacts):
     audit_pointer = mapping(passport.get("audit_ledger"), "audit_ledger")
     require(isinstance(audit_pointer.get("sha256"), str) and DIGEST.fullmatch(audit_pointer["sha256"]),
             "Invalid audit ledger digest")
     audit_path = safe_path(root, audit_pointer.get("path"))
     audit_ledger = read_object(audit_path)
     record_header(audit_ledger, research_id, "audit ledger")
-    audit_current = hashlib.sha256(audit_path.read_bytes()).hexdigest() == audit_pointer["sha256"]
-    if not audit_current:
-        issues.append("audit-ledger-stale")
+    audit_current = sha256_hex(audit_path.read_bytes()) == audit_pointer["sha256"]
     audits, superseded = {}, set()
     for audit in rows(audit_ledger.get("audits"), "audits"):
         audit = mapping(audit, "audit")
@@ -164,8 +183,8 @@ def check_records(passport_path: Path, research_root: Path, research_id: str,
         require(audit.get("status") in STATUSES, "Invalid audit status")
         require(audit.get("kind") in {"tool-readback", "artifact-check", "human-check", "self-report"}, "Invalid evidence kind")
         targets = identifiers(audit.get("claim_ids"), "audit claim_ids")
-        require(set(targets) <= set(claims), "Audit references an unknown claim")
-        evidence = evidence_refs(audit.get("evidence"), "audit evidence")
+        require(set(targets) <= ledger.claims.keys(), "Audit references an unknown claim")
+        evidence = _evidence_refs(audit.get("evidence"), "audit evidence", artifacts)
         nonempty(audit.get("reason"), "audit reason")
         findings = rows(audit.get("blocking_findings"), "blocking_findings")
         limitations = rows(audit.get("limitations"), "limitations")
@@ -180,69 +199,83 @@ def check_records(passport_path: Path, research_root: Path, research_id: str,
             require(audits[old]["check"] == audit["check"] and set(audits[old]["claim_ids"]) <= set(targets),
                     "Superseding audit must preserve check and claim scope")
             superseded.add(old)
-        if audit["status"] in {"passed", "not-applicable"}:
-            required_inputs = {claims_id}
-            # Historical audits bind an earlier claim population. They remain
-            # stale records; new evidence must not retroactively alter their
-            # schema requirements. Current passes still bind every input.
-            if current and audit["status"] == "passed":
-                bound_claims = list(active_claims.values()) if audit["check"] in GLOBAL_CHECKS else [claims[x] for x in targets]
-                for claim in bound_claims:
-                    required_inputs.add(claim["manuscript"]["artifact_id"])
-                    required_inputs.update(ref["artifact_id"] for ref in claim["evidence"])
-                required_inputs.update(ref["artifact_id"] for ref in evidence)
-            require(required_inputs <= set(bindings), "Audit omits required input bindings")
+        _check_pass_bindings(audit, current, ledger, evidence, bindings)
         if audit["status"] == "passed":
             require(audit["kind"] != "self-report" and bool(evidence), "Passing audit requires observable evidence")
             require(not findings, "Passing audit cannot retain blocking findings")
         audits[audit_id] = {**audit, "current": current}
+    return audits, superseded, audit_current
 
+
+def _submission_blockers(passport, ledger, relevant):
+    blockers = []
+    active_claims = ledger.active
+    if not active_claims:
+        blockers.append("empty-claim-registry")
+    if ledger.coverage["unregistered_candidates"]:
+        blockers.append("unregistered-claim-candidates")
+    if passport["pending_decisions"]:
+        blockers.append("pending-research-decisions")
+    for audit in relevant:
+        if audit["blocking_findings"] or audit["status"] in {"failed", "unknown", "not-run"}:
+            blockers.append(f"unresolved-audit:{audit['id']}")
+    for check in sorted(CHECKS):
+        applicable = [key for key, claim in active_claims.items()
+                      if check in GLOBAL_CHECKS or check in CLAIM_CHECKS[claim["kind"]]]
+        candidates_for_check = [a for a in relevant if a["check"] == check and a["current"]]
+        if not applicable and check not in GLOBAL_CHECKS:
+            if not any(a["status"] == "not-applicable" for a in candidates_for_check):
+                blockers.append(f"missing-not-applicable-record:{check}")
+            continue
+        if any(a["status"] == "not-applicable" for a in candidates_for_check):
+            blockers.append(f"not-applicable-conflicts-with-claims:{check}")
+        for claim_id in applicable:
+            if not active_claims[claim_id]["evidence"]:
+                blockers.append(f"claim-without-evidence:{claim_id}")
+            if not any(a["status"] == "passed" and (check in GLOBAL_CHECKS or claim_id in a["claim_ids"])
+                       for a in candidates_for_check):
+                blockers.append(f"missing-current-pass:{check}:{claim_id}")
+    return blockers
+
+
+def check_records(passport_path: Path, research_root: Path, research_id: str,
+                  snapshot_sha: str, submission=False) -> dict:
+    """Validate explicit local files and surface stale checks without editing any record."""
+    require(isinstance(research_id, str) and ID.fullmatch(research_id), "Invalid research ID")
+    require(isinstance(snapshot_sha, str) and SHA.fullmatch(snapshot_sha), "Full workflow SHA required")
+    root = research_root.absolute()
+    passport = _read_passport(passport_path, root, research_id)
+    artifacts = _inspect_artifacts(passport, root)
+    ledger = _read_claims(passport, root, research_id, artifacts)
+    audits, superseded, audit_current = _read_audits(passport, root, research_id, ledger, artifacts)
+
+    issues = []
+    if passport["workflow_sha"] != snapshot_sha:
+        issues.append("workflow-snapshot-mismatch")
+    issues.extend(f"artifact-stale-or-missing:{key}" for key, item in artifacts.items() if not item["current"])
+    if not audit_current:
+        issues.append("audit-ledger-stale")
     active = [audit for key, audit in audits.items() if key not in superseded]
     relevant = [a for a in active if a["check"] in GLOBAL_CHECKS or not a["claim_ids"]
-                or set(a["claim_ids"]) & set(active_claims)]
+                or set(a["claim_ids"]) & ledger.active.keys()]
     for audit in relevant:
         if not audit["current"]:
             issues.append(f"audit-stale:{audit['id']}")
-    if coverage["semantic_extraction"] == "human-attested" and not any(
+    if ledger.coverage["semantic_extraction"] == "human-attested" and not any(
             a["check"] == "coverage" and a["kind"] == "human-check" and a["status"] == "passed" and a["current"]
             for a in relevant):
         issues.append("unsubstantiated-human-coverage-attestation")
-    blockers = list(issues)
     if submission:
-        if not active_claims:
-            blockers.append("empty-claim-registry")
-        if candidates:
-            blockers.append("unregistered-claim-candidates")
-        if passport["pending_decisions"]:
-            blockers.append("pending-research-decisions")
-        for audit in relevant:
-            if audit["blocking_findings"] or audit["status"] in {"failed", "unknown", "not-run"}:
-                blockers.append(f"unresolved-audit:{audit['id']}")
-        for check in sorted(CHECKS):
-            applicable = list(active_claims) if check in GLOBAL_CHECKS else [key for key, claim in active_claims.items()
-                                                                     if check in CLAIM_CHECKS[claim["kind"]]]
-            candidates_for_check = [a for a in relevant if a["check"] == check and a["current"]]
-            if not applicable and check not in GLOBAL_CHECKS:
-                if not any(a["status"] == "not-applicable" for a in candidates_for_check):
-                    blockers.append(f"missing-not-applicable-record:{check}")
-                continue
-            if any(a["status"] == "not-applicable" for a in candidates_for_check):
-                blockers.append(f"not-applicable-conflicts-with-claims:{check}")
-            for claim_id in applicable:
-                if not claims[claim_id]["evidence"]:
-                    blockers.append(f"claim-without-evidence:{claim_id}")
-                if not any(a["status"] == "passed" and (check in GLOBAL_CHECKS or claim_id in a["claim_ids"])
-                           for a in candidates_for_check):
-                    blockers.append(f"missing-current-pass:{check}:{claim_id}")
-    blockers = list(dict.fromkeys(blockers))
+        issues.extend(_submission_blockers(passport, ledger, relevant))
+    blockers = list(dict.fromkeys(issues))
     return {
         "status": "blocked" if blockers else "passed", "layer": "academic-record-consistency",
         "research_id": research_id, "workflow_sha": passport["workflow_sha"],
         "stage": passport["stage"], "stage_status": passport["stage_status"],
         "submission_status": ("blocked" if blockers else "eligible-for-human-review") if submission else "not-checked",
-        "registered_claims": len(claims), "critical_claims": sum(c["critical"] for c in claims.values()),
-        "active_claims": len(active_claims), "withdrawn_claims": len(claims) - len(active_claims),
-        "semantic_extraction": coverage["semantic_extraction"], "scientific_truth": "not-verified",
+        "registered_claims": len(ledger.claims), "critical_claims": sum(c["critical"] for c in ledger.claims.values()),
+        "active_claims": len(ledger.active), "withdrawn_claims": len(ledger.claims) - len(ledger.active),
+        "semantic_extraction": ledger.coverage["semantic_extraction"], "scientific_truth": "not-verified",
         "blockers": blockers,
         "artifacts": [{"id": x["id"], "current": x["current"]} for x in artifacts.values()],
         "audits": [{"id": a["id"], "check": a["check"], "status": a["status"],

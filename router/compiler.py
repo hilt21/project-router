@@ -1,13 +1,12 @@
 """Compile an execution plan and its bounded, ordered source packet."""
 from __future__ import annotations
 
-import hashlib
 import json
 from functools import cached_property
 from pathlib import Path
 
 from . import design
-from .repository import RouterError, config, git_identity, read_text
+from .repository import RouterError, config, git_identity, read_text, sha256_hex
 from .routing import collect_instructions, load_route, resolve_mode
 from .skills import locked_registry
 
@@ -66,7 +65,7 @@ class Compiler:
             "missing_optional_capabilities": sorted(graph.optional - available),
             "intended_actions": ["generate-images"] if generate_images else [],
             "skills": [{"id": name, "activation": "document"} for name in graph.skills],
-            "documents": [{"path": path, "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+            "documents": [{"path": path, "sha256": sha256_hex(text.encode("utf-8"))}
                           for path, text in sources],
             "mutations_authorized": False,
             "authorization_note": "A packet never grants permission; use actual user authorization and host policy.",
@@ -97,5 +96,5 @@ def plan(root: Path, project: str, task: str, capabilities: list[str], mode=None
 
 
 def packet(root: Path, result: dict) -> str:
-    contents = (read_text(root, item["path"]) for item in result["documents"])
+    contents = [read_text(root, item["path"]) for item in result["documents"]]
     return _render_packet(result, contents, config(root)["max_packet_bytes"])
