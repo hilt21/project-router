@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .core import DIGEST, ID, SHA, RouterError, safe_path
+from .repository import DIGEST, ID, SHA, RouterError, safe_path
 
 STAGES = {"scope", "literature", "math", "experiment", "write", "review", "submission"}
 CHECKS = {"coverage", "reference-existence", "claim-support", "mathematical-rigor",

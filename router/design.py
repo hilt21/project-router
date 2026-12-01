@@ -7,6 +7,9 @@ import json
 import re
 import unicodedata
 
+from .repository import DIGEST, ID, SHA, RouterError, config, git_identity, load_json, safe_path, strings
+from .routing import route_config
+
 PACKAGE = "skills/design-library"
 INDEX = f"{PACKAGE}/index.json"
 BINDINGS = "registry/design-library.json"
@@ -27,8 +30,6 @@ def files_digest(files):
 
 
 def bindings(root, cfg):
-    from .core import ID, RouterError, load_json, strings
-
     data = load_json(root, BINDINGS)
     if data.get("schema_version") != 1 or not isinstance(data.get("projects"), dict):
         raise RouterError("Invalid Design Library bindings")
@@ -54,8 +55,6 @@ def bindings(root, cfg):
 
 
 def read_index(root, cfg):
-    from .core import DIGEST, ID, SHA, RouterError, load_json, safe_path, strings
-
     consumer = bindings(root, cfg)
     index = load_json(root, INDEX)
     if (index.get("schema_version") not in {1, 2} or index.get("repository") != consumer["repository"]
@@ -126,8 +125,6 @@ def read_index(root, cfg):
 
 
 def select(root, project, requests, cfg, generate_images, resources=None):
-    from .core import RouterError
-
     index, entries, aliases, consumer = read_index(root, cfg)
     if project not in consumer["projects"]:
         raise RouterError(f"Design Library is unavailable for project: {project}")
@@ -181,8 +178,6 @@ def validation_requests(root, cfg):
 
 
 def validate_receipt(data, root, artifact_root=None):
-    from .core import DIGEST, SHA, RouterError, config, git_identity, route_config, safe_path
-
     selection = data.get("design_library")
     if selection is None:
         return
