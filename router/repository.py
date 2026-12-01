@@ -17,6 +17,11 @@ class RouterError(ValueError):
     """Invalid or incomplete configuration; do not silently fall back."""
 
 
+def require(condition, message):
+    if not condition:
+        raise RouterError(message)
+
+
 class UniqueLoader(yaml.SafeLoader):
     pass
 
@@ -86,7 +91,10 @@ def load_json(root: Path, path: str) -> dict:
 
 
 def document(root: Path, path: str) -> tuple[dict, str]:
-    text = read_text(root, path)
+    return parse_document(read_text(root, path), path)
+
+
+def parse_document(text: str, path: str) -> tuple[dict, str]:
     match = re.match(r"\A---\n(.*?)\n---\n(.*)\Z", text, re.S)
     if not match:
         raise RouterError(f"Missing frontmatter: {path}")

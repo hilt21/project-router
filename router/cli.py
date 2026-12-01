@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .academic import check_records
 from .channels import read_channel
-from .compiler import packet, plan
+from .compiler import Compiler
 from .receipts import feedback_body, validate_receipt
 from .releases import create_release, promote
 from .repository import RouterError, config, safe_path
@@ -16,7 +16,7 @@ from .skills import check_lock, skill_lock
 from .validation import evaluate, validate
 
 
-def main(argv=None):
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     commands = parser.add_subparsers(dest="command", required=True)
@@ -61,7 +61,11 @@ def main(argv=None):
     cmd = commands.add_parser("promote")
     cmd.add_argument("--version", required=True)
     cmd.add_argument("--channel", default="stable")
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
     root = args.root.resolve()
     try:
         if args.command == "validate":
@@ -76,10 +80,11 @@ def main(argv=None):
             check_lock(root)
             result = {"status": "passed", "layer": "skill-integrity"}
         elif args.command in {"plan", "packet"}:
-            result = plan(root, args.project, args.task, args.capability, args.mode,
-                               args.generate_images, args.design_entry, args.design_resource)
+            result, text = Compiler(root).compile(
+                args.project, args.task, args.capability, args.mode, args.generate_images,
+                args.design_entry, args.design_resource)
             if args.command == "packet":
-                print(packet(root, result))
+                print(text)
                 return 0 if result["status"] == "ready" else 2
         elif args.command == "academic-check":
             result = check_records(args.passport, args.research_root, args.research_id,
@@ -89,7 +94,7 @@ def main(argv=None):
             data = json.loads(path.read_text(encoding="utf-8"))
             if args.command == "feedback-draft":
                 print(feedback_body(data, args.category, args.observation, args.expected,
-                                         args.scope, root, args.artifact_root))
+                                    args.scope, root, args.artifact_root))
                 return 0
             result = validate_receipt(data, root, args.artifact_root)
         elif args.command == "channel":

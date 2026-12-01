@@ -31,8 +31,12 @@ def registry(root: Path, cfg=None) -> dict:
 
 
 def skill_lock(root: Path) -> dict:
+    return _file_inventory(root, registry(root))
+
+
+def _file_inventory(root: Path, skills: dict) -> dict:
     entries = {}
-    for name, entry in sorted(registry(root).items()):
+    for name, entry in sorted(skills.items()):
         folder = safe_path(root, entry["path"]).parent
         files = {}
         for file in sorted(folder.rglob("*")):
@@ -45,5 +49,12 @@ def skill_lock(root: Path) -> dict:
 
 
 def check_lock(root: Path) -> None:
-    if load_json(root, config(root)["lockfile"]) != skill_lock(root):
+    locked_registry(root, config(root))
+
+
+def locked_registry(root: Path, cfg: dict) -> dict:
+    expected = load_json(root, cfg["lockfile"])
+    skills = registry(root, cfg)
+    if expected != _file_inventory(root, skills):
         raise RouterError("Skill lock mismatch; review changes before running lock --write")
+    return skills

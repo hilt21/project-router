@@ -7,31 +7,39 @@ from urllib.parse import unquote, urlparse
 
 from . import design
 from .channels import read_channel, validate_bootstraps
-from .compiler import packet, plan
-from .repository import RouterError, config, load_yaml, safe_path
-from .routing import route_config
-from .skills import check_lock, registry
+from .compiler import Compiler, plan
+from .repository import RouterError, load_yaml, safe_path
+from .routing import load_route
 
 
 def validate(root: Path) -> dict:
-    cfg = config(root)
-    check_lock(root)
-    skills = registry(root, cfg)
-    if design.ADAPTER in skills:
-        for project, requests, generate in design.validation_requests(root, cfg):
-            route = route_config(root, project)
-            for mode in set(route["modes"]) - set(route.get("needs_input_modes", [])):
-                plan(root, project, "", cfg["capabilities"], mode,
-                     generate_images=generate, design_entries=requests)
+    compiler = Compiler(root)
+    cfg = compiler.cfg
+    if design.ADAPTER in compiler.skills:
+        for project, requests, generate in design.stage_requests(compiler.design_index.bindings):
+            route = load_route(root, project, cfg)
+            for mode in route["modes"]:
+                if mode not in route.get("needs_input_modes", []):
+                    compiler.compile(project, "", cfg["capabilities"], mode,
+                                     generate_images=generate, design_entries=requests)
     projects = []
-    for project, path in cfg["routes"].items():
-        meta = route_config(root, project)
+    for project in cfg["routes"]:
         modes = []
-        for mode in meta["modes"]:
-            result = plan(root, project, "", cfg["capabilities"], mode)
+        for mode in load_route(root, project, cfg)["modes"]:
+            result, text = compiler.compile(project, "", cfg["capabilities"], mode)
             modes.append({"mode": mode, "documents": len(result["documents"]),
-                          "packet_bytes": len(packet(root, result).encode("utf-8"))})
+                          "packet_bytes": len(text.encode("utf-8"))})
         projects.append({"id": project, "modes": modes})
+    _check_markdown_links(root)
+    channels = []
+    for channel in sorted((root / "channels").glob("*.json")):
+        entry = read_channel(root, channel.stem)
+        channels.append({"channel": channel.stem, "version": entry["version"], "sha": entry["commit_sha"]})
+    return {"status": "passed", "layer": "static", "projects": projects, "skills": len(compiler.skills),
+            "channels": channels, "bootstraps": validate_bootstraps(root), "behavioral_verification": "not-run"}
+
+
+def _check_markdown_links(root: Path) -> None:
     for file in root.rglob("*.md"):
         if any(p.startswith(".") or p in {"build", "__pycache__"} for p in file.relative_to(root).parts):
             continue
@@ -48,12 +56,6 @@ def validate(root: Path) -> dict:
             relative = candidate.resolve().relative_to(root.resolve()).as_posix()
             if not safe_path(root, relative).exists():
                 raise RouterError(f"Broken Markdown link in {file.relative_to(root)}: {link}")
-    channels = []
-    for channel in sorted((root / "channels").glob("*.json")):
-        entry = read_channel(root, channel.stem)
-        channels.append({"channel": channel.stem, "version": entry["version"], "sha": entry["commit_sha"]})
-    bootstraps = validate_bootstraps(root)
-    return {"status": "passed", "layer": "static", "projects": projects, "skills": len(skills), "channels": channels, "bootstraps": bootstraps, "behavioral_verification": "not-run"}
 
 
 def evaluate(root: Path) -> dict:

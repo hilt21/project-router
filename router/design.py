@@ -6,6 +6,7 @@ import itertools
 import json
 import re
 import unicodedata
+from typing import NamedTuple
 
 from .repository import DIGEST, ID, SHA, RouterError, config, git_identity, load_json, safe_path, strings
 from .routing import route_config
@@ -54,7 +55,14 @@ def bindings(root, cfg):
     return data
 
 
-def read_index(root, cfg):
+class DesignIndex(NamedTuple):
+    manifest: dict
+    entries: dict
+    aliases: dict
+    bindings: dict
+
+
+def read_index(root, cfg) -> DesignIndex:
     consumer = bindings(root, cfg)
     index = load_json(root, INDEX)
     if (index.get("schema_version") not in {1, 2} or index.get("repository") != consumer["repository"]
@@ -121,11 +129,16 @@ def read_index(root, cfg):
             for eid in options["entries"]:
                 if eid not in entries or stage not in entries[eid]["stages"]:
                     raise RouterError(f"Entry is unavailable for configured stage: {stage}/{eid}")
-    return index, entries, aliases, consumer
+    return DesignIndex(index, entries, aliases, consumer)
 
 
 def select(root, project, requests, cfg, generate_images, resources=None):
-    index, entries, aliases, consumer = read_index(root, cfg)
+    index = read_index(root, cfg)
+    return select_entries(index, project, requests, generate_images, resources)
+
+
+def select_entries(index: DesignIndex, project, requests, generate_images, resources=None):
+    entries, aliases, consumer = index.entries, index.aliases, index.bindings
     if project not in consumer["projects"]:
         raise RouterError(f"Design Library is unavailable for project: {project}")
     stages = consumer["projects"][project]["stages"]
@@ -160,13 +173,16 @@ def select(root, project, requests, cfg, generate_images, resources=None):
         raise RouterError("Optional resources must belong to a selected design entry")
     if len(seen) > 1 and not any(seen == set(group) for group in consumer["projects"][project]["combinations"]):
         raise RouterError("Design stage combination is not configured")
-    selection = {"schema_version": 2, "repository": index["repository"],
-                 "commit_sha": index["commit_sha"], "entries": matched}
+    selection = {"schema_version": 2, "repository": index.manifest["repository"],
+                 "commit_sha": index.manifest["commit_sha"], "entries": matched}
     return selection, [f"{PACKAGE}/SKILL.md", *paths], required
 
 
 def validation_requests(root, cfg):
-    _, _, _, consumer = read_index(root, cfg)
+    yield from stage_requests(read_index(root, cfg).bindings)
+
+
+def stage_requests(consumer):
     for project, profile in consumer["projects"].items():
         stages = profile["stages"]
         groups = [[stage] for stage in stages] + profile["combinations"]
@@ -191,7 +207,8 @@ def validate_receipt(data, root, artifact_root=None):
     if data["mode"] not in route_config(root, data["project_id"])["modes"]:
         raise RouterError("Design receipt has an unsupported mode")
     requests, resources = [], []
-    _, entries, _, _ = read_index(root, cfg)
+    index = read_index(root, cfg)
+    entries = index.entries
     for record in selection["entries"]:
         if not isinstance(record, dict) or not isinstance(record.get("documents"), list):
             raise RouterError("Invalid design receipt entry")
@@ -206,7 +223,7 @@ def validate_receipt(data, root, artifact_root=None):
             path = document["path"][len(prefix):]
             if path in entries[eid]["resources"]:
                 resources.append(f"{eid}={path}")
-    expected, _, _ = select(root, data["project_id"], requests, cfg, True, resources)
+    expected, _, _ = select_entries(index, data["project_id"], requests, True, resources)
     if expected != selection or data["snapshot_sha"] != git_identity(root)["sha"]:
         raise RouterError("Design receipt does not match the pinned router snapshot")
     readback = {item["path"]: item["sha256"] for item in data["source_readback"]}

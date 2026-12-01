@@ -2,14 +2,18 @@
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
-from .repository import ID, RouterError, config, document, read_text, strings
+from .repository import ID, RouterError, config, document, parse_document, read_text, strings
 from .skills import registry
 
 
 def route_config(root: Path, project: str) -> dict:
-    cfg = config(root)
+    return load_route(root, project, config(root))
+
+
+def load_route(root: Path, project: str, cfg: dict) -> dict:
     if project not in cfg["routes"]:
         raise RouterError(f"Unknown project ID: {project}")
     route, _ = document(root, cfg["routes"][project])
@@ -61,61 +65,81 @@ def select_mode(modes: list[str], task: str, explicit=None) -> str:
     return "wechat" if wechat and not linkedin else "linkedin" if linkedin and not wechat else "select-channel"
 
 
-def instruction_graph(root: Path, project: str, mode=None) -> dict:
-    cfg = config(root)
-    skills = registry(root, cfg)
-    route = route_config(root, project)
-    chosen = resolve_mode(route, "", mode)
-    if chosen not in route["modes"]:
+@dataclass
+class InstructionGraph:
+    """Ordered source text and requirements for one project and mode."""
+
+    documents: dict[str, str] = field(default_factory=dict)
+    skills: list[str] = field(default_factory=list)
+    required: set[str] = field(default_factory=set)
+    optional: set[str] = field(default_factory=set)
+
+
+def collect_instructions(root: Path, project: str, route: dict, mode: str,
+                         cfg: dict, skills: dict) -> InstructionGraph:
+    if mode not in route["modes"]:
         raise RouterError("Route does not support resolved mode")
-    profile = route.get("mode_config", {}).get(chosen, {})
-    result, active, selected = [], [], []
-    required, optional = set(), set()
+    route_path = cfg["routes"][project]
+    profile = route.get("mode_config", {}).get(mode, {})
+    graph = InstructionGraph()
+    active = []
 
     def visit(path):
         if PurePosixPath(path).parts[:1] == ("catalog",):
             raise RouterError(f"Catalog data cannot enter the instruction graph: {path}")
         if path in active:
             raise RouterError("Instruction cycle: " + " -> ".join([*active, path]))
-        if path in result:
+        if path in graph.documents:
             return
-        active.append(path)
-        meta, _ = document(root, path)
+        text = read_text(root, path)
+        meta, _ = parse_document(text, path)
         if meta.get("project_id", project) != project:
             raise RouterError(f"Cross-project workflow: {path}")
         if "project_ids" in meta and project not in strings(meta, "project_ids", True):
             raise RouterError(f"Cross-project rule: {path}")
+
         refs = strings(meta, "includes") + strings(meta, "rules")
         if "workflow" in meta:
             refs.append(meta["workflow"])
         names = strings(meta, "skills")
-        if path == cfg["routes"][project]:
+        if path == route_path:
             refs += strings(profile, "includes") + strings(profile, "rules")
             names += strings(profile, "skills")
-            required.update(strings(profile, "required_capabilities"))
-            optional.update(strings(profile, "optional_capabilities"))
-        required.update(strings(meta, "required_capabilities"))
-        optional.update(strings(meta, "optional_capabilities"))
+            graph.required.update(strings(profile, "required_capabilities"))
+            graph.optional.update(strings(profile, "optional_capabilities"))
+        graph.required.update(strings(meta, "required_capabilities"))
+        graph.optional.update(strings(meta, "optional_capabilities"))
         for name in names:
             if name not in skills:
                 raise RouterError(f"Unknown skill: {name}")
-            if name not in selected:
-                selected.append(name)
-            required.update(strings(skills[name], "required_capabilities"))
+            if name not in graph.skills:
+                graph.skills.append(name)
+            graph.required.update(strings(skills[name], "required_capabilities"))
             refs.append(skills[name]["path"])
-        result.append(path)
+
+        graph.documents[path] = text
+        active.append(path)
         for ref in refs:
             visit(ref)
         active.pop()
 
-    visit(cfg["routes"][project])
-    if (required | optional) - set(cfg["capabilities"]):
+    visit(route_path)
+    if (graph.required | graph.optional) - set(cfg["capabilities"]):
         raise RouterError("Unknown instruction capability")
-    total = sum(len(read_text(root, p).encode()) for p in result)
+    total = sum(len(text.encode("utf-8")) for text in graph.documents.values())
     if total > cfg["max_packet_bytes"]:
         raise RouterError(f"Instruction packet exceeds byte budget: {total}")
-    return {"paths": result, "skills": selected, "required_capabilities": required,
-            "optional_capabilities": optional - required}
+    graph.optional.difference_update(graph.required)
+    return graph
+
+
+def instruction_graph(root: Path, project: str, mode=None) -> dict:
+    cfg = config(root)
+    skills = registry(root, cfg)
+    route = load_route(root, project, cfg)
+    graph = collect_instructions(root, project, route, resolve_mode(route, "", mode), cfg, skills)
+    return {"paths": list(graph.documents), "skills": graph.skills,
+            "required_capabilities": graph.required, "optional_capabilities": graph.optional}
 
 
 def instruction_paths(root: Path, project: str, mode=None) -> list[str]:
