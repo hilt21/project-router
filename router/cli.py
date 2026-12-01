@@ -6,10 +6,17 @@ import json
 import sys
 from pathlib import Path
 
-from . import core
+from .academic import check_records
+from .channels import read_channel
+from .compiler import Compiler
+from .receipts import feedback_body, validate_receipt
+from .releases import create_release, promote
+from .repository import RouterError, config, safe_path
+from .skills import check_lock, skill_lock
+from .validation import evaluate, validate
 
 
-def main(argv=None):
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     commands = parser.add_subparsers(dest="command", required=True)
@@ -54,46 +61,50 @@ def main(argv=None):
     cmd = commands.add_parser("promote")
     cmd.add_argument("--version", required=True)
     cmd.add_argument("--channel", default="stable")
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
     root = args.root.resolve()
     try:
         if args.command == "validate":
-            result = core.validate(root)
+            result = validate(root)
         elif args.command == "eval":
-            result = core.evaluate(root)
+            result = evaluate(root)
         elif args.command == "lock":
             if args.write:
-                path = core.safe_path(root, core.config(root)["lockfile"])
+                path = safe_path(root, config(root)["lockfile"])
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(json.dumps(core.skill_lock(root), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            core.check_lock(root)
+                path.write_text(json.dumps(skill_lock(root), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            check_lock(root)
             result = {"status": "passed", "layer": "skill-integrity"}
         elif args.command in {"plan", "packet"}:
-            result = core.plan(root, args.project, args.task, args.capability, args.mode,
-                               args.generate_images, args.design_entry, args.design_resource)
+            result, text = Compiler(root).compile(
+                args.project, args.task, args.capability, args.mode, args.generate_images,
+                args.design_entry, args.design_resource)
             if args.command == "packet":
-                print(core.packet(root, result))
+                print(text)
                 return 0 if result["status"] == "ready" else 2
         elif args.command == "academic-check":
-            from .academic import check_records
             result = check_records(args.passport, args.research_root, args.research_id,
                                    args.snapshot_sha, args.submission)
         elif args.command in {"receipt-check", "feedback-draft"}:
             path = args.path if args.command == "receipt-check" else args.receipt
             data = json.loads(path.read_text(encoding="utf-8"))
             if args.command == "feedback-draft":
-                print(core.feedback_body(data, args.category, args.observation, args.expected,
-                                         args.scope, root, args.artifact_root))
+                print(feedback_body(data, args.category, args.observation, args.expected,
+                                    args.scope, root, args.artifact_root))
                 return 0
-            result = core.validate_receipt(data, root, args.artifact_root)
+            result = validate_receipt(data, root, args.artifact_root)
         elif args.command == "channel":
-            result = core.read_channel(root, args.name)
+            result = read_channel(root, args.name)
         elif args.command == "release-create":
-            result = core.create_release(root, args.version, args.commit)
+            result = create_release(root, args.version, args.commit)
         else:
-            result = core.promote(root, args.version, args.channel)
+            result = promote(root, args.version, args.channel)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result.get("status", "passed") in {"passed", "ready"} else 2
-    except (core.RouterError, OSError, UnicodeError, json.JSONDecodeError, TypeError, KeyError) as exc:
+    except (RouterError, OSError, UnicodeError, json.JSONDecodeError, TypeError, KeyError) as exc:
         print(json.dumps({"status": "error", "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 1

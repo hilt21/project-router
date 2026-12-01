@@ -3,7 +3,6 @@ import contextlib
 import importlib.util
 import io
 import json
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,23 +11,14 @@ from unittest.mock import patch
 import yaml
 
 from router import catalog, core
+from tests.support import ROOT, RepositoryTestCase
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("collect_skill_stars", REPO_ROOT / "scripts/collect_skill_stars.py")
+spec = importlib.util.spec_from_file_location("collect_skill_stars", ROOT / "scripts/collect_skill_stars.py")
 collector = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(collector)
 
 
-class CatalogTests(unittest.TestCase):
-    def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name) / "repo"
-        shutil.copytree(REPO_ROOT, self.root,
-                        ignore=shutil.ignore_patterns(".git", "__pycache__", "build", "*.egg-info"))
-
-    def tearDown(self):
-        self.temp.cleanup()
-
+class CatalogTests(RepositoryTestCase):
     def command(self, *args):
         output, errors = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
@@ -54,7 +44,7 @@ class CatalogTests(unittest.TestCase):
         good = self.root / catalog.BASE / "starred-snapshot.json"
         data = json.loads(good.read_text())
         data["complete"] = False
-        partial = Path(self.temp.name) / "partial.json"
+        partial = self.root.parent / "partial.json"
         partial.write_text(json.dumps(data))
         before = good.read_bytes(), (self.root / catalog.BASE / "sources.yaml").read_bytes()
         code, result = self.command("import-stars", str(partial))
@@ -74,7 +64,7 @@ class CatalogTests(unittest.TestCase):
         data["repositories"] = [r for r in data["repositories"] if r["id"] != source["github_id"]]
         data["count"] -= 1
         data["pagination"]["page_counts"][-1] -= 1
-        incoming = Path(self.temp.name) / "new.json"
+        incoming = self.root.parent / "new.json"
         incoming.write_text(json.dumps(data))
         self.assertEqual(self.command("import-stars", str(incoming))[0], 0)
         updated = yaml.safe_load(path.read_text())["sources"][first]
@@ -94,7 +84,7 @@ class CatalogTests(unittest.TestCase):
                 data["username"] = "someone-else"
             else:
                 data["pagination"]["terminal_next"] = True
-            incoming = Path(self.temp.name) / "invalid.json"
+            incoming = self.root.parent / "invalid.json"
             incoming.write_text(json.dumps(data))
             self.assertEqual(self.command("import-stars", str(incoming))[0], 1)
 
@@ -102,7 +92,7 @@ class CatalogTests(unittest.TestCase):
         data = json.loads((self.root / catalog.BASE / "starred-snapshot.json").read_text())
         repo = next(r for r in data["repositories"] if r["full_name"] == "mattpocock/skills")
         repo["full_name"] = "mattpocock/renamed-skills"
-        incoming = Path(self.temp.name) / "rename.json"
+        incoming = self.root.parent / "rename.json"
         incoming.write_text(json.dumps(data))
         self.assertEqual(self.command("import-stars", str(incoming))[0], 0)
         code, result = self.command("find", "--query", "PRD")
@@ -138,6 +128,9 @@ class CatalogTests(unittest.TestCase):
         path.write_text("---\n" + yaml.safe_dump(meta) + "---\n" + body)
         with self.assertRaisesRegex(core.RouterError, "Catalog data cannot enter"):
             core.plan(self.root, "new-project", "test", ["github-read", "web-search"])
+        code, failure = self.command("check")
+        self.assertEqual(code, 1)
+        self.assertIn("Catalog data cannot enter", failure["error"])
 
     def test_candidate_text_never_enters_existing_packet(self):
         result = core.plan(self.root, "new-project", "test", ["github-read", "web-search"])

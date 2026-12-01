@@ -1,21 +1,15 @@
 """Exercise mode-scoped dependency graphs independently of academic prompts."""
-import json
-import shutil
-import tempfile
 import unittest
-from pathlib import Path
 
 import yaml
 
 from router import core
+from tests.support import RepositoryTestCase
 
 
-class ModeTests(unittest.TestCase):
+class ModeTests(RepositoryTestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name) / "repo"
-        shutil.copytree(Path(__file__).resolve().parents[1], self.root,
-                        ignore=shutil.ignore_patterns(".git", "__pycache__", "build", "*.egg-info"))
+        super().setUp()
         cfg = core.config(self.root)
         cfg["routes"]["stage-demo"] = "routes/stage-demo.md"
         (self.root / "project-router.yaml").write_text(yaml.safe_dump(cfg))
@@ -33,9 +27,6 @@ class ModeTests(unittest.TestCase):
         self.write_route()
         (self.root / "workflows/math-test.md").write_text(
             "---\nproject_id: stage-demo\nincludes: []\nskills: [verify-delivery]\n---\nCheck the proof.\n")
-
-    def tearDown(self):
-        self.temp.cleanup()
 
     def write_route(self):
         (self.root / "routes/stage-demo.md").write_text("---\n" + yaml.safe_dump(self.route) + "---\nStage router.\n")
