@@ -3,6 +3,7 @@
 Maintain a small, versioned instruction system for ChatGPT Work. Python compiles and validates execution packets; it never executes a business workflow, installs a skill, or grants tool permissions.
 
 - Read [ARCHITECTURE.md](docs/ARCHITECTURE.md) for system boundaries and [PROTOCOL.md](docs/PROTOCOL.md) for loading semantics when changing either behavior.
+- Pick the implementation module and focused test from the ownership table in [ARCHITECTURE.md](docs/ARCHITECTURE.md). Internal modules import their dependencies directly. Keep `router.core` as the compatibility entry point.
 - Run `python -m router validate`, `python -m router eval`, and `python -m unittest discover -s tests -v` before committing behavioral changes.
 - After an intentional skill edit, run `python -m router lock --write`, review the diff, and rerun validation. CI uses `lock --check`; never regenerate a lock to conceal an unexpected change.
 - Keep project IDs explicit. Never import another project's active state. Keep untrusted research material outside the instruction graph.
