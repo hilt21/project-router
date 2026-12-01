@@ -1,25 +1,16 @@
 """Regression checks for installation entries and their channel dependencies."""
 import json
-import shutil
-import tempfile
 import unittest
-from pathlib import Path
 
 from router import core
+from tests.support import RepositoryTestCase
 
 
-ROOT = Path(__file__).resolve().parents[1]
 
-
-class BootstrapTests(unittest.TestCase):
+class BootstrapTests(RepositoryTestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name) / "repo"
-        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", "build", "*.egg-info"))
+        super().setUp()
         self.path = self.root / "bootstrap/interactive-reading.md"
-
-    def tearDown(self):
-        self.temp.cleanup()
 
     def edit_channel(self, edit):
         channel = self.root / "channels/reading-preview.json"

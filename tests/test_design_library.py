@@ -1,26 +1,17 @@
 import copy
 import hashlib
 import json
-import shutil
 import subprocess
-import tempfile
 import unittest
-from pathlib import Path
 
 from router import core, design
+from tests.support import RepositoryTestCase
 
-ROOT = Path(__file__).resolve().parents[1]
 MONO = "visual-plan=单色海报"
 REVIEW = "draft-review=channel-draft-review"
 
 
-class DesignLibraryTests(unittest.TestCase):
-    def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name) / "router"
-        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", "build", "*.egg-info"))
-
+class DesignLibraryTests(RepositoryTestCase):
     def plan(self, *choices, project="content-studio", mode="wechat", generate=False, resources=None):
         return core.plan(self.root, project, "Technical brief", ["web-search", "github-read"],
                          mode, generate, choices, resources)
@@ -38,6 +29,24 @@ class DesignLibraryTests(unittest.TestCase):
                             for p in base.rglob("*") if p.is_file()}
         self.write(design.INDEX, pointer)
         self.relock()
+
+    def test_first_generation_index_keeps_its_paths_and_aliases(self):
+        eid = "channel-draft-review"
+        path = f"entries/{eid}/INSTRUCTIONS.md"
+        file = self.root / design.PACKAGE / path
+        sha = hashlib.sha256(file.read_bytes()).hexdigest()
+        source = core.load_json(self.root, design.BINDINGS)["repository"]
+        self.write(design.BINDINGS, {"schema_version": 1, "repository": source, "projects": {
+            "content-studio": {"stages": {"draft-review": {"entries": [eid]}}, "combinations": []},
+        }})
+        self.write(design.INDEX, {"schema_version": 1, "repository": source, "commit_sha": "a" * 40,
+                                  "entries": {eid: {"id": eid, "entry": path, "files": {path: sha},
+                                                    "dependencies": [], "aliases": ["成稿审校"],
+                                                    "required_capabilities": [], "stages": ["draft-review"]}}})
+        self.relock()
+        selected = self.plan("draft-review=成稿审校")["design_library"]["entries"]
+        self.assertEqual([item["id"] for item in selected], [eid])
+        self.assertEqual(selected[0]["documents"], [{"path": f"{design.PACKAGE}/{path}", "sha256": sha}])
 
     def test_review_and_visual_plan_load_selected_resources_without_generation(self):
         result = self.plan(REVIEW, MONO)

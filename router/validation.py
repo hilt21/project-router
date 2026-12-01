@@ -75,12 +75,15 @@ def evaluate(root: Path) -> dict:
     results = []
     for case in cases:
         try:
-            result = plan(root, case["project_id"], case["task"], case["capabilities"], case.get("mode"), case.get("generate_images", False))
-            failures = [f"{k}: expected {v!r}, got {result.get(k)!r}" for k, v in case["expected"].items() if result.get(k) != v]
+            result = plan(root, case["project_id"], case["task"], case["capabilities"],
+                          case.get("mode"), case.get("generate_images", False))
         except RouterError as exc:
             failures = [] if case.get("expected_error") and case["expected_error"] in str(exc) else [str(exc)]
         else:
             if "expected_error" in case:
-                failures.append("Expected an error")
+                failures = ["Expected an error"]
+            else:
+                failures = [f"{key}: expected {value!r}, got {result.get(key)!r}"
+                            for key, value in case["expected"].items() if result.get(key) != value]
         results.append({"id": case["id"], "status": "failed" if failures else "passed", "failures": failures})
     return {"status": "passed" if all(x["status"] == "passed" for x in results) else "failed", "layer": "deterministic-routing", "cases": results, "behavioral_verification": "not-run"}
