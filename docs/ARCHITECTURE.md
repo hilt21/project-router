@@ -3,7 +3,7 @@
 | 层 | 来源 | 职责 |
 | --- | --- | --- |
 | 项目入口 | bootstrap 下的短指令 | 固定项目 ID、可信来源和失败策略 |
-| 分发入口 | main 的 channels/stable.json | 将版本解析到不可变源 SHA |
+| 分发入口 | `main` 的 `channels/<channel>.json` | 按项目入口指定的频道解析版本和不可变源 SHA |
 | 指令快照 | 源 SHA 下的 routes、rules、workflows、skills | 按需加载方法和约束 |
 | 环境 | Work 当前可用的插件和工具 | 提供读取、检索、生图等实际能力 |
 | 验证 | CLI、工具回读和产物检查 | 分开记录静态、行为及真实平台证据 |
