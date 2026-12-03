@@ -107,7 +107,7 @@
       "path": "skills/verify-delivery/SKILL.md",
       "activation": "document",
       "files": {
-        "skills/verify-delivery/SKILL.md": "503f92ef6d2daaf473291adad65ea4a43e4aa29d674873add429289d5f6e943e",
+        "skills/verify-delivery/SKILL.md": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91",
         "skills/verify-delivery/agents/openai.yaml": "15cc858ba29ef6bc94f7c5fb44f071bf1c75d28a4568fab21c832f338e677597"
       }
     },
