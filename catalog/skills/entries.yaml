@@ -90,8 +90,7 @@ entries:
     limitations:
     - 依赖 writing-for-agents；不复制完整会话到公开仓库。
     - 只形成候选，不能直接修改正式工作流。
-    local_skills:
-    - capture-router-feedback
+    local_skills: []
     relationship: overlaps
     adoption: candidate
     review_status: source-read
@@ -127,8 +126,7 @@ entries:
     limitations:
     - 此技能不提供完整生产安全检查清单。
     - 需要针对产物定义实际验收项。
-    local_skills:
-    - verify-delivery
+    local_skills: []
     relationship: overlaps
     adoption: candidate
     review_status: source-read
@@ -298,8 +296,7 @@ entries:
     limitations:
     - 英文方法对中文效果待验证。
     - 本次只审阅正文重点，未做改写对比试验。
-    local_skills:
-    - craft-channel-content
+    local_skills: []
     relationship: overlaps
     adoption: candidate
     review_status: source-read

@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 from .repository import ID, RouterError, config, document, parse_document, read_text, strings
 from .skills import registry
 
+DELIVERY_CHECKS = frozenset({"academic-check", "content-check", "reading-check", "receipt-check"})
 
 def route_config(root: Path, project: str) -> dict:
     return load_route(root, project, config(root))
@@ -34,7 +35,7 @@ def load_route(root: Path, project: str, cfg: dict) -> dict:
     profiles = route.get("mode_config")
     if not isinstance(profiles, dict) or set(profiles) != set(modes):
         raise RouterError("mode_config must cover exactly the declared modes")
-    allowed = {"includes", "rules", "skills", "required_capabilities", "optional_capabilities"}
+    allowed = {"includes", "rules", "skills", "required_capabilities", "optional_capabilities", "delivery_checks"}
     for mode, profile in profiles.items():
         if not isinstance(profile, dict) or set(profile) - allowed:
             raise RouterError(f"Invalid mode configuration: {mode}")
@@ -73,6 +74,7 @@ class InstructionGraph:
     skills: list[str] = field(default_factory=list)
     required: set[str] = field(default_factory=set)
     optional: set[str] = field(default_factory=set)
+    checks: set[str] = field(default_factory=set)
 
 
 def collect_instructions(root: Path, project: str, route: dict, mode: str,
@@ -107,8 +109,10 @@ def collect_instructions(root: Path, project: str, route: dict, mode: str,
             names += strings(profile, "skills")
             graph.required.update(strings(profile, "required_capabilities"))
             graph.optional.update(strings(profile, "optional_capabilities"))
+            graph.checks.update(strings(profile, "delivery_checks"))
         graph.required.update(strings(meta, "required_capabilities"))
         graph.optional.update(strings(meta, "optional_capabilities"))
+        graph.checks.update(strings(meta, "delivery_checks"))
         for name in names:
             if name not in skills:
                 raise RouterError(f"Unknown skill: {name}")
@@ -126,6 +130,8 @@ def collect_instructions(root: Path, project: str, route: dict, mode: str,
     visit(route_path)
     if (graph.required | graph.optional) - set(cfg["capabilities"]):
         raise RouterError("Unknown instruction capability")
+    if graph.checks - DELIVERY_CHECKS:
+        raise RouterError("Unknown delivery check")
     total = sum(len(text.encode("utf-8")) for text in graph.documents.values())
     if total > cfg["max_packet_bytes"]:
         raise RouterError(f"Instruction packet exceeds byte budget: {total}")

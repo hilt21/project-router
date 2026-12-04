@@ -34,6 +34,8 @@ class DesignLibraryTests(RepositoryTestCase):
         eid = "channel-draft-review"
         path = f"entries/{eid}/INSTRUCTIONS.md"
         file = self.root / design.PACKAGE / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text("Check the supplied article draft.\n", encoding="utf-8")
         sha = hashlib.sha256(file.read_bytes()).hexdigest()
         source = core.load_json(self.root, design.BINDINGS)["repository"]
         self.write(design.BINDINGS, {"schema_version": 1, "repository": source, "projects": {

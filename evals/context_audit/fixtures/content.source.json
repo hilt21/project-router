@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "id": "dhh",
+      "url": "https://world.hey.com/dhh/seven-years-from-china-a63b03cc",
+      "locator": "Seven years from China, observations and Omarchy conversations",
+      "extract_summary": "David Heinemeier Hansson, creator of Ruby on Rails, says he returned to China after seven years and visited Shenzhen, Hangzhou and Beijing. It felt as if forty years had elapsed. He describes rides in Chinese electric SUVs with quiet cabins and reclining seats, then an internal-combustion Mercedes sent by his hotel that felt like a return to the past. He visited a highly automated Xiaomi car factory. He acknowledges the limitations of a visit lasting about one week. In his account, he also describes conversations with Chinese companies around Omarchy."
+    },
+    {
+      "id": "gosim",
+      "url": "https://shenzhen2026.gosim.org/schedule/p-123-omarchy-beautiful-fun-agentic-linux/",
+      "locator": "GOSIM Shenzhen 2026 official English schedule, October 17",
+      "extract_summary": "The published agenda lists David Heinemeier Hansson as the speaker for Omarchy: Beautiful, Fun & Agentic Linux on October 17. The schedule establishes the planned talk."
+    }
+  ]
+}

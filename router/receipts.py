@@ -6,9 +6,36 @@ import re
 from datetime import datetime
 
 from . import design
-from .repository import DIGEST, ID, SHA, RouterError
+from .repository import DIGEST, ID, SHA, RouterError, require
 
 SECRET = re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{20,}|sk-(?:proj-)?[A-Za-z0-9_-]{20,}|Bearer\s+[A-Za-z0-9._-]{16,})", re.I)
+FEEDBACK_CATEGORIES = ("routing", "quality", "environment", "conflict", "preference", "unknown")
+FEEDBACK_SCOPES = ("project", "shared-candidate")
+FEEDBACK_TRIGGERS = ("correction", "durable-constraint", "observed-failure", "verified-learning")
+
+
+def feedback_next(data: dict, repository: str) -> dict:
+    """Resolve the action after the host supplies its intent and authorization decisions."""
+    trigger = data.get("trigger")
+    require(trigger in (*FEEDBACK_TRIGGERS, "none", "unknown"), "Invalid feedback intent")
+    result = {"status": "passed", "action": "none", "mutations_authorized": False}
+    if trigger in ("none", "unknown"):
+        return result
+    project, sha = data.get("project_id"), data.get("snapshot_sha")
+    require(isinstance(project, str) and ID.fullmatch(project)
+            and isinstance(sha, str) and SHA.fullmatch(sha), "Feedback needs the project and pinned snapshot")
+    lookup, url = data.get("issue_lookup", "unknown"), data.get("issue_url")
+    require(lookup in ("not-found", "found", "unknown"), "Invalid issue lookup")
+    if lookup == "found":
+        require(isinstance(url, str) and re.fullmatch(
+            rf"https://github\.com/{re.escape(repository)}/issues/[1-9][0-9]*", url),
+            "Existing issue needs a URL in the router repository")
+        return {**result, "action": "link-existing", "issue_url": url}
+    require(url is None, "Only a confirmed lookup can identify an existing issue")
+    require(type(data.get("write_authorized", False)) is bool, "Invalid authorization input")
+    if data.get("write_authorized") and lookup == "not-found":
+        return {**result, "action": "request-host-write"}
+    return {**result, "action": "draft", "deduplication": lookup}
 
 
 def validate_receipt(data: dict, root=None, artifact_root=None) -> dict:
@@ -61,9 +88,9 @@ def validate_receipt(data: dict, root=None, artifact_root=None) -> dict:
 def feedback_body(receipt: dict, category: str, observation: str, expected: str, scope: str,
                   root=None, artifact_root=None) -> str:
     validate_receipt(receipt, root, artifact_root)
-    if category not in {"routing", "quality", "environment", "conflict", "preference", "unknown"}:
+    if category not in FEEDBACK_CATEGORIES:
         raise RouterError("Invalid feedback category")
-    if scope not in {"project", "shared-candidate"}:
+    if scope not in FEEDBACK_SCOPES:
         raise RouterError("Invalid feedback scope")
     if not observation.strip() or not expected.strip():
         raise RouterError("Observation and expected behavior are required")

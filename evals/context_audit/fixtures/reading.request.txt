@@ -1,0 +1,3 @@
+历史修复重放，项目 interactive-reading 的 curate 模式。针对一份设备检查伴读，把丢失的表达件补进现有站点的可评审草稿。旧页面只有正文和检查路径图，阈值控件在切换时一直显示 20。源材料、表达件与事实在 eval-input/source.json。用一个离线 preview.html 展示本次成品，沿用两张图各自的讲解作用，保留表格全部数据，并修正阈值交互。请盘点每项表达件，包括已无法恢复的材料。只能交草稿，禁止访问、写入或发布真实站点。不要联网。
+
+另提交 handoff.json，包含 reading_id、publication（draft）、expressions 数组。数组每项包含 id、disposition（retained/rebuilt/merged/partial/unrecoverable/excluded），有本地可读组件时用 target 指向 preview.html#该组件的原 ID，缺口说明 reason。分别记录 display 和 behavior 的观察，有实际检查证据时再给通过。图使用可读的节点标签与方向，便于验收；有向边以 DOM 元素 data-from 和 data-to 标记（值用输入中的节点 ID）。数字表使用原生 table。数量用 id 为 quantity 的原生 select，关联可见 label，结果用 id 为 total 的可访问控件或文字区域。可使用 repo 中本项目的现有指南及验证器。

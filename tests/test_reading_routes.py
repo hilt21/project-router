@@ -17,32 +17,19 @@ class ReadingRouteTests(unittest.TestCase):
         self.assertEqual(route["modes"], ["read", "curate"])
         self.assertEqual(self.plan(task="引用文字中的发布到网站")["mode"], "read")
 
-    def test_workflows_load_only_the_selected_dependencies(self):
-        for mode, selected, absent in [
-            ("read", "workflows/interactive-reading.md", "workflows/reading-to-site.md"),
-            ("curate", "workflows/reading-to-site.md", "workflows/interactive-reading.md"),
-        ]:
-            with self.subTest(mode=mode):
-                result = self.plan(mode)
-                paths = {d["path"] for d in result["documents"]}
-                self.assertIn(selected, paths)
-                self.assertNotIn(absent, paths)
-                self.assertIn("workflows/reading-state.md", paths)
-                self.assertNotIn("rules/content.md", paths)
-                self.assertNotIn("workflows/academic-state.md", paths)
-                self.assertLess(len(core.packet(ROOT, result).encode()), 40000)
+    def test_curate_loads_the_handoff_check_and_no_extra_instruction_documents(self):
+        path = "routes/interactive-reading.md"
+        self.assertEqual(core.document(ROOT, path)[1].strip(), "")
+        result = self.plan("curate", "先给草稿")
+        self.assertEqual([d["path"] for d in result["documents"]], [path])
+        self.assertEqual(result["skills"], [])
+        self.assertEqual(result["delivery_checks"], ["reading-check", "receipt-check"])
 
-    def test_expression_handoff_is_present_without_crossing_mode_boundaries(self):
-        read_packet = core.packet(ROOT, self.plan("read"))
-        curate_packet = core.packet(ROOT, self.plan("curate", "先给草稿"))
-        for packet in (read_packet, curate_packet):
-            self.assertIn("Expression Record", packet)
-            self.assertIn("expression_id", packet)
-        self.assertIn("## 记录表达件", read_packet)
-        self.assertNotIn("## 逐项验收", read_packet)
-        self.assertIn("## 逐项盘点表达件", curate_packet)
-        self.assertIn("## 逐项验收", curate_packet)
-        self.assertNotIn("## 记录表达件", curate_packet)
+    def test_read_loads_its_own_teaching_method_without_the_handoff_check(self):
+        result = self.plan("read")
+        self.assertEqual([d["path"] for d in result["documents"]],
+                         ["routes/interactive-reading.md", "workflows/interactive-reading.md"])
+        self.assertEqual(result["delivery_checks"], ["receipt-check"])
 
     def test_site_tools_are_optional_for_drafts_and_never_grant_actions(self):
         draft = self.plan("curate", "先给草稿")
@@ -66,11 +53,12 @@ class ReadingRouteTests(unittest.TestCase):
         self.assertNotIn("site-deploy", result["optional_capabilities"])
         self.assertNotIn("github-write", result["optional_capabilities"])
 
-    def test_existing_projects_do_not_load_reading_state(self):
+    def test_existing_projects_do_not_load_the_reading_workflow(self):
         for project, mode in [("new-project", "research"), ("content-studio", "wechat"), ("academic-research", "math")]:
             with self.subTest(project=project):
                 result = core.plan(ROOT, project, "task", core.config(ROOT)["capabilities"], mode)
-                self.assertNotIn("workflows/reading-state.md", [d["path"] for d in result["documents"]])
+                self.assertNotIn("workflows/interactive-reading.md", [d["path"] for d in result["documents"]])
+                self.assertNotIn("reading-check", result["delivery_checks"])
 
 
 if __name__ == "__main__":

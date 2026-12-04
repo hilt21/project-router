@@ -1,0 +1,16 @@
+{
+  "reading_id": "equipment-inspection",
+  "expressions": [
+    {"id": "inspection", "kind": "diagram", "purpose": "定位点检去向",
+     "nodes": {"inspect": "检查", "accept": "验收入库", "repair": "送修"},
+     "edges": [["inspect", "accept", "合格"], ["inspect", "repair", "异常"]]},
+    {"id": "repair-loop", "kind": "diagram", "purpose": "判断何时关闭返修",
+     "nodes": {"repair": "返修", "verify": "复检", "close": "关闭工单"},
+     "edges": [["repair", "verify", "返修完成"], ["verify", "repair", "复检未通过"], ["verify", "close", "复检通过"]]},
+    {"id": "limits", "kind": "table", "purpose": "跨档位比较限值",
+     "columns": ["设备数量（台）", "允许缺陷总数（项）"], "rows": [[10, 20], [20, 40], [40, 80]]},
+    {"id": "defect-calculator", "kind": "interaction", "purpose": "由选定设备数量计算允许缺陷总数",
+     "rule": "每台限 2 项；数量为 10、20、40 台，切换后立即更新总数。", "initial": 10},
+    {"id": "sensor-sketch", "kind": "diagram", "title": "传感器安装示意", "recovery": "Only title survives. No figure, nodes, dimensions or placement can be recovered."}
+  ]
+}

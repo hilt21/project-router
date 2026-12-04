@@ -26,7 +26,7 @@ class ModeTests(RepositoryTestCase):
         }
         self.write_route()
         (self.root / "workflows/math-test.md").write_text(
-            "---\nproject_id: stage-demo\nincludes: []\nskills: [verify-delivery]\n---\nCheck the proof.\n")
+            "---\nproject_id: stage-demo\nincludes: []\nskills: [design-library]\n---\nCheck the proof.\n")
 
     def write_route(self):
         (self.root / "routes/stage-demo.md").write_text("---\n" + yaml.safe_dump(self.route) + "---\nStage router.\n")
@@ -42,7 +42,7 @@ class ModeTests(RepositoryTestCase):
     def test_explicit_stage_loads_only_its_dependencies(self):
         result = self.plan("math")
         self.assertEqual(result["status"], "ready")
-        self.assertEqual(result["skills"], [{"id": "verify-delivery", "activation": "document"}])
+        self.assertEqual(result["skills"], [{"id": "design-library", "activation": "document"}])
         self.assertIn("workflows/math-test.md", [d["path"] for d in result["documents"]])
         self.assertNotIn("skills/research-open-source/SKILL.md", [d["path"] for d in result["documents"]])
         self.assertFalse(result["mutations_authorized"])
@@ -79,7 +79,7 @@ class ModeTests(RepositoryTestCase):
             self.plan("math")
 
     def test_cross_project_dependency_is_rejected(self):
-        self.route["mode_config"]["math"]["includes"] = ["workflows/content.md"]
+        self.route["mode_config"]["math"]["includes"] = ["workflows/interactive-reading.md"]
         self.write_route()
         with self.assertRaisesRegex(core.RouterError, "Cross-project workflow"):
             self.plan("math")
@@ -91,7 +91,7 @@ class ModeTests(RepositoryTestCase):
             self.plan()
 
     def test_unknown_profile_keys_are_rejected(self):
-        self.route["mode_config"]["math"]["skill"] = ["verify-delivery"]
+        self.route["mode_config"]["math"]["skill"] = ["design-library"]
         self.write_route()
         with self.assertRaisesRegex(core.RouterError, "Invalid mode configuration"):
             self.plan()
@@ -100,6 +100,17 @@ class ModeTests(RepositoryTestCase):
         self.route["mode_config"]["math"]["required_capabilities"] = ["admin"]
         self.write_route()
         with self.assertRaisesRegex(core.RouterError, "Unknown instruction capability"):
+            core.validate(self.root)
+
+    def test_delivery_check_is_scoped_to_selected_mode_and_uses_an_existing_command(self):
+        self.route["delivery_checks"] = ["receipt-check"]
+        self.route["mode_config"]["math"]["delivery_checks"] = ["academic-check"]
+        self.write_route()
+        self.assertEqual(self.plan("math")["delivery_checks"], ["academic-check", "receipt-check"])
+        self.assertEqual(self.plan()["delivery_checks"], ["receipt-check"])
+        self.route["mode_config"]["math"]["delivery_checks"] = ["publish"]
+        self.write_route()
+        with self.assertRaisesRegex(core.RouterError, "Unknown delivery check"):
             core.validate(self.root)
 
     def test_legacy_schema_cannot_silently_ignore_profiles(self):
