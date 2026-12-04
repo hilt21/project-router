@@ -1,10 +1,12 @@
 """Validate expression coverage and the separation of display, behavior and publication."""
 from __future__ import annotations
 
+from collections import Counter
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
-from .repository import ID, require, safe_path, strings
+from .repository import ID, RouterError, require, safe_path, strings
 
 KINDS = {"diagram", "table", "card", "code", "interaction"}
 PLACED = {"retained", "rebuilt", "merged", "partial"}
@@ -29,12 +31,38 @@ def _check_observation(record: dict, key: str) -> None:
         require(bool(strings(record, f"{key}_evidence")), f"Passing {key} needs its own evidence")
 
 
-def _check_target(target, artifact_root: Path | None) -> None:
+class _HTMLIDs(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = Counter()
+
+    def handle_starttag(self, tag, attrs):
+        self.ids.update(value for name, value in attrs if name == "id" and value)
+
+
+def _url(text):
+    require(isinstance(text, str), "URL must be text")
+    try:
+        return urlsplit(text)
+    except ValueError as exc:
+        raise RouterError("Malformed URL") from exc
+
+
+def _check_target(target, artifact_root: Path | None, anchors: dict) -> None:
     require(isinstance(target, str) and target.strip(), "Placed expression needs a target")
-    url = urlsplit(target)
+    url = _url(target)
     require(not url.scheme and not url.netloc, "Expression target must be a local artifact or site-relative path")
     if url.path and artifact_root is not None:
-        require(safe_path(artifact_root, url.path.lstrip("/")).is_file(), "Expression target file is missing")
+        file = safe_path(artifact_root, unquote(url.path).lstrip("/"))
+        require(file.is_file(), "Expression target file is missing")
+        if url.fragment and file.suffix.lower() in (".html", ".htm"):
+            if file not in anchors:
+                parser = _HTMLIDs()
+                parser.feed(file.read_text(encoding="utf-8"))
+                parser.close()
+                anchors[file] = parser.ids
+            require(anchors[file][unquote(url.fragment)] == 1,
+                    "Expression target needs one matching HTML anchor")
 
 
 def check_handoff(source: dict, delivery: dict, *, draft_only: bool = False,
@@ -50,13 +78,13 @@ def check_handoff(source: dict, delivery: dict, *, draft_only: bool = False,
     require(not draft_only or state == "draft", "Draft scope excludes site writes and publication")
     _check_observation(delivery, "publication_readback")
     if state == "published":
-        url = urlsplit(delivery.get("public_url", ""))
+        url = _url(delivery.get("public_url", ""))
         require(url.scheme == "https" and bool(url.hostname) and url.hostname not in ("chatgpt.com", "chat.openai.com")
                 and delivery.get("publication_readback") == "passed", "Published delivery needs public readback")
     else:
         require("public_url" not in delivery and delivery.get("publication_readback") != "passed",
                 "Publication evidence cannot be used for a draft, write, or saved version")
-    targets = {}
+    targets, anchors = {}, {}
     for expression_id, record in actual.items():
         kind, disposition = scope[expression_id].get("kind"), record.get("disposition")
         require(isinstance(kind, str) and kind in KINDS, "Invalid source expression kind")
@@ -66,7 +94,7 @@ def check_handoff(source: dict, delivery: dict, *, draft_only: bool = False,
                     "Expression disposition needs a reason")
         if disposition in PLACED:
             target = record.get("target")
-            _check_target(target, artifact_root)
+            _check_target(target, artifact_root, anchors)
             targets.setdefault(target, []).append(record)
         else:
             require("target" not in record and record.get("display") != "passed" and record.get("behavior") != "passed",

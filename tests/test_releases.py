@@ -25,7 +25,7 @@ class ReleaseTests(RepositoryTestCase):
         source_a = self.git("rev-parse", "HEAD")
         core.create_release(self.root, "v99.0.1", source_a)
         core.promote(self.root, "v99.0.1", "stable")
-        self.edit("rules/research.md", "调研约束", "调研约束 A")
+        self.edit("routes/new-project.md", "title: 新项目脑暴", "title: 新项目调研")
         with self.assertRaisesRegex(core.RouterError, "differ"):
             core.create_release(self.root, "v99.0.2", source_a)
         self.git("add", ".")

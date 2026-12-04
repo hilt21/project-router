@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Literal
 
-from .repository import DIGEST, ID, require, strings
+from .repository import DIGEST, ID, require, safe_path, sha256_hex, strings
 
 Channel = Literal["wechat", "linkedin"]
 MAX_TITLE_CHARS = 20
@@ -22,6 +23,7 @@ CHANNELS: dict[Channel, ChannelPolicy] = {
     "linkedin": ChannelPolicy((100, 300), (4, 3), (1, 1)),
 }
 STAGES = {"topics", "draft", "visual-plan", "image-generation"}
+CLAIM_ROLES = {"source-observation", "editorial-judgment", "scope-limit"}
 
 
 def count_title_characters(title: str) -> int:
@@ -54,6 +56,34 @@ def check_copy(post: dict, channel: Channel) -> int | None:
     return count
 
 
+def _check_claims(post: dict, sources: list) -> None:
+    body, claims = post.get("body"), post.get("claims")
+    require(isinstance(body, str) and isinstance(claims, list) and claims,
+            "Evidence-led copy needs body text and a claim ledger")
+    source_ids = {item["id"] for item in sources if isinstance(item, dict)
+                  and isinstance(item.get("id"), str) and item["id"].strip()}
+    roles, spans = set(), []
+    for claim in claims:
+        require(isinstance(claim, dict), "Invalid copy claim")
+        role, excerpt = claim.get("role"), claim.get("excerpt")
+        require(isinstance(role, str) and role in CLAIM_ROLES, "Invalid copy claim role")
+        require(isinstance(excerpt, str) and bool(excerpt.strip()) and body.count(excerpt) == 1,
+                "Copy claim needs one exact span in the body")
+        if role == "source-observation":
+            require(isinstance(claim.get("source_id"), str) and claim["source_id"] in source_ids
+                    and isinstance(claim.get("locator"), str) and bool(claim["locator"].strip()),
+                    "Source observation needs a listed source and locator")
+        if role == "editorial-judgment":
+            require("source_id" not in claim, "Record the editor's judgment separately from source attribution")
+        start = body.index(excerpt)
+        spans.append((start, start + len(excerpt)))
+        roles.add(role)
+    require(roles == CLAIM_ROLES, "Evidence-led copy needs an observation, editorial judgment and scope limit")
+    ordered = sorted(spans)
+    require(all(left[1] <= right[0] for left, right in zip(ordered, ordered[1:])),
+            "Different evidence roles need distinct, non-overlapping spans")
+
+
 def _check_panels(image: dict, *, passed: bool) -> None:
     panels = image.get("technical_panels", [])
     require(isinstance(panels, list), "Technical panels must be a list")
@@ -72,7 +102,7 @@ def _check_panels(image: dict, *, passed: bool) -> None:
                     "Technical output needs separate passing fact and visual checks")
 
 
-def _check_images(post: dict, channel: Channel, stage: str) -> tuple[int, int]:
+def _check_images(post: dict, channel: Channel, stage: str, artifact_root: Path | None) -> tuple[int, int]:
     images = post.get("images", [])
     require(isinstance(images, list) and all(isinstance(image, dict) for image in images),
             "Images must be a list of single-image records")
@@ -86,7 +116,7 @@ def _check_images(post: dict, channel: Channel, stage: str) -> tuple[int, int]:
         require(policy.image_range[0] <= count <= policy.image_range[1], "Image count needs an explicit override")
     layout = post.get("layout", "single")
     require(layout in ("single", "collage"), "Invalid requested image layout")
-    ids, calls, artifacts = set(), set(), set()
+    ids, calls, digests, paths = set(), set(), set(), set()
     completed = 0
     for image in images:
         image_id = image.get("image_id")
@@ -114,31 +144,45 @@ def _check_images(post: dict, channel: Channel, stage: str) -> tuple[int, int]:
                 and type(generation.get("n")) is int and generation["n"] == 1
                 and generation.get("canvas") == layout and generation.get("derived_from") is None,
                 "Passed image needs its own single, uncropped generation call")
-        require(isinstance(digest, str) and DIGEST.fullmatch(digest) and digest not in artifacts,
+        require(isinstance(digest, str) and DIGEST.fullmatch(digest) and digest not in digests,
                 "Passed image needs a distinct artifact digest")
+        artifact_path = safe_path(artifact_root or Path.cwd(), generation.get("artifact_path")).resolve()
+        require(artifact_path not in paths, "Passed image needs a distinct artifact path")
+        if artifact_root is not None:
+            require(artifact_path.is_file() and sha256_hex(artifact_path.read_bytes()) == digest,
+                    "Image artifact is missing or has a different digest")
         width, height = generation.get("width"), generation.get("height")
         require(type(width) is int and type(height) is int and width > 0 and height > 0
                 and width * ratio[1] == height * ratio[0], "Passed image dimensions must match the planned ratio")
         require(bool(strings(generation, "evidence", True)), "Passed image needs observed result evidence")
         calls.add(call)
-        artifacts.add(digest)
+        digests.add(digest)
+        paths.add(artifact_path)
         completed += 1
     return count, completed
 
 
-def check_content(data: dict) -> dict:
+def check_content(data: dict, *, artifact_root: Path | None = None, evidence_copy: bool = False) -> dict:
     stage, posts = data.get("stage"), data.get("posts")
     require(data.get("schema_version") == 1 and isinstance(stage, str) and stage in STAGES,
             "Invalid content delivery schema or stage")
+    require(data.get("publication") in (None, "draft", "not-run", "not-published"),
+            "Content preparation cannot claim publication")
     require(isinstance(posts, list) and bool(posts), "Content delivery needs posts")
+    sources = data.get("sources", [])
+    require(isinstance(sources, list), "Content sources must be a list")
     results = {}
     for post in posts:
         channel = post.get("channel") if isinstance(post, dict) else None
         require(isinstance(channel, str) and channel in CHANNELS and channel not in results,
                 "Content channels must be known and unique")
         length = check_copy(post, channel)
-        count, completed = _check_images(post, channel, stage)
+        if evidence_copy or "claims" in post:
+            _check_claims(post, sources)
+        count, completed = _check_images(post, channel, stage, artifact_root)
         results[channel] = {"body_length": length, "image_count": count, "images_passed": completed}
     incomplete = stage == "image-generation" and any(r["images_passed"] < r["image_count"] for r in results.values())
+    readback = artifact_root is not None and any(r["images_passed"] for r in results.values())
     return {"status": "incomplete" if incomplete else "passed", "layer": "content-contract",
-            "channels": results, "authenticity": "not-verified"}
+            "channels": results, "artifact_readback": "checked" if readback else "not-run",
+            "authenticity": "not-verified"}

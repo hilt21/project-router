@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from .academic import check_records
-from .channels import read_channel
+from .channels import read_channel, render_bootstrap
 from .compiler import Compiler
 from .content import check_content
 from .reading import check_handoff
@@ -44,6 +44,8 @@ def build_parser():
     cmd.add_argument("--artifact-root", type=Path)
     cmd = commands.add_parser("content-check", help="Check a content delivery record")
     cmd.add_argument("path", type=Path)
+    cmd.add_argument("--artifact-root", type=Path, help="Read back the recorded image files")
+    cmd.add_argument("--evidence-copy", action="store_true", help="Require separate observation, judgment and limit spans")
     cmd = commands.add_parser("reading-check", help="Check expression handoff against a scoped source inventory")
     cmd.add_argument("path", type=Path)
     cmd.add_argument("--source", type=Path, required=True)
@@ -66,6 +68,9 @@ def build_parser():
     cmd.add_argument("--scope", choices=FEEDBACK_SCOPES, default="project")
     cmd = commands.add_parser("channel")
     cmd.add_argument("name", nargs="?", default="stable")
+    cmd = commands.add_parser("bootstrap", help="Render the copyable entry for a published project and channel")
+    cmd.add_argument("--project", required=True)
+    cmd.add_argument("--channel", required=True)
     cmd = commands.add_parser("release-create")
     cmd.add_argument("--version", required=True)
     cmd.add_argument("--commit", required=True)
@@ -101,7 +106,8 @@ def main(argv=None):
             result = check_records(args.passport, args.research_root, args.research_id,
                                    args.snapshot_sha, args.submission)
         elif args.command == "content-check":
-            result = check_content(load_json(args.path.parent, args.path.name))
+            result = check_content(load_json(args.path.parent, args.path.name), artifact_root=args.artifact_root,
+                                   evidence_copy=args.evidence_copy)
         elif args.command == "reading-check":
             result = check_handoff(load_json(args.source.parent, args.source.name),
                                    load_json(args.path.parent, args.path.name),
@@ -118,6 +124,9 @@ def main(argv=None):
             result = validate_receipt(data, root, args.artifact_root)
         elif args.command == "channel":
             result = read_channel(root, args.name)
+        elif args.command == "bootstrap":
+            print(render_bootstrap(root, args.project, args.channel), end="")
+            return 0
         elif args.command == "release-create":
             result = create_release(root, args.version, args.commit)
         else:

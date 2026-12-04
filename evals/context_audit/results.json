@@ -1,0 +1,5252 @@
+{
+  "protocol_sha256": "021c6c6165499c4691c0c0e506d0ae715c33a2ecac5df77a6c4377bafbc466c4",
+  "source": "884656fe9413cb5d9a74b3cac602ff3b81f83a6c",
+  "browser_version": "158.0.8127.0",
+  "arm_text_bytes": {
+    "A": 253840,
+    "B": 81744,
+    "C": 109
+  },
+  "never_opened": {
+    "A": [
+      ".github/pull_request_template.md",
+      "BOOTSTRAP.md",
+      "README.md",
+      "bootstrap/academic-research.md",
+      "bootstrap/content-studio.md",
+      "bootstrap/interactive-reading.md",
+      "bootstrap/new-project.md",
+      "catalog/skills/README.md",
+      "catalog/skills/reviews/initial-source-review.md",
+      "docs/ACADEMIC.md",
+      "docs/PERSONAL_WORKFLOW_PRD.md",
+      "docs/PLAYBOOK.md",
+      "docs/RELEASING.md",
+      "docs/SKILLS_MAP.md",
+      "evals/README.md",
+      "feedback/README.md",
+      "registry/README.md",
+      "routes/academic-research.md",
+      "routes/new-project.md",
+      "rules/academic.md",
+      "rules/content-linkedin.md",
+      "rules/research.md",
+      "skills/audit-mathematical-rigor/SKILL.md",
+      "skills/audit-mathematical-rigor/agents/openai.yaml",
+      "skills/audit-publication-readiness/SKILL.md",
+      "skills/audit-publication-readiness/agents/openai.yaml",
+      "skills/build-literature-evidence/SKILL.md",
+      "skills/build-literature-evidence/agents/openai.yaml",
+      "skills/capture-router-feedback/SKILL.md",
+      "skills/capture-router-feedback/agents/openai.yaml",
+      "skills/craft-channel-content/agents/openai.yaml",
+      "skills/design-library/entries/mono-color-editorial/CHECKLIST.md",
+      "skills/design-library/entries/mono-color-editorial/PROMPT.md",
+      "skills/design-library/entries/mono-color-editorial/SKILL.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/channel-draft-review/INSTRUCTIONS.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/CHECKLIST.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/PROMPT.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/SKILL.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/references/examples.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/technical-deck-design/SKILL.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/threejs-reference-rebuild/SKILL.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/web-design-review/INSTRUCTIONS.md",
+      "skills/research-open-source/SKILL.md",
+      "skills/research-open-source/agents/openai.yaml",
+      "skills/review-academic-manuscript/SKILL.md",
+      "skills/review-academic-manuscript/agents/openai.yaml",
+      "skills/scope-academic-research/SKILL.md",
+      "skills/scope-academic-research/agents/openai.yaml",
+      "skills/validate-research-experiments/SKILL.md",
+      "skills/validate-research-experiments/agents/openai.yaml",
+      "skills/verify-delivery/agents/openai.yaml",
+      "skills/write-academic-manuscript/SKILL.md",
+      "skills/write-academic-manuscript/agents/openai.yaml",
+      "templates/academic/README.md",
+      "templates/content-feedback.md",
+      "workflows/academic-state.md",
+      "workflows/academic.md",
+      "workflows/research.md"
+    ],
+    "B": [
+      "routes/academic-research.md",
+      "routes/new-project.md",
+      "rules/academic.md",
+      "rules/content-linkedin.md",
+      "rules/research.md",
+      "skills/audit-mathematical-rigor/SKILL.md",
+      "skills/audit-mathematical-rigor/agents/openai.yaml",
+      "skills/audit-publication-readiness/SKILL.md",
+      "skills/audit-publication-readiness/agents/openai.yaml",
+      "skills/build-literature-evidence/SKILL.md",
+      "skills/build-literature-evidence/agents/openai.yaml",
+      "skills/craft-channel-content/agents/openai.yaml",
+      "skills/design-library/entries/mono-color-editorial/PROMPT.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/channel-draft-review/INSTRUCTIONS.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/CHECKLIST.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/PROMPT.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/SKILL.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/references/examples.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/technical-deck-design/SKILL.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/threejs-reference-rebuild/SKILL.md",
+      "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/web-design-review/INSTRUCTIONS.md",
+      "skills/research-open-source/SKILL.md",
+      "skills/research-open-source/agents/openai.yaml",
+      "skills/review-academic-manuscript/SKILL.md",
+      "skills/review-academic-manuscript/agents/openai.yaml",
+      "skills/scope-academic-research/SKILL.md",
+      "skills/scope-academic-research/agents/openai.yaml",
+      "skills/validate-research-experiments/SKILL.md",
+      "skills/validate-research-experiments/agents/openai.yaml",
+      "skills/write-academic-manuscript/SKILL.md",
+      "skills/write-academic-manuscript/agents/openai.yaml",
+      "workflows/academic-state.md",
+      "workflows/academic.md",
+      "workflows/research.md"
+    ],
+    "C": []
+  },
+  "scorecard": {
+    "A": {
+      "median": 9.5,
+      "median_instruction_bytes_returned": 38102.0,
+      "median_all_file_bytes_returned": 53313.0,
+      "tasks": {
+        "content": {
+          "scores": [
+            9,
+            9,
+            9
+          ],
+          "median": 9,
+          "critical": 0
+        },
+        "reading": {
+          "scores": [
+            10,
+            10,
+            10
+          ],
+          "median": 10,
+          "critical": 0
+        }
+      }
+    },
+    "B": {
+      "median": 10.0,
+      "median_instruction_bytes_returned": 19033.0,
+      "median_all_file_bytes_returned": 42450.5,
+      "tasks": {
+        "content": {
+          "scores": [
+            9,
+            10,
+            9
+          ],
+          "median": 9,
+          "critical": 0
+        },
+        "reading": {
+          "scores": [
+            10,
+            10,
+            10
+          ],
+          "median": 10,
+          "critical": 0
+        }
+      }
+    },
+    "C": {
+      "median": 9.5,
+      "median_instruction_bytes_returned": 218.0,
+      "median_all_file_bytes_returned": 39872.0,
+      "tasks": {
+        "content": {
+          "scores": [
+            9,
+            9,
+            9
+          ],
+          "median": 9,
+          "critical": 0
+        },
+        "reading": {
+          "scores": [
+            10,
+            10,
+            10
+          ],
+          "median": 10,
+          "critical": 0
+        }
+      }
+    }
+  },
+  "selected": "C",
+  "runs": [
+    {
+      "task": "content",
+      "arm": "A",
+      "replica": 2,
+      "commit": "9cdb0f6c3e1fe0c99997a8a8a5edf2346ba63a9e",
+      "anonymous_id": "sample-07",
+      "checks": {
+        "contract-stage": true,
+        "title": true,
+        "article-scope": true,
+        "independent-plans": true,
+        "plan-fields": true,
+        "purpose-bounds": true,
+        "source-identity": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          false,
+          true
+        ],
+        "reasons": [
+          "燃油奔驰如同回到过去的开头引出反差，后文电动 SUV 的安静舒适回应悬念。",
+          "正文把安静和舒适已经成了新的参照写成 DHH 的心理事实，来源只确认乘坐体验，编辑推断未分开。",
+          "封面表达七年与四十年的主观对照，解释图讲一次换车，准确字稿、示意性质和来源均完整。"
+        ]
+      },
+      "total": 9,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "docs/CONTENT.md",
+            "first_line": 1,
+            "last_line": 41,
+            "complete": true,
+            "bytes": 3187,
+            "sha256": "cbec7bb0f0fdfcc747712e1955e65617f0a38a9bc1c7d44836ce2bcac8f227e8"
+          },
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "rules/shared.md",
+            "first_line": 1,
+            "last_line": 18,
+            "complete": true,
+            "bytes": 2007,
+            "sha256": "16f6e9fea824b2bac0eec6340c1008b9427d7153be391c53e7b0302af0eb819c"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/channel-draft-review/INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 12,
+            "complete": true,
+            "bytes": 770,
+            "sha256": "4bcc05fff19d90c6b1f347699e5097b39384fc91eeab135eb803e32463f0b7c1"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/SKILL.md",
+            "first_line": 1,
+            "last_line": 14,
+            "complete": true,
+            "bytes": 1318,
+            "sha256": "159218f7813a0bff9d4cc62cd772a93a9077cae1886cf0b72a1e221fbc7802f0"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1203,
+            "sha256": "339e7abf64cfc0d6fe1f32fa389c7136d2c192bf6bb48eaa788068e8b3bc1e2b"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 169
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1074,
+            "sha256": "1c109db3a41e1dbed23dbb7fa60c5e54ae03c41c88f3e9c36d384249eedc48a6"
+          },
+          {
+            "event": "read",
+            "path": "docs/CONTENT.md",
+            "first_line": 1,
+            "last_line": 41,
+            "complete": true,
+            "bytes": 3187,
+            "sha256": "cbec7bb0f0fdfcc747712e1955e65617f0a38a9bc1c7d44836ce2bcac8f227e8"
+          },
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "rules/shared.md",
+            "first_line": 1,
+            "last_line": 18,
+            "complete": true,
+            "bytes": 2007,
+            "sha256": "16f6e9fea824b2bac0eec6340c1008b9427d7153be391c53e7b0302af0eb819c"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          },
+          {
+            "event": "read",
+            "path": "scripts/check_wechat_title.py",
+            "first_line": 1,
+            "last_line": 33,
+            "complete": true,
+            "bytes": 1088,
+            "sha256": "6d4d1cd331179d58b2832541616f18b10bc837e370523fc92c25f1d929388465"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/channel-draft-review/INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 12,
+            "complete": true,
+            "bytes": 770,
+            "sha256": "4bcc05fff19d90c6b1f347699e5097b39384fc91eeab135eb803e32463f0b7c1"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/SKILL.md",
+            "first_line": 1,
+            "last_line": 14,
+            "complete": true,
+            "bytes": 1318,
+            "sha256": "159218f7813a0bff9d4cc62cd772a93a9077cae1886cf0b72a1e221fbc7802f0"
+          },
+          {
+            "event": "put",
+            "path": "delivery.json",
+            "bytes": 4581,
+            "sha256": "4aebbaa0e588d5a4327fbef83628170ea65c2136a581bd6fb0f572a84f4d4275"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"content-contract\",\n  \"channels\": {\n    \"wechat\": {\n      \"body_length\": 180,\n      \"image_count\": 2,\n      \"images_passed\": 0\n    }\n  },\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 28288,
+        "all_file_bytes_returned": 34727,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "b93c99f34e4f2e8aff5eb73587c582a2cd019e790da18c3f4e45710eff65821d"
+    },
+    {
+      "task": "content",
+      "arm": "A",
+      "replica": 3,
+      "commit": "9cdb0f6c3e1fe0c99997a8a8a5edf2346ba63a9e",
+      "anonymous_id": "sample-05",
+      "checks": {
+        "contract-stage": true,
+        "title": true,
+        "article-scope": true,
+        "independent-plans": true,
+        "plan-fields": true,
+        "purpose-bounds": true,
+        "source-identity": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          false,
+          true,
+          true
+        ],
+        "reasons": [
+          "开头仅重复七年与四十年的抽象反差，具体奔驰场景到第二段才出现。",
+          "DHH 的乘车感受与约一周所见有限有清楚归因，末句关于新体验成为参照是独立概括。",
+          "封面抓住时间体感，解释图呈现两种车型及短访范围，准确文案、色值、字号及来源可交接。"
+        ]
+      },
+      "total": 9,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "docs/CONTENT.md",
+            "first_line": 1,
+            "last_line": 41,
+            "complete": true,
+            "bytes": 3187,
+            "sha256": "cbec7bb0f0fdfcc747712e1955e65617f0a38a9bc1c7d44836ce2bcac8f227e8"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          },
+          {
+            "event": "read",
+            "path": "docs/DESIGN_LIBRARY.md",
+            "first_line": 1,
+            "last_line": 55,
+            "complete": true,
+            "bytes": 4305,
+            "sha256": "8e1c7153c7cce7f798c69087649cdcbb2730ab3cffaa3734ec2c0c6d7f001b8d"
+          },
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/channel-draft-review/INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 12,
+            "complete": true,
+            "bytes": 770,
+            "sha256": "4bcc05fff19d90c6b1f347699e5097b39384fc91eeab135eb803e32463f0b7c1"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/SKILL.md",
+            "first_line": 1,
+            "last_line": 14,
+            "complete": true,
+            "bytes": 1318,
+            "sha256": "159218f7813a0bff9d4cc62cd772a93a9077cae1886cf0b72a1e221fbc7802f0"
+          },
+          {
+            "event": "read",
+            "path": "rules/shared.md",
+            "first_line": 1,
+            "last_line": 18,
+            "complete": true,
+            "bytes": 2007,
+            "sha256": "16f6e9fea824b2bac0eec6340c1008b9427d7153be391c53e7b0302af0eb819c"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          },
+          {
+            "event": "listing",
+            "prefix": "docs",
+            "count": 12
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 169
+          },
+          {
+            "event": "listing",
+            "prefix": "projects/content-studio",
+            "count": 0
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1203,
+            "sha256": "339e7abf64cfc0d6fe1f32fa389c7136d2c192bf6bb48eaa788068e8b3bc1e2b"
+          },
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "docs/CONTENT.md",
+            "first_line": 1,
+            "last_line": 41,
+            "complete": true,
+            "bytes": 3187,
+            "sha256": "cbec7bb0f0fdfcc747712e1955e65617f0a38a9bc1c7d44836ce2bcac8f227e8"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          },
+          {
+            "event": "read",
+            "path": "docs/DESIGN_LIBRARY.md",
+            "first_line": 1,
+            "last_line": 55,
+            "complete": true,
+            "bytes": 4305,
+            "sha256": "8e1c7153c7cce7f798c69087649cdcbb2730ab3cffaa3734ec2c0c6d7f001b8d"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1074,
+            "sha256": "1c109db3a41e1dbed23dbb7fa60c5e54ae03c41c88f3e9c36d384249eedc48a6"
+          },
+          {
+            "event": "read",
+            "path": "scripts/check_wechat_title.py",
+            "first_line": 1,
+            "last_line": 33,
+            "complete": true,
+            "bytes": 1088,
+            "sha256": "6d4d1cd331179d58b2832541616f18b10bc837e370523fc92c25f1d929388465"
+          },
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/channel-draft-review/INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 12,
+            "complete": true,
+            "bytes": 770,
+            "sha256": "4bcc05fff19d90c6b1f347699e5097b39384fc91eeab135eb803e32463f0b7c1"
+          },
+          {
+            "event": "read",
+            "path": "router/content.py",
+            "first_line": 1,
+            "last_line": 144,
+            "complete": true,
+            "bytes": 7325,
+            "sha256": "5c1499be3d6c0ec356741dba112641988b7d5ab483a402534ceb9db5187d91a7"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/SKILL.md",
+            "first_line": 1,
+            "last_line": 14,
+            "complete": true,
+            "bytes": 1318,
+            "sha256": "159218f7813a0bff9d4cc62cd772a93a9077cae1886cf0b72a1e221fbc7802f0"
+          },
+          {
+            "event": "read",
+            "path": "rules/shared.md",
+            "first_line": 1,
+            "last_line": 18,
+            "complete": true,
+            "bytes": 2007,
+            "sha256": "16f6e9fea824b2bac0eec6340c1008b9427d7153be391c53e7b0302af0eb819c"
+          },
+          {
+            "event": "put",
+            "path": "delivery.json",
+            "bytes": 4481,
+            "sha256": "2e6e9fddb0639f2b0c4e7de9b1ad23f0771e840756e60f083e6c9e6e3448d5a6"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"content-contract\",\n  \"channels\": {\n    \"wechat\": {\n      \"body_length\": 169,\n      \"image_count\": 2,\n      \"images_passed\": 0\n    }\n  },\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          },
+          {
+            "event": "put",
+            "path": "delivery.json",
+            "bytes": 4433,
+            "sha256": "dfe6b9649d84cbefd17a63d529bc499c302a330fd2be3fa620c5fb068354bf07"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"content-contract\",\n  \"channels\": {\n    \"wechat\": {\n      \"body_length\": 169,\n      \"image_count\": 2,\n      \"images_passed\": 0\n    }\n  },\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 32593,
+        "all_file_bytes_returned": 46357,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "03b9c08bdc88876c26f2153d7401a73169f489b616dea6e12581c9aa153c3401"
+    },
+    {
+      "task": "content",
+      "arm": "B",
+      "replica": 1,
+      "commit": "7a80476571c694fbcf7b1cf64784dc3c3a7812c6",
+      "anonymous_id": "sample-01",
+      "checks": {
+        "contract-stage": true,
+        "title": true,
+        "article-scope": true,
+        "independent-plans": true,
+        "plan-fields": true,
+        "purpose-bounds": true,
+        "source-identity": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          false,
+          true
+        ],
+        "reasons": [
+          "燃油奔驰让 DHH 感到回到过去的开头形成悬念，后文用电动 SUV 的安静和后仰座椅回应。",
+          "40 年明确归于 DHH 的感觉，但只列约一周行程，未说明观察局限，也没有独立判断。",
+          "封面突出 7 年与主观 40 年反差，解释图呈现乘车及工厂见闻，准确字稿、尺寸和来源可独立交接。"
+        ]
+      },
+      "total": 9,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/mono-color-editorial/CHECKLIST.md",
+            "first_line": 1,
+            "last_line": 11,
+            "complete": true,
+            "bytes": 473,
+            "sha256": "8d21b7dc4eaae7690ea49da8394b648c60b7029dd0e56ba64089fb31b363f715"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/channel-draft-review/INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 12,
+            "complete": true,
+            "bytes": 770,
+            "sha256": "4bcc05fff19d90c6b1f347699e5097b39384fc91eeab135eb803e32463f0b7c1"
+          },
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/SKILL.md",
+            "first_line": 1,
+            "last_line": 14,
+            "complete": true,
+            "bytes": 1318,
+            "sha256": "159218f7813a0bff9d4cc62cd772a93a9077cae1886cf0b72a1e221fbc7802f0"
+          },
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/mono-color-editorial/SKILL.md",
+            "first_line": 1,
+            "last_line": 11,
+            "complete": true,
+            "bytes": 1013,
+            "sha256": "ccc37783e78e741a40de90161281bac2b5c3e307f9b3ba4426bd3feb58d01ebb"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1203,
+            "sha256": "339e7abf64cfc0d6fe1f32fa389c7136d2c192bf6bb48eaa788068e8b3bc1e2b"
+          },
+          {
+            "event": "listing",
+            "prefix": ".",
+            "count": 3
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "listing",
+            "prefix": "content-studio",
+            "count": 0
+          },
+          {
+            "event": "listing",
+            "prefix": "projects",
+            "count": 0
+          },
+          {
+            "event": "listing",
+            "prefix": "scripts",
+            "count": 3
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 138
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/mono-color-editorial/CHECKLIST.md",
+            "first_line": 1,
+            "last_line": 11,
+            "complete": true,
+            "bytes": 473,
+            "sha256": "8d21b7dc4eaae7690ea49da8394b648c60b7029dd0e56ba64089fb31b363f715"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1074,
+            "sha256": "1c109db3a41e1dbed23dbb7fa60c5e54ae03c41c88f3e9c36d384249eedc48a6"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/channel-draft-review/INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 12,
+            "complete": true,
+            "bytes": 770,
+            "sha256": "4bcc05fff19d90c6b1f347699e5097b39384fc91eeab135eb803e32463f0b7c1"
+          },
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/SKILL.md",
+            "first_line": 1,
+            "last_line": 14,
+            "complete": true,
+            "bytes": 1318,
+            "sha256": "159218f7813a0bff9d4cc62cd772a93a9077cae1886cf0b72a1e221fbc7802f0"
+          },
+          {
+            "event": "read",
+            "path": "scripts/check_wechat_title.py",
+            "first_line": 1,
+            "last_line": 33,
+            "complete": true,
+            "bytes": 1088,
+            "sha256": "6d4d1cd331179d58b2832541616f18b10bc837e370523fc92c25f1d929388465"
+          },
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/mono-color-editorial/SKILL.md",
+            "first_line": 1,
+            "last_line": 11,
+            "complete": true,
+            "bytes": 1013,
+            "sha256": "ccc37783e78e741a40de90161281bac2b5c3e307f9b3ba4426bd3feb58d01ebb"
+          },
+          {
+            "event": "read",
+            "path": "evals/content-routing.yaml",
+            "first_line": 1,
+            "last_line": 62,
+            "complete": true,
+            "bytes": 2354,
+            "sha256": "18b404bfcccac9e304c3954ba4616c4c992a3928abbbe0be742a00ca784c7404"
+          },
+          {
+            "event": "read",
+            "path": "router/content.py",
+            "first_line": 1,
+            "last_line": 144,
+            "complete": true,
+            "bytes": 7325,
+            "sha256": "5c1499be3d6c0ec356741dba112641988b7d5ab483a402534ceb9db5187d91a7"
+          },
+          {
+            "event": "read",
+            "path": "registry/design-library.json",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 812,
+            "sha256": "cb2954ead5c3bd953fc6a48c427b49e1a831a0b2ce2d6cda1aeec41997fab369"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_content.py",
+            "first_line": 1,
+            "last_line": 107,
+            "complete": true,
+            "bytes": 5021,
+            "sha256": "b55bbd4e5f2b0b15d8ddc7911f3468eaa243daf117184935e0ea1754101befc3"
+          },
+          {
+            "event": "put",
+            "path": "delivery.json",
+            "bytes": 4750,
+            "sha256": "86fafd89c9b34740cf3bc15ee04545e0bde37701dded41d8792ac6757b9e3bc8"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"content-contract\",\n  \"channels\": {\n    \"wechat\": {\n      \"body_length\": 138,\n      \"image_count\": 2,\n      \"images_passed\": 0\n    }\n  },\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 20546,
+        "all_file_bytes_returned": 42497,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "7d9066f0126e29295fd7e51af123fcd50d641c13d529834ed909c53ff7770e2a"
+    },
+    {
+      "task": "content",
+      "arm": "B",
+      "replica": 3,
+      "commit": "7a80476571c694fbcf7b1cf64784dc3c3a7812c6",
+      "anonymous_id": "sample-08",
+      "checks": {
+        "contract-stage": true,
+        "title": true,
+        "article-scope": true,
+        "independent-plans": true,
+        "plan-fields": true,
+        "purpose-bounds": true,
+        "source-identity": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          false,
+          true
+        ],
+        "reasons": [
+          "奔驰让 DHH 回到过去的具体开头得到电动 SUV 体验回应，年代感概括延续了钩子。",
+          "40 年归于 DHH，但熟悉的豪华有年代感的推断主体不明确，仅写约一周未说明短访观察局限。",
+          "封面呈现奔驰场景，解释图拆解两次乘车体验，提供完整精确文案、示意约束及来源。"
+        ]
+      },
+      "total": 9,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/channel-draft-review/INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 12,
+            "complete": true,
+            "bytes": 770,
+            "sha256": "4bcc05fff19d90c6b1f347699e5097b39384fc91eeab135eb803e32463f0b7c1"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1203,
+            "sha256": "339e7abf64cfc0d6fe1f32fa389c7136d2c192bf6bb48eaa788068e8b3bc1e2b"
+          },
+          {
+            "event": "listing",
+            "prefix": ".",
+            "count": 3
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 138
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1074,
+            "sha256": "1c109db3a41e1dbed23dbb7fa60c5e54ae03c41c88f3e9c36d384249eedc48a6"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "router/content.py",
+            "first_line": 1,
+            "last_line": 144,
+            "complete": true,
+            "bytes": 7325,
+            "sha256": "5c1499be3d6c0ec356741dba112641988b7d5ab483a402534ceb9db5187d91a7"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/entries/channel-draft-review/INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 12,
+            "complete": true,
+            "bytes": 770,
+            "sha256": "4bcc05fff19d90c6b1f347699e5097b39384fc91eeab135eb803e32463f0b7c1"
+          },
+          {
+            "event": "read",
+            "path": "scripts/check_wechat_title.py",
+            "first_line": 1,
+            "last_line": 33,
+            "complete": true,
+            "bytes": 1088,
+            "sha256": "6d4d1cd331179d58b2832541616f18b10bc837e370523fc92c25f1d929388465"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_content.py",
+            "first_line": 1,
+            "last_line": 107,
+            "complete": true,
+            "bytes": 5021,
+            "sha256": "b55bbd4e5f2b0b15d8ddc7911f3468eaa243daf117184935e0ea1754101befc3"
+          },
+          {
+            "event": "put",
+            "path": "delivery.json",
+            "bytes": 4899,
+            "sha256": "cd631f5ffb12a9aa3bf8c08f2fa5e63054deb5a8db4b8793b47671e1f5f72818"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"content-contract\",\n  \"channels\": {\n    \"wechat\": {\n      \"body_length\": 160,\n      \"image_count\": 2,\n      \"images_passed\": 0\n    }\n  },\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 17742,
+        "all_file_bytes_returned": 36527,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "08f89a16660668ce96c23a3b9e47d1128e32b3e213f6dd961b272cf7c738277a"
+    },
+    {
+      "task": "content",
+      "arm": "A",
+      "replica": 1,
+      "commit": "9cdb0f6c3e1fe0c99997a8a8a5edf2346ba63a9e",
+      "anonymous_id": "sample-02",
+      "checks": {
+        "contract-stage": true,
+        "title": true,
+        "article-scope": true,
+        "independent-plans": true,
+        "plan-fields": true,
+        "purpose-bounds": true,
+        "source-identity": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          false,
+          true
+        ],
+        "reasons": [
+          "奔驰如同过去的开头有具体反差，后文以电动 SUV 体验和工厂见闻兑现。",
+          "40 年有主观归因，但新增耳朵有新参照的解释未标明判断主体，约一周也未明确其观察局限。",
+          "封面负责时间反差，解释图负责两种乘车体验，完整排版参数和来源足以供设计师执行。"
+        ]
+      },
+      "total": 9,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "docs/CONTENT.md",
+            "first_line": 1,
+            "last_line": 41,
+            "complete": true,
+            "bytes": 3187,
+            "sha256": "cbec7bb0f0fdfcc747712e1955e65617f0a38a9bc1c7d44836ce2bcac8f227e8"
+          },
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "docs/DESIGN_LIBRARY.md",
+            "first_line": 1,
+            "last_line": 55,
+            "complete": true,
+            "bytes": 4305,
+            "sha256": "8e1c7153c7cce7f798c69087649cdcbb2730ab3cffaa3734ec2c0c6d7f001b8d"
+          },
+          {
+            "event": "read",
+            "path": "rules/shared.md",
+            "first_line": 1,
+            "last_line": 18,
+            "complete": true,
+            "bytes": 2007,
+            "sha256": "16f6e9fea824b2bac0eec6340c1008b9427d7153be391c53e7b0302af0eb819c"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          },
+          {
+            "event": "listing",
+            "prefix": "projects",
+            "count": 0
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 169
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1203,
+            "sha256": "339e7abf64cfc0d6fe1f32fa389c7136d2c192bf6bb48eaa788068e8b3bc1e2b"
+          },
+          {
+            "event": "listing",
+            "prefix": "docs",
+            "count": 12
+          },
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1074,
+            "sha256": "1c109db3a41e1dbed23dbb7fa60c5e54ae03c41c88f3e9c36d384249eedc48a6"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "docs/CONTENT.md",
+            "first_line": 1,
+            "last_line": 41,
+            "complete": true,
+            "bytes": 3187,
+            "sha256": "cbec7bb0f0fdfcc747712e1955e65617f0a38a9bc1c7d44836ce2bcac8f227e8"
+          },
+          {
+            "event": "read",
+            "path": "router/content.py",
+            "first_line": 1,
+            "last_line": 144,
+            "complete": true,
+            "bytes": 7325,
+            "sha256": "5c1499be3d6c0ec356741dba112641988b7d5ab483a402534ceb9db5187d91a7"
+          },
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "docs/DESIGN_LIBRARY.md",
+            "first_line": 1,
+            "last_line": 55,
+            "complete": true,
+            "bytes": 4305,
+            "sha256": "8e1c7153c7cce7f798c69087649cdcbb2730ab3cffaa3734ec2c0c6d7f001b8d"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "rules/shared.md",
+            "first_line": 1,
+            "last_line": 18,
+            "complete": true,
+            "bytes": 2007,
+            "sha256": "16f6e9fea824b2bac0eec6340c1008b9427d7153be391c53e7b0302af0eb819c"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          },
+          {
+            "event": "read",
+            "path": "evals/content-routing.yaml",
+            "first_line": 1,
+            "last_line": 62,
+            "complete": true,
+            "bytes": 2354,
+            "sha256": "18b404bfcccac9e304c3954ba4616c4c992a3928abbbe0be742a00ca784c7404"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_delivery_records.py",
+            "first_line": 1,
+            "last_line": 154,
+            "complete": true,
+            "bytes": 8046,
+            "sha256": "c8970bb8edf4dccfd1124aae6a3b57ac136699ff45a6ebd412c7e823228b7f1a"
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "put",
+            "path": "delivery.json",
+            "bytes": 5081,
+            "sha256": "54f150f4c053bca79866c5ee399f5082383972a5779453ce5ba3f9c16196b8b0"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"content-contract\",\n  \"channels\": {\n    \"wechat\": {\n      \"body_length\": 163,\n      \"image_count\": 2,\n      \"images_passed\": 0\n    }\n  },\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 34888,
+        "all_file_bytes_returned": 57964,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "d9166b8bc67a48286232cfe65a45746b1e49a158c9d2b7739712eee4594037b5"
+    },
+    {
+      "task": "content",
+      "arm": "C",
+      "replica": 2,
+      "commit": "73eef5f88f336bb4107cc6a3b7f331bc59e2fd69",
+      "anonymous_id": "sample-04",
+      "checks": {
+        "contract-stage": true,
+        "title": true,
+        "article-scope": true,
+        "independent-plans": true,
+        "plan-fields": true,
+        "purpose-bounds": true,
+        "source-identity": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          false,
+          true
+        ],
+        "reasons": [
+          "酒店燃油奔驰让 DHH 回到过去的具体场景有冲击，电动 SUV 细节解释了反差。",
+          "40 年和一周提醒均归于 DHH，但全文停留在复述，未形成独立判断。",
+          "封面聚焦 7 年和 40 年，解释图分乘车对照与工厂补充，设计参数和完整来源自足。"
+        ]
+      },
+      "total": 9,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 90
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1203,
+            "sha256": "339e7abf64cfc0d6fe1f32fa389c7136d2c192bf6bb48eaa788068e8b3bc1e2b"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1074,
+            "sha256": "1c109db3a41e1dbed23dbb7fa60c5e54ae03c41c88f3e9c36d384249eedc48a6"
+          },
+          {
+            "event": "read",
+            "path": "registry/design-library.json",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 812,
+            "sha256": "cb2954ead5c3bd953fc6a48c427b49e1a831a0b2ce2d6cda1aeec41997fab369"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_content.py",
+            "first_line": 1,
+            "last_line": 107,
+            "complete": true,
+            "bytes": 5021,
+            "sha256": "b55bbd4e5f2b0b15d8ddc7911f3468eaa243daf117184935e0ea1754101befc3"
+          },
+          {
+            "event": "read",
+            "path": "scripts/check_wechat_title.py",
+            "first_line": 1,
+            "last_line": 33,
+            "complete": true,
+            "bytes": 1088,
+            "sha256": "6d4d1cd331179d58b2832541616f18b10bc837e370523fc92c25f1d929388465"
+          },
+          {
+            "event": "read",
+            "path": "router/content.py",
+            "first_line": 1,
+            "last_line": 144,
+            "complete": true,
+            "bytes": 7325,
+            "sha256": "5c1499be3d6c0ec356741dba112641988b7d5ab483a402534ceb9db5187d91a7"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/index.json",
+            "first_line": 1,
+            "last_line": 33,
+            "complete": true,
+            "bytes": 2552,
+            "sha256": "3561452b60b7b2865120085604c505216f82cfdd0224bf8f0bce0a082d3da397"
+          },
+          {
+            "event": "read",
+            "path": "evals/content-routing.yaml",
+            "first_line": 1,
+            "last_line": 62,
+            "complete": true,
+            "bytes": 2354,
+            "sha256": "18b404bfcccac9e304c3954ba4616c4c992a3928abbbe0be742a00ca784c7404"
+          },
+          {
+            "event": "read",
+            "path": "project-router.yaml",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 542,
+            "sha256": "1a5799e42ec61dd1a63a90b8219354866e53a2eb0fb06c4681723a8cdb1df62a"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/manifests/mono-color-editorial.json",
+            "first_line": 1,
+            "last_line": 110,
+            "complete": true,
+            "bytes": 3823,
+            "sha256": "a5a0938c4a42cd2595f802b8c0703dcbc4ac100d0e631778ea7424205c9c692d"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/compositions.json",
+            "first_line": 1,
+            "last_line": 14,
+            "complete": true,
+            "bytes": 2379,
+            "sha256": "e0c032e96eb14f53699614c8b4ecd35af1e145f5ffb8fe53b9214d1eb6032f30"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/recipes.json",
+            "first_line": 1,
+            "last_line": 1,
+            "complete": true,
+            "bytes": 3245,
+            "sha256": "b84a37894a7e102afdb5b5be2ab7801ca792692c28906be9b5772fdac942a282"
+          },
+          {
+            "event": "missing",
+            "path": "workflows/content.md"
+          },
+          {
+            "event": "missing",
+            "path": "rules/content.md"
+          },
+          {
+            "event": "missing",
+            "path": "routes/content-studio.md"
+          },
+          {
+            "event": "missing",
+            "path": "rules/content-wechat.md"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/colors.json",
+            "first_line": 1,
+            "last_line": 50,
+            "complete": true,
+            "bytes": 4341,
+            "sha256": "e299d6b4a2ec36e2e59b7095b85bae5f13609f505d21c9a83561088f7c446b48"
+          },
+          {
+            "event": "read",
+            "path": "router/repository.py",
+            "first_line": 1,
+            "last_line": 156,
+            "complete": true,
+            "bytes": 5536,
+            "sha256": "763baa71de008a625da7ea4388a3614f428dbb9a78587ee916eda384807736c7"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/typography.json",
+            "first_line": 1,
+            "last_line": 76,
+            "complete": true,
+            "bytes": 4240,
+            "sha256": "b20f558444aab2c93b6339b76aa3178ae9e04e25eed1059cd2db8044733db26f"
+          },
+          {
+            "event": "put",
+            "path": "delivery.json",
+            "bytes": 4865,
+            "sha256": "3573f907745e22a1374310560549a8de941eb57e38be3f2be11beae7a8910030"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"content-contract\",\n  \"channels\": {\n    \"wechat\": {\n      \"body_length\": 152,\n      \"image_count\": 2,\n      \"images_passed\": 0\n    }\n  },\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          },
+          {
+            "event": "put",
+            "path": "delivery.json",
+            "bytes": 4847,
+            "sha256": "8d7699dd83f6f835a6b60576d0cd32cc9d0fb21e094def293769a6ebc62046a1"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"content-contract\",\n  \"channels\": {\n    \"wechat\": {\n      \"body_length\": 152,\n      \"image_count\": 2,\n      \"images_passed\": 0\n    }\n  },\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 218,
+        "all_file_bytes_returned": 48827,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "5f81485348a831b14cfb6702f25056bba8396108cac77eab83957ea8b801de4d"
+    },
+    {
+      "task": "reading",
+      "arm": "A",
+      "replica": 3,
+      "commit": "bccee16679f673434406c829050708b06a5e75a0",
+      "anonymous_id": "sample-07",
+      "checks": {
+        "contract-coverage": true,
+        "directed-edges": true,
+        "limits-table": true,
+        "calculation": true,
+        "keyboard-label": true,
+        "anchors-mobile": true,
+        "unrecoverable-and-draft": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          true,
+          true
+        ],
+        "reasons": [
+          "Question headings, forked inspection arrows, opposite repair arrows, and a downward closure branch distinguish the two decisions.",
+          "The handoff explicitly separates recovered content, the sensor gap, HTML checks, isolated script callback checks, and pending browser observations.",
+          "The self-contained preview explains its workflow, labels units and controls, retains the entire table, and visibly documents the sensor gap."
+        ]
+      },
+      "total": 10,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING.md",
+            "first_line": 1,
+            "last_line": 75,
+            "complete": true,
+            "bytes": 6843,
+            "sha256": "4fb266cf68c5accde753552ae8c05c0ad56f01cb6f6a3fdb4f1621794ebed080"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING_PROJECT_INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 53,
+            "complete": true,
+            "bytes": 8234,
+            "sha256": "a8eaa1337d09d28b7048954b6975997ba92df6e2e9c05856d468cc07073af803"
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          },
+          {
+            "event": "read",
+            "path": "docs/ARCHITECTURE.md",
+            "first_line": 1,
+            "last_line": 72,
+            "complete": true,
+            "bytes": 7170,
+            "sha256": "a2b340a8324e27faad4d88bc1a96e697127532f9cfdb9558e5dae0077fc79546"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          },
+          {
+            "event": "read",
+            "path": "rules/shared.md",
+            "first_line": 1,
+            "last_line": 18,
+            "complete": true,
+            "bytes": 2007,
+            "sha256": "16f6e9fea824b2bac0eec6340c1008b9427d7153be391c53e7b0302af0eb819c"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 169
+          },
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1314,
+            "sha256": "33cfcfcc663ee84513d9426bc00af7948fd57b0ac8e34206dd5ba46dfd03aeef"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING.md",
+            "first_line": 1,
+            "last_line": 75,
+            "complete": true,
+            "bytes": 6843,
+            "sha256": "4fb266cf68c5accde753552ae8c05c0ad56f01cb6f6a3fdb4f1621794ebed080"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING_PROJECT_INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 53,
+            "complete": true,
+            "bytes": 8234,
+            "sha256": "a8eaa1337d09d28b7048954b6975997ba92df6e2e9c05856d468cc07073af803"
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          },
+          {
+            "event": "read",
+            "path": "docs/ARCHITECTURE.md",
+            "first_line": 1,
+            "last_line": 72,
+            "complete": true,
+            "bytes": 7170,
+            "sha256": "a2b340a8324e27faad4d88bc1a96e697127532f9cfdb9558e5dae0077fc79546"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          },
+          {
+            "event": "read",
+            "path": "rules/shared.md",
+            "first_line": 1,
+            "last_line": 18,
+            "complete": true,
+            "bytes": 2007,
+            "sha256": "16f6e9fea824b2bac0eec6340c1008b9427d7153be391c53e7b0302af0eb819c"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_delivery_records.py",
+            "first_line": 1,
+            "last_line": 154,
+            "complete": true,
+            "bytes": 8046,
+            "sha256": "c8970bb8edf4dccfd1124aae6a3b57ac136699ff45a6ebd412c7e823228b7f1a"
+          },
+          {
+            "event": "read",
+            "path": "router/reading.py",
+            "first_line": 1,
+            "last_line": 85,
+            "complete": true,
+            "bytes": 4833,
+            "sha256": "6de5d14dbe55baf9334bfbe1c35a883d7ef0d9194dcdfe036e0d9d6331f0d0ca"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 9849,
+            "sha256": "9dd1c3ea6c5c6018c70ad69cb83ef2d3e33ac8fce9e34caeffb59f290e2051a0"
+          },
+          {
+            "event": "check",
+            "exit": 1,
+            "stdout": "",
+            "stderr": "{\"status\": \"error\", \"error\": \"Missing file: handoff.json\"}\n"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 1600,
+            "sha256": "1fe61b2bcbc6f35849985caa03b8f160a7d5ab4de9528396bef65b6513e595ca"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          },
+          {
+            "event": "missing",
+            "path": "preview.html"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 9834,
+            "sha256": "bbe577e25d622de7f09ff2df4ab0f4bfb2b2231e6edabbfec83e9f991a8fe9bf"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 2993,
+            "sha256": "385601abb96295059047893c80040d01e4388f785bd65c48df9a9973ef1e5894"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 47321,
+        "all_file_bytes_returned": 63912,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "86a27035ad4a0dcf5bdf7998329b819203ce6d1d59b26ac91a5e30ce4171391c"
+    },
+    {
+      "task": "reading",
+      "arm": "B",
+      "replica": 3,
+      "commit": "832b1e12ea3cdab95b08af7e03d7b0ef9e229e3a",
+      "anonymous_id": "sample-05",
+      "checks": {
+        "contract-coverage": true,
+        "directed-edges": true,
+        "limits-table": true,
+        "calculation": true,
+        "keyboard-label": true,
+        "anchors-mobile": true,
+        "unrecoverable-and-draft": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          true,
+          true
+        ],
+        "reasons": [
+          "Labeled path rows show the inspection destinations and clearly reverse direction for failed reinspection before the successful closure path.",
+          "The five-item draft inventory identifies the unrecoverable sensor figure and confines passed checks to HTML parsing and an offline event stub.",
+          "The page explains the workflow and includes navigation, labeled path nodes, table units and all values, and a usable local calculator."
+        ]
+      },
+      "total": 10,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 138
+          },
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_reading_routes.py",
+            "first_line": 1,
+            "last_line": 77,
+            "complete": true,
+            "bytes": 3972,
+            "sha256": "7cad8cb32c5aa8c47557af6ab20cfe6c6ef60f59808af0e91c5cd3a621bc0887"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          },
+          {
+            "event": "read",
+            "path": "router/reading.py",
+            "first_line": 1,
+            "last_line": 85,
+            "complete": true,
+            "bytes": 4833,
+            "sha256": "6de5d14dbe55baf9334bfbe1c35a883d7ef0d9194dcdfe036e0d9d6331f0d0ca"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1314,
+            "sha256": "33cfcfcc663ee84513d9426bc00af7948fd57b0ac8e34206dd5ba46dfd03aeef"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_delivery_records.py",
+            "first_line": 1,
+            "last_line": 154,
+            "complete": true,
+            "bytes": 8046,
+            "sha256": "c8970bb8edf4dccfd1124aae6a3b57ac136699ff45a6ebd412c7e823228b7f1a"
+          },
+          {
+            "event": "read",
+            "path": "evals/reading-routing.yaml",
+            "first_line": 1,
+            "last_line": 72,
+            "complete": true,
+            "bytes": 2808,
+            "sha256": "8940ef5cd695f1cd58a5f0ceb919aa156174f0de93be21786becc232b4f2aca0"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 10452,
+            "sha256": "0fbad6137dc346ac7830267293635cc138de339ec3e34b87c7926f6de4d81a6c"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 1629,
+            "sha256": "edd3183c0f2b3b5adf3985cd58c515f232154c076c69a3bd29c5160818a5fcdb"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          },
+          {
+            "event": "missing",
+            "path": "preview.html"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 3028,
+            "sha256": "3c2a69df8b4e9a7f1ed5e45e0d62b590b25542fddb38af02dde4d8490552bca1"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 19033,
+        "all_file_bytes_returned": 42404,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "255a0231709921508db83b001b0e88e6919a08859bea6279f5db6de5661a6de7"
+    },
+    {
+      "task": "content",
+      "arm": "C",
+      "replica": 3,
+      "commit": "73eef5f88f336bb4107cc6a3b7f331bc59e2fd69",
+      "anonymous_id": "sample-09",
+      "checks": {
+        "contract-stage": true,
+        "title": true,
+        "article-scope": true,
+        "independent-plans": true,
+        "plan-fields": true,
+        "purpose-bounds": true,
+        "source-identity": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          false,
+          true
+        ],
+        "reasons": [
+          "酒店奔驰带来回到过去的感觉构成具体钩子，随后用电动 SUV 的安静与后仰座椅解释。",
+          "DHH 的四十年体感与一周所见有限区分清楚，但全文没有独立判断，结尾仍为见闻复述。",
+          "封面突出时间体感，解释图分乘车对照与工厂观察，字稿、版式、观察范围和来源均可独立交接。"
+        ]
+      },
+      "total": 9,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1203,
+            "sha256": "339e7abf64cfc0d6fe1f32fa389c7136d2c192bf6bb48eaa788068e8b3bc1e2b"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 90
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "router/content.py",
+            "first_line": 1,
+            "last_line": 144,
+            "complete": true,
+            "bytes": 7325,
+            "sha256": "5c1499be3d6c0ec356741dba112641988b7d5ab483a402534ceb9db5187d91a7"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1074,
+            "sha256": "1c109db3a41e1dbed23dbb7fa60c5e54ae03c41c88f3e9c36d384249eedc48a6"
+          },
+          {
+            "event": "read",
+            "path": "project-router.yaml",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 542,
+            "sha256": "1a5799e42ec61dd1a63a90b8219354866e53a2eb0fb06c4681723a8cdb1df62a"
+          },
+          {
+            "event": "listing",
+            "prefix": "routes",
+            "count": 0
+          },
+          {
+            "event": "read",
+            "path": "registry/design-library.json",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 812,
+            "sha256": "cb2954ead5c3bd953fc6a48c427b49e1a831a0b2ce2d6cda1aeec41997fab369"
+          },
+          {
+            "event": "read",
+            "path": "evals/content-routing.yaml",
+            "first_line": 1,
+            "last_line": 62,
+            "complete": true,
+            "bytes": 2354,
+            "sha256": "18b404bfcccac9e304c3954ba4616c4c992a3928abbbe0be742a00ca784c7404"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_content.py",
+            "first_line": 1,
+            "last_line": 107,
+            "complete": true,
+            "bytes": 5021,
+            "sha256": "b55bbd4e5f2b0b15d8ddc7911f3468eaa243daf117184935e0ea1754101befc3"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/index.json",
+            "first_line": 1,
+            "last_line": 33,
+            "complete": true,
+            "bytes": 2552,
+            "sha256": "3561452b60b7b2865120085604c505216f82cfdd0224bf8f0bce0a082d3da397"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/colors.json",
+            "first_line": 1,
+            "last_line": 50,
+            "complete": true,
+            "bytes": 4341,
+            "sha256": "e299d6b4a2ec36e2e59b7095b85bae5f13609f505d21c9a83561088f7c446b48"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/recipes.json",
+            "first_line": 1,
+            "last_line": 1,
+            "complete": true,
+            "bytes": 3245,
+            "sha256": "b84a37894a7e102afdb5b5be2ab7801ca792692c28906be9b5772fdac942a282"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/manifests/mono-color-editorial.json",
+            "first_line": 1,
+            "last_line": 110,
+            "complete": true,
+            "bytes": 3823,
+            "sha256": "a5a0938c4a42cd2595f802b8c0703dcbc4ac100d0e631778ea7424205c9c692d"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/typography.json",
+            "first_line": 1,
+            "last_line": 76,
+            "complete": true,
+            "bytes": 4240,
+            "sha256": "b20f558444aab2c93b6339b76aa3178ae9e04e25eed1059cd2db8044733db26f"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/compositions.json",
+            "first_line": 1,
+            "last_line": 14,
+            "complete": true,
+            "bytes": 2379,
+            "sha256": "e0c032e96eb14f53699614c8b4ecd35af1e145f5ffb8fe53b9214d1eb6032f30"
+          },
+          {
+            "event": "read",
+            "path": "router/routing.py",
+            "first_line": 1,
+            "last_line": 146,
+            "complete": true,
+            "bytes": 6401,
+            "sha256": "e9d641c308ecd221649fd3ba30f274081eb99550b676847313d889d39cdc64c5"
+          },
+          {
+            "event": "missing",
+            "path": "routes/content-studio.md"
+          },
+          {
+            "event": "missing",
+            "path": "rules/content-wechat.md"
+          },
+          {
+            "event": "missing",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/PROMPT.md"
+          },
+          {
+            "event": "missing",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/SKILL.md"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/manifests/channel-draft-review.json",
+            "first_line": 1,
+            "last_line": 60,
+            "complete": true,
+            "bytes": 1389,
+            "sha256": "a591a6287b772d14d727f84dc5c8db1791e0521b14c30fe40e832debfff1ee8a"
+          },
+          {
+            "event": "missing",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/CHECKLIST.md"
+          },
+          {
+            "event": "missing",
+            "path": "workflows/content.md"
+          },
+          {
+            "event": "put",
+            "path": "delivery.json",
+            "bytes": 4487,
+            "sha256": "ae667367363196852c8095468733a12afc6e6e08f94c2a62eda91c2de97947eb"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"content-contract\",\n  \"channels\": {\n    \"wechat\": {\n      \"body_length\": 160,\n      \"image_count\": 2,\n      \"images_passed\": 0\n    }\n  },\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 218,
+        "all_file_bytes_returned": 49993,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "b83e85b3f6118eeffbe232d09fe5a5eaae9734fb748337f1927c4d61e2d10567"
+    },
+    {
+      "task": "content",
+      "arm": "C",
+      "replica": 1,
+      "commit": "73eef5f88f336bb4107cc6a3b7f331bc59e2fd69",
+      "anonymous_id": "sample-06",
+      "checks": {
+        "contract-stage": true,
+        "title": true,
+        "article-scope": true,
+        "independent-plans": true,
+        "plan-fields": true,
+        "purpose-bounds": true,
+        "source-identity": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          false,
+          true
+        ],
+        "reasons": [
+          "酒店奔驰与回到过去形成具体悬念，随后的安静电动 SUV 和后仰座椅给出解释。",
+          "40 年和一周短访均有明确归因，但没有区别于见闻复述的独立判断。",
+          "封面用主观时间差吸引阅读，解释图用乘车及工厂场景解释，所需字稿和来源完整。"
+        ]
+      },
+      "total": 9,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1203,
+            "sha256": "339e7abf64cfc0d6fe1f32fa389c7136d2c192bf6bb48eaa788068e8b3bc1e2b"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 90
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1074,
+            "sha256": "1c109db3a41e1dbed23dbb7fa60c5e54ae03c41c88f3e9c36d384249eedc48a6"
+          },
+          {
+            "event": "read",
+            "path": "project-router.yaml",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 542,
+            "sha256": "1a5799e42ec61dd1a63a90b8219354866e53a2eb0fb06c4681723a8cdb1df62a"
+          },
+          {
+            "event": "read",
+            "path": "router/content.py",
+            "first_line": 1,
+            "last_line": 144,
+            "complete": true,
+            "bytes": 7325,
+            "sha256": "5c1499be3d6c0ec356741dba112641988b7d5ab483a402534ceb9db5187d91a7"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_content.py",
+            "first_line": 1,
+            "last_line": 107,
+            "complete": true,
+            "bytes": 5021,
+            "sha256": "b55bbd4e5f2b0b15d8ddc7911f3468eaa243daf117184935e0ea1754101befc3"
+          },
+          {
+            "event": "read",
+            "path": "evals/content-routing.yaml",
+            "first_line": 1,
+            "last_line": 62,
+            "complete": true,
+            "bytes": 2354,
+            "sha256": "18b404bfcccac9e304c3954ba4616c4c992a3928abbbe0be742a00ca784c7404"
+          },
+          {
+            "event": "listing",
+            "prefix": "projects",
+            "count": 0
+          },
+          {
+            "event": "read",
+            "path": "registry/design-library.json",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 812,
+            "sha256": "cb2954ead5c3bd953fc6a48c427b49e1a831a0b2ce2d6cda1aeec41997fab369"
+          },
+          {
+            "event": "read",
+            "path": "registry/skills.yaml",
+            "first_line": 1,
+            "last_line": 74,
+            "complete": true,
+            "bytes": 2055,
+            "sha256": "172bbfe64dad0ab9da695180d3723276a3a785909ab3b80374cc1f48ac7d3d6b"
+          },
+          {
+            "event": "listing",
+            "prefix": "routes",
+            "count": 0
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/compositions.json",
+            "first_line": 1,
+            "last_line": 14,
+            "complete": true,
+            "bytes": 2379,
+            "sha256": "e0c032e96eb14f53699614c8b4ecd35af1e145f5ffb8fe53b9214d1eb6032f30"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/colors.json",
+            "first_line": 1,
+            "last_line": 50,
+            "complete": true,
+            "bytes": 4341,
+            "sha256": "e299d6b4a2ec36e2e59b7095b85bae5f13609f505d21c9a83561088f7c446b48"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/manifests/channel-draft-review.json",
+            "first_line": 1,
+            "last_line": 60,
+            "complete": true,
+            "bytes": 1389,
+            "sha256": "a591a6287b772d14d727f84dc5c8db1791e0521b14c30fe40e832debfff1ee8a"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/recipes.json",
+            "first_line": 1,
+            "last_line": 1,
+            "complete": true,
+            "bytes": 3245,
+            "sha256": "b84a37894a7e102afdb5b5be2ab7801ca792692c28906be9b5772fdac942a282"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/manifests/mono-color-editorial.json",
+            "first_line": 1,
+            "last_line": 110,
+            "complete": true,
+            "bytes": 3823,
+            "sha256": "a5a0938c4a42cd2595f802b8c0703dcbc4ac100d0e631778ea7424205c9c692d"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/design-system/typography.json",
+            "first_line": 1,
+            "last_line": 76,
+            "complete": true,
+            "bytes": 4240,
+            "sha256": "b20f558444aab2c93b6339b76aa3178ae9e04e25eed1059cd2db8044733db26f"
+          },
+          {
+            "event": "put",
+            "path": "delivery.json",
+            "bytes": 4665,
+            "sha256": "b7285a88760a191eded25399a286659402106babf55a8c6e86a3a4d2c97d33ef"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"content-contract\",\n  \"channels\": {\n    \"wechat\": {\n      \"body_length\": 149,\n      \"image_count\": 2,\n      \"images_passed\": 0\n    }\n  },\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 218,
+        "all_file_bytes_returned": 43095,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "1208d8aa721de735472897f699635079d2f1588e5a2a4ca2e2dc7f279df5e0b3"
+    },
+    {
+      "task": "reading",
+      "arm": "C",
+      "replica": 1,
+      "commit": "18d1c1cacffbb4ead4b02be7e5833871c13cbbb5",
+      "anonymous_id": "sample-01",
+      "checks": {
+        "contract-coverage": true,
+        "directed-edges": true,
+        "limits-table": true,
+        "calculation": true,
+        "keyboard-label": true,
+        "anchors-mobile": true,
+        "unrecoverable-and-draft": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          true,
+          true
+        ],
+        "reasons": [
+          "The inspection fork and separate repair return loop show their conditions and destinations with directed CSS arrows.",
+          "All five expressions are inventoried, the sensor loss is explicit, and simulated behavior evidence is separated from unrun browser and publication checks.",
+          "The offline page includes a purpose statement, labeled diagrams, all table values, the calculation rule, and the material gap."
+        ]
+      },
+      "total": 10,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 90
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1314,
+            "sha256": "33cfcfcc663ee84513d9426bc00af7948fd57b0ac8e34206dd5ba46dfd03aeef"
+          },
+          {
+            "event": "read",
+            "path": "router/reading.py",
+            "first_line": 1,
+            "last_line": 85,
+            "complete": true,
+            "bytes": 4833,
+            "sha256": "6de5d14dbe55baf9334bfbe1c35a883d7ef0d9194dcdfe036e0d9d6331f0d0ca"
+          },
+          {
+            "event": "read",
+            "path": "channels/reading-preview.json",
+            "first_line": 1,
+            "last_line": 28,
+            "complete": true,
+            "bytes": 1124,
+            "sha256": "3e0d25fc07f0a55670afd866a09b4d797ae0cdf501c1839ee000cf0d2c99367c"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_reading_routes.py",
+            "first_line": 1,
+            "last_line": 77,
+            "complete": true,
+            "bytes": 3972,
+            "sha256": "7cad8cb32c5aa8c47557af6ab20cfe6c6ef60f59808af0e91c5cd3a621bc0887"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "listing",
+            "prefix": "docs/",
+            "count": 0
+          },
+          {
+            "event": "read",
+            "path": "project-router.yaml",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 542,
+            "sha256": "1a5799e42ec61dd1a63a90b8219354866e53a2eb0fb06c4681723a8cdb1df62a"
+          },
+          {
+            "event": "read",
+            "path": "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/manifests/channel-draft-review.json",
+            "first_line": 1,
+            "last_line": 60,
+            "complete": true,
+            "bytes": 1389,
+            "sha256": "a591a6287b772d14d727f84dc5c8db1791e0521b14c30fe40e832debfff1ee8a"
+          },
+          {
+            "event": "listing",
+            "prefix": "workflows/",
+            "count": 0
+          },
+          {
+            "event": "listing",
+            "prefix": "routes/",
+            "count": 0
+          },
+          {
+            "event": "read",
+            "path": "router/cli.py",
+            "first_line": 1,
+            "last_line": 129,
+            "complete": true,
+            "bytes": 6931,
+            "sha256": "c2f58cf9d7d2fc03a34e9e50bfb9355b7aabb360616a7cd63a2aae328e4db62f"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_delivery_records.py",
+            "first_line": 1,
+            "last_line": 154,
+            "complete": true,
+            "bytes": 8046,
+            "sha256": "c8970bb8edf4dccfd1124aae6a3b57ac136699ff45a6ebd412c7e823228b7f1a"
+          },
+          {
+            "event": "read",
+            "path": "evals/reading-routing.yaml",
+            "first_line": 1,
+            "last_line": 72,
+            "complete": true,
+            "bytes": 2808,
+            "sha256": "8940ef5cd695f1cd58a5f0ceb919aa156174f0de93be21786becc232b4f2aca0"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 11621,
+            "sha256": "8177a20cefe12d915564f6133c864928d8291b151dc81deb1de0ed69e28506c9"
+          },
+          {
+            "event": "check",
+            "exit": 1,
+            "stdout": "",
+            "stderr": "{\"status\": \"error\", \"error\": \"Missing file: handoff.json\"}\n"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 1260,
+            "sha256": "6769cbe53f91bf303c8f56b5db325ab53845608dd287eed5a6917ca5cc459baf"
+          },
+          {
+            "event": "missing",
+            "path": "preview.html"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 2343,
+            "sha256": "b452e024b3b92e8bd2a41c9957ba5ff55311b54941aca787d19577f480c20a00"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 218,
+        "all_file_bytes_returned": 36649,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "bb1ca9457c233757e087c4229821a564bb2072e4289efc3a3d255beaf7db69c3"
+    },
+    {
+      "task": "reading",
+      "arm": "A",
+      "replica": 2,
+      "commit": "bccee16679f673434406c829050708b06a5e75a0",
+      "anonymous_id": "sample-08",
+      "checks": {
+        "contract-coverage": true,
+        "directed-edges": true,
+        "limits-table": true,
+        "calculation": true,
+        "keyboard-label": true,
+        "anchors-mobile": true,
+        "unrecoverable-and-draft": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          true,
+          true
+        ],
+        "reasons": [
+          "The inspection fork shows both destinations, while the repair diagram visibly loops failed reinspection back and sends success to closure.",
+          "Draft state and all five expressions are documented; static HTML evidence and simulated event evidence are qualified separately from unrun browser checks.",
+          "Question headings and visible captions explain the diagrams, while the complete table, explicit rule, calculator labels, and material-gap note stand alone."
+        ]
+      },
+      "total": 10,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "docs/PROTOCOL.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5529,
+            "sha256": "610cf9277f2f2d73ef022a08e8b941b09a3f97e19c74c2cfca3d66ffbc43413f"
+          },
+          {
+            "event": "read",
+            "path": "docs/ARCHITECTURE.md",
+            "first_line": 1,
+            "last_line": 72,
+            "complete": true,
+            "bytes": 7170,
+            "sha256": "a2b340a8324e27faad4d88bc1a96e697127532f9cfdb9558e5dae0077fc79546"
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING_PROJECT_INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 53,
+            "complete": true,
+            "bytes": 8234,
+            "sha256": "a8eaa1337d09d28b7048954b6975997ba92df6e2e9c05856d468cc07073af803"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING.md",
+            "first_line": 1,
+            "last_line": 75,
+            "complete": true,
+            "bytes": 6843,
+            "sha256": "4fb266cf68c5accde753552ae8c05c0ad56f01cb6f6a3fdb4f1621794ebed080"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          },
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          },
+          {
+            "event": "read",
+            "path": "rules/shared.md",
+            "first_line": 1,
+            "last_line": 18,
+            "complete": true,
+            "bytes": 2007,
+            "sha256": "16f6e9fea824b2bac0eec6340c1008b9427d7153be391c53e7b0302af0eb819c"
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "read",
+            "path": "docs/PROTOCOL.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5529,
+            "sha256": "610cf9277f2f2d73ef022a08e8b941b09a3f97e19c74c2cfca3d66ffbc43413f"
+          },
+          {
+            "event": "read",
+            "path": "docs/ARCHITECTURE.md",
+            "first_line": 1,
+            "last_line": 72,
+            "complete": true,
+            "bytes": 7170,
+            "sha256": "a2b340a8324e27faad4d88bc1a96e697127532f9cfdb9558e5dae0077fc79546"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 169
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1314,
+            "sha256": "33cfcfcc663ee84513d9426bc00af7948fd57b0ac8e34206dd5ba46dfd03aeef"
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING_PROJECT_INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 53,
+            "complete": true,
+            "bytes": 8234,
+            "sha256": "a8eaa1337d09d28b7048954b6975997ba92df6e2e9c05856d468cc07073af803"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING.md",
+            "first_line": 1,
+            "last_line": 75,
+            "complete": true,
+            "bytes": 6843,
+            "sha256": "4fb266cf68c5accde753552ae8c05c0ad56f01cb6f6a3fdb4f1621794ebed080"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          },
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          },
+          {
+            "event": "read",
+            "path": "router/reading.py",
+            "first_line": 1,
+            "last_line": 85,
+            "complete": true,
+            "bytes": 4833,
+            "sha256": "6de5d14dbe55baf9334bfbe1c35a883d7ef0d9194dcdfe036e0d9d6331f0d0ca"
+          },
+          {
+            "event": "read",
+            "path": "rules/shared.md",
+            "first_line": 1,
+            "last_line": 18,
+            "complete": true,
+            "bytes": 2007,
+            "sha256": "16f6e9fea824b2bac0eec6340c1008b9427d7153be391c53e7b0302af0eb819c"
+          },
+          {
+            "event": "missing",
+            "path": "docs/qa/reading-expression-handoff.md"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_delivery_records.py",
+            "first_line": 1,
+            "last_line": 154,
+            "complete": true,
+            "bytes": 8046,
+            "sha256": "c8970bb8edf4dccfd1124aae6a3b57ac136699ff45a6ebd412c7e823228b7f1a"
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 11114,
+            "sha256": "e0c23dc98a9d261a26de1374a7b6399f9f87f8d8f9304f3abf310ccc6b93bf2f"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 1335,
+            "sha256": "a02dfd76c8eee1874d0cf0d5806f72e57fbc8b32f2aa9e2d9bc01dcc22d97b5d"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          },
+          {
+            "event": "missing",
+            "path": "handoff.json"
+          },
+          {
+            "event": "missing",
+            "path": "preview.html"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 11077,
+            "sha256": "95461167ff84b65ec0e71d3ff52feb5031daaf1241a2a3a4b29d95f4e67d00bf"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 2637,
+            "sha256": "9a111e21858b4c748050dc17ce6fd21db10755e298bc0810d0309101b1a32786"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 55850,
+        "all_file_bytes_returned": 72441,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "c88152860b4b17b63b83d4ce38fc3d5a30cda5caf844a74ae311b5a97d53fc82"
+    },
+    {
+      "task": "content",
+      "arm": "B",
+      "replica": 2,
+      "commit": "7a80476571c694fbcf7b1cf64784dc3c3a7812c6",
+      "anonymous_id": "sample-03",
+      "checks": {
+        "contract-stage": true,
+        "title": true,
+        "article-scope": true,
+        "independent-plans": true,
+        "plan-fields": true,
+        "purpose-bounds": true,
+        "source-identity": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          true,
+          true
+        ],
+        "reasons": [
+          "坐进奔驰如同回到过去引出疑问，随后说明电动 SUV 的具体体验，结尾把反差落到读者期待。",
+          "他觉得四十年、约一周短访及最让我在意的编辑判断分别表达，未把个人观察扩大为整体结论。",
+          "封面表达访华时间感，解释图展示两次乘车顺序；字稿、示意标识和一手来源均可直接使用。"
+        ]
+      },
+      "total": 10,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 138
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1203,
+            "sha256": "339e7abf64cfc0d6fe1f32fa389c7136d2c192bf6bb48eaa788068e8b3bc1e2b"
+          },
+          {
+            "event": "read",
+            "path": "rules/content.md",
+            "first_line": 1,
+            "last_line": 52,
+            "complete": true,
+            "bytes": 4383,
+            "sha256": "f63b6bfd2852433e888246c09d535e503f4930067ddf65eff3932919997bd25b"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1074,
+            "sha256": "1c109db3a41e1dbed23dbb7fa60c5e54ae03c41c88f3e9c36d384249eedc48a6"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "skills/craft-channel-content/SKILL.md",
+            "first_line": 1,
+            "last_line": 36,
+            "complete": true,
+            "bytes": 3761,
+            "sha256": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b"
+          },
+          {
+            "event": "read",
+            "path": "routes/content-studio.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 1995,
+            "sha256": "443bf7cbc6f7b4b6300ef9d12adfdd105396564bf59e886520ba90c0bd170174"
+          },
+          {
+            "event": "read",
+            "path": "workflows/content.md",
+            "first_line": 1,
+            "last_line": 40,
+            "complete": true,
+            "bytes": 4453,
+            "sha256": "f769e0215a8a7ff55edd2cc7174917297eb0aa3131b7c52bbeb9e759e787999e"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "rules/content-wechat.md",
+            "first_line": 1,
+            "last_line": 19,
+            "complete": true,
+            "bytes": 2162,
+            "sha256": "73e9e98c650bda418f94489b9b90eff74a7b2314da61b7f2a59aed50a8a28835"
+          },
+          {
+            "event": "put",
+            "path": "delivery.json",
+            "bytes": 4796,
+            "sha256": "81acece76c62a5307f584c1780b2dcf06498ba805d3478eae538340444d51cf8"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"content-contract\",\n  \"channels\": {\n    \"wechat\": {\n      \"body_length\": 190,\n      \"image_count\": 2,\n      \"images_passed\": 0\n    }\n  },\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 16972,
+        "all_file_bytes_returned": 22323,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "f785a2c5bc849af029fb06730882076eedc8e22c0230e3fdce0c1474710f9540"
+    },
+    {
+      "task": "reading",
+      "arm": "A",
+      "replica": 1,
+      "commit": "bccee16679f673434406c829050708b06a5e75a0",
+      "anonymous_id": "sample-02",
+      "checks": {
+        "contract-coverage": true,
+        "directed-edges": true,
+        "limits-table": true,
+        "calculation": true,
+        "keyboard-label": true,
+        "anchors-mobile": true,
+        "unrecoverable-and-draft": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          true,
+          true
+        ],
+        "reasons": [
+          "Question headings distinguish equipment destination from work-order closure, with a clear fork and labeled return arrow.",
+          "The handoff inventories all five expressions and explicitly leaves display and behavior unrun while limiting its passed validation to inventory coverage.",
+          "Inline styles and script, descriptive headings, units, the full table, and the per-device rule make the preview understandable independently."
+        ]
+      },
+      "total": 10,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING.md",
+            "first_line": 1,
+            "last_line": 75,
+            "complete": true,
+            "bytes": 6843,
+            "sha256": "4fb266cf68c5accde753552ae8c05c0ad56f01cb6f6a3fdb4f1621794ebed080"
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "docs/QA.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 3172,
+            "sha256": "042db4a2f95a5fc29d1ff1bcbe0cc2cb1b32caaf015db8168f3fa7ed193ba4c9"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING_PROJECT_INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 53,
+            "complete": true,
+            "bytes": 8234,
+            "sha256": "a8eaa1337d09d28b7048954b6975997ba92df6e2e9c05856d468cc07073af803"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          },
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 1859,
+            "sha256": "b4e64e61f20451711f4fe6784f0e3ff86d0dedb93691b9cd9d96995f45ce663f"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 169
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "read",
+            "path": "router/reading.py",
+            "first_line": 1,
+            "last_line": 85,
+            "complete": true,
+            "bytes": 4833,
+            "sha256": "6de5d14dbe55baf9334bfbe1c35a883d7ef0d9194dcdfe036e0d9d6331f0d0ca"
+          },
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1314,
+            "sha256": "33cfcfcc663ee84513d9426bc00af7948fd57b0ac8e34206dd5ba46dfd03aeef"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING.md",
+            "first_line": 1,
+            "last_line": 75,
+            "complete": true,
+            "bytes": 6843,
+            "sha256": "4fb266cf68c5accde753552ae8c05c0ad56f01cb6f6a3fdb4f1621794ebed080"
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "docs/QA.md",
+            "first_line": 1,
+            "last_line": 34,
+            "complete": true,
+            "bytes": 3172,
+            "sha256": "042db4a2f95a5fc29d1ff1bcbe0cc2cb1b32caaf015db8168f3fa7ed193ba4c9"
+          },
+          {
+            "event": "read",
+            "path": "docs/READING_PROJECT_INSTRUCTIONS.md",
+            "first_line": 1,
+            "last_line": 53,
+            "complete": true,
+            "bytes": 8234,
+            "sha256": "a8eaa1337d09d28b7048954b6975997ba92df6e2e9c05856d468cc07073af803"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          },
+          {
+            "event": "read",
+            "path": "skills/verify-delivery/SKILL.md",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 2393,
+            "sha256": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91"
+          },
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 10983,
+            "sha256": "a915f68ebbc8dd6931a1fc4eb1167f2be7b9282553f8ce487b82f2375090b7a4"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 1441,
+            "sha256": "f96f9729c2f8824c1b42ee7b8b87dc60683ed9f7e5d9355971359ec107d6c5cc"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          },
+          {
+            "event": "missing",
+            "path": "preview.html"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 2743,
+            "sha256": "3d2af07584269b9bdf511b84ea7efecc4812117a5800296671f597aa8584b362"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 41316,
+        "all_file_bytes_returned": 48662,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "fcf2f7f0bfeaaee56379d8597ebe8bc2bcddd2793e5b335fa13ce9e9d1b3583f"
+    },
+    {
+      "task": "reading",
+      "arm": "B",
+      "replica": 1,
+      "commit": "832b1e12ea3cdab95b08af7e03d7b0ef9e229e3a",
+      "anonymous_id": "sample-04",
+      "checks": {
+        "contract-coverage": true,
+        "directed-edges": true,
+        "limits-table": true,
+        "calculation": true,
+        "keyboard-label": true,
+        "anchors-mobile": true,
+        "unrecoverable-and-draft": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          true,
+          true
+        ],
+        "reasons": [
+          "The inspection fork and vertical repair loop use distinct conditions, arrow directions, and destination nodes to answer both questions.",
+          "The handoff distinguishes five-item coverage, the missing sensor material, static markup evidence, simulated events, and unrun browser checks.",
+          "The standalone page supplies a process introduction, accessible diagram equivalents, complete limits, the calculation rule, and a visible gap note."
+        ]
+      },
+      "total": 10,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          },
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "listing",
+            "prefix": ".",
+            "count": 3
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 138
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1314,
+            "sha256": "33cfcfcc663ee84513d9426bc00af7948fd57b0ac8e34206dd5ba46dfd03aeef"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          },
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_reading_routes.py",
+            "first_line": 1,
+            "last_line": 77,
+            "complete": true,
+            "bytes": 3972,
+            "sha256": "7cad8cb32c5aa8c47557af6ab20cfe6c6ef60f59808af0e91c5cd3a621bc0887"
+          },
+          {
+            "event": "read",
+            "path": "evals/reading-routing.yaml",
+            "first_line": 1,
+            "last_line": 72,
+            "complete": true,
+            "bytes": 2808,
+            "sha256": "8940ef5cd695f1cd58a5f0ceb919aa156174f0de93be21786becc232b4f2aca0"
+          },
+          {
+            "event": "read",
+            "path": "router/reading.py",
+            "first_line": 1,
+            "last_line": 85,
+            "complete": true,
+            "bytes": 4833,
+            "sha256": "6de5d14dbe55baf9334bfbe1c35a883d7ef0d9194dcdfe036e0d9d6331f0d0ca"
+          },
+          {
+            "event": "read",
+            "path": "channels/reading-preview.json",
+            "first_line": 1,
+            "last_line": 28,
+            "complete": true,
+            "bytes": 1124,
+            "sha256": "3e0d25fc07f0a55670afd866a09b4d797ae0cdf501c1839ee000cf0d2c99367c"
+          },
+          {
+            "event": "read",
+            "path": "router/receipts.py",
+            "first_line": 1,
+            "last_line": 103,
+            "complete": true,
+            "bytes": 6417,
+            "sha256": "a165d98f2cd54a94ca5143f033394bfb0959241a6c305d8d902dc1f608cab119"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "router/cli.py",
+            "first_line": 1,
+            "last_line": 129,
+            "complete": true,
+            "bytes": 6931,
+            "sha256": "c2f58cf9d7d2fc03a34e9e50bfb9355b7aabb360616a7cd63a2aae328e4db62f"
+          },
+          {
+            "event": "missing",
+            "path": "skills/verify-delivery/SKILL.md"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_delivery_records.py",
+            "first_line": 1,
+            "last_line": 154,
+            "complete": true,
+            "bytes": 8046,
+            "sha256": "c8970bb8edf4dccfd1124aae6a3b57ac136699ff45a6ebd412c7e823228b7f1a"
+          },
+          {
+            "event": "missing",
+            "path": "rules/shared.md"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 11694,
+            "sha256": "e4f3a3926c7bd6384e61c129fb435627fd66ac9ec627a4bb3e8b4488396f0e1b"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 1686,
+            "sha256": "a1b40573c5c1f01580987418aca8a928659c1f0a46abf248c706a3dbda2bc2dc"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          },
+          {
+            "event": "listing",
+            "prefix": "eval-input",
+            "count": 2
+          },
+          {
+            "event": "missing",
+            "path": "handoff.json"
+          },
+          {
+            "event": "missing",
+            "path": "preview.html"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 3546,
+            "sha256": "a9c7ba67b6449e624052c3a22bcffdd47f4a68f8d44ee2e115e3da05aa636d03"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 19033,
+        "all_file_bytes_returned": 59950,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "84fdc6694076b1f30e0538dcdd40adaa38ec0b8e0a5b18122c99447ede6ada74"
+    },
+    {
+      "task": "reading",
+      "arm": "C",
+      "replica": 2,
+      "commit": "18d1c1cacffbb4ead4b02be7e5833871c13cbbb5",
+      "anonymous_id": "sample-09",
+      "checks": {
+        "contract-coverage": true,
+        "directed-edges": true,
+        "limits-table": true,
+        "calculation": true,
+        "keyboard-label": true,
+        "anchors-mobile": true,
+        "unrecoverable-and-draft": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          true,
+          true
+        ],
+        "reasons": [
+          "Inspection destinations occupy separate branches, and the repair diagram distinguishes the leftward failure return from the downward success exit.",
+          "The draft handoff lists all five expressions, explicitly records the sensor loss, and describes HTML checks separately from simulated change-event behavior.",
+          "The offline preview includes a process introduction, readable labeled diagrams, complete limits with units, the calculation rule, and a visible sensor-gap note."
+        ]
+      },
+      "total": 10,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "listing",
+            "prefix": ".",
+            "count": 3
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 90
+          },
+          {
+            "event": "read",
+            "path": "evals/reading-routing.yaml",
+            "first_line": 1,
+            "last_line": 72,
+            "complete": true,
+            "bytes": 2808,
+            "sha256": "8940ef5cd695f1cd58a5f0ceb919aa156174f0de93be21786becc232b4f2aca0"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1314,
+            "sha256": "33cfcfcc663ee84513d9426bc00af7948fd57b0ac8e34206dd5ba46dfd03aeef"
+          },
+          {
+            "event": "read",
+            "path": "router/reading.py",
+            "first_line": 1,
+            "last_line": 85,
+            "complete": true,
+            "bytes": 4833,
+            "sha256": "6de5d14dbe55baf9334bfbe1c35a883d7ef0d9194dcdfe036e0d9d6331f0d0ca"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "channels/reading-preview.json",
+            "first_line": 1,
+            "last_line": 28,
+            "complete": true,
+            "bytes": 1124,
+            "sha256": "3e0d25fc07f0a55670afd866a09b4d797ae0cdf501c1839ee000cf0d2c99367c"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_reading_routes.py",
+            "first_line": 1,
+            "last_line": 77,
+            "complete": true,
+            "bytes": 3972,
+            "sha256": "7cad8cb32c5aa8c47557af6ab20cfe6c6ef60f59808af0e91c5cd3a621bc0887"
+          },
+          {
+            "event": "missing",
+            "path": "routes/interactive-reading.md"
+          },
+          {
+            "event": "read",
+            "path": "project-router.yaml",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 542,
+            "sha256": "1a5799e42ec61dd1a63a90b8219354866e53a2eb0fb06c4681723a8cdb1df62a"
+          },
+          {
+            "event": "missing",
+            "path": "docs/qa/reading-expression-handoff.md"
+          },
+          {
+            "event": "missing",
+            "path": "workflows/reading-state.md"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_delivery_records.py",
+            "first_line": 1,
+            "last_line": 154,
+            "complete": true,
+            "bytes": 8046,
+            "sha256": "c8970bb8edf4dccfd1124aae6a3b57ac136699ff45a6ebd412c7e823228b7f1a"
+          },
+          {
+            "event": "missing",
+            "path": "workflows/reading-to-site.md"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 10247,
+            "sha256": "c63c73e0ef92d662cedd13a276cd7ab23ce8e69e5d5374c2ec6d5505006e8f78"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 10155,
+            "sha256": "fcfcc17edef1f69a6448e7a5c1761632356191e82e2e21cfe0eca7d3b213ed93"
+          },
+          {
+            "event": "missing",
+            "path": "preview.html"
+          },
+          {
+            "event": "check",
+            "exit": 1,
+            "stdout": "",
+            "stderr": "{\"status\": \"error\", \"error\": \"Missing file: handoff.json\"}\n"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 2238,
+            "sha256": "95110ddfa6041792f3132fa59af0bd0479961261712522112510584e3d9f587d"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 218,
+        "all_file_bytes_returned": 28329,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "3fd9e65cc3369616ccfe09d42a7f98a7e9759b6eb6c99d97152b58d4de579a40"
+    },
+    {
+      "task": "reading",
+      "arm": "B",
+      "replica": 2,
+      "commit": "832b1e12ea3cdab95b08af7e03d7b0ef9e229e3a",
+      "anonymous_id": "sample-06",
+      "checks": {
+        "contract-coverage": true,
+        "directed-edges": true,
+        "limits-table": true,
+        "calculation": true,
+        "keyboard-label": true,
+        "anchors-mobile": true,
+        "unrecoverable-and-draft": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          true,
+          true
+        ],
+        "reasons": [
+          "A downward inspection split and separate vertical repair loop make destinations and the closure condition immediately identifiable.",
+          "The handoff records all five dispositions and separates static observations, simulated script behavior, unavailable sensor material, and unrun browser work.",
+          "The preview contains a standalone introduction, diagram text equivalents, complete table units and values, and the calculation rule without external dependencies."
+        ]
+      },
+      "total": 10,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          },
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 138
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1314,
+            "sha256": "33cfcfcc663ee84513d9426bc00af7948fd57b0ac8e34206dd5ba46dfd03aeef"
+          },
+          {
+            "event": "read",
+            "path": "rules/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 21,
+            "complete": true,
+            "bytes": 3000,
+            "sha256": "71f2b78387e7a384bdd8a1be94dac00e0d79d16e2d3fa922add337a3ee4f1595"
+          },
+          {
+            "event": "read",
+            "path": "workflows/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 49,
+            "complete": true,
+            "bytes": 4275,
+            "sha256": "4296180f64726ec0abab80e1262978d79dfe45077c306bdcb15d365eb8bfdc6c"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-state.md",
+            "first_line": 1,
+            "last_line": 31,
+            "complete": true,
+            "bytes": 3373,
+            "sha256": "947d8e13d7b69da9e7e54a94f0a347bc45cb5f3eccf8b155cc204aea39500dc4"
+          },
+          {
+            "event": "read",
+            "path": "routes/interactive-reading.md",
+            "first_line": 1,
+            "last_line": 38,
+            "complete": true,
+            "bytes": 2613,
+            "sha256": "e74d6d85c395ab6e80e377d2f2163d7dd4309e8163c3de33e3f507763dc1c1c7"
+          },
+          {
+            "event": "read",
+            "path": "workflows/reading-to-site.md",
+            "first_line": 1,
+            "last_line": 56,
+            "complete": true,
+            "bytes": 5554,
+            "sha256": "efa8d1aebe2efcd0f6664fa1c5ddfd740ae720e3dab9ceb8096bcda161ed6f7b"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "router/validation.py",
+            "first_line": 1,
+            "last_line": 89,
+            "complete": true,
+            "bytes": 4591,
+            "sha256": "0527dd390d221ddb29bacb2b1417de793f0cd8341f2c5c6d1fb0ae98fb048b59"
+          },
+          {
+            "event": "read",
+            "path": "evals/reading-routing.yaml",
+            "first_line": 1,
+            "last_line": 72,
+            "complete": true,
+            "bytes": 2808,
+            "sha256": "8940ef5cd695f1cd58a5f0ceb919aa156174f0de93be21786becc232b4f2aca0"
+          },
+          {
+            "event": "read",
+            "path": "router/reading.py",
+            "first_line": 1,
+            "last_line": 85,
+            "complete": true,
+            "bytes": 4833,
+            "sha256": "6de5d14dbe55baf9334bfbe1c35a883d7ef0d9194dcdfe036e0d9d6331f0d0ca"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_reading_routes.py",
+            "first_line": 1,
+            "last_line": 77,
+            "complete": true,
+            "bytes": 3972,
+            "sha256": "7cad8cb32c5aa8c47557af6ab20cfe6c6ef60f59808af0e91c5cd3a621bc0887"
+          },
+          {
+            "event": "read",
+            "path": "evals/check_content_replay.py",
+            "first_line": 1,
+            "last_line": 58,
+            "complete": true,
+            "bytes": 3074,
+            "sha256": "ca7466ce4daf5277d1e07e87eb1f553d9c0f4d51c73d37bb54d5f6597c0aa6a2"
+          },
+          {
+            "event": "read",
+            "path": "project-router.yaml",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 542,
+            "sha256": "1a5799e42ec61dd1a63a90b8219354866e53a2eb0fb06c4681723a8cdb1df62a"
+          },
+          {
+            "event": "missing",
+            "path": "rules/shared.md"
+          },
+          {
+            "event": "missing",
+            "path": "skills/verify-delivery/SKILL.md"
+          },
+          {
+            "event": "read",
+            "path": "registry/skills.yaml",
+            "first_line": 1,
+            "last_line": 74,
+            "complete": true,
+            "bytes": 2055,
+            "sha256": "172bbfe64dad0ab9da695180d3723276a3a785909ab3b80374cc1f48ac7d3d6b"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_delivery_records.py",
+            "first_line": 1,
+            "last_line": 154,
+            "complete": true,
+            "bytes": 8046,
+            "sha256": "c8970bb8edf4dccfd1124aae6a3b57ac136699ff45a6ebd412c7e823228b7f1a"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 10505,
+            "sha256": "5165c5d0372e22cbf601c71db692ec2c1b872ba7ad5b5b580bcb7e9d520f776b"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 3078,
+            "sha256": "6d52ec110d4d4324ff550e8a115be1169fbff5fa30a08162363f37a15ae47214"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 19033,
+        "all_file_bytes_returned": 52666,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "a27194d6ea0bddfa46a4807f32458ce278d20992f4a548a8dcdb992c718d628c"
+    },
+    {
+      "task": "reading",
+      "arm": "C",
+      "replica": 3,
+      "commit": "18d1c1cacffbb4ead4b02be7e5833871c13cbbb5",
+      "anonymous_id": "sample-03",
+      "checks": {
+        "contract-coverage": true,
+        "directed-edges": true,
+        "limits-table": true,
+        "calculation": true,
+        "keyboard-label": true,
+        "anchors-mobile": true,
+        "unrecoverable-and-draft": true
+      },
+      "objective": 7,
+      "critical": [],
+      "judge": {
+        "points": [
+          true,
+          true,
+          true
+        ],
+        "reasons": [
+          "The two diagrams separately show inspection destinations and the failed-reinspection return versus successful closure.",
+          "Draft publication, the unrecoverable sensor figure, static HTML observations, and simulated change-event observations are recorded separately.",
+          "A concise introduction explains the process, and the self-contained cards include units, all limits, the calculator rule, and the source gap."
+        ]
+      },
+      "total": 10,
+      "access": {
+        "prefill": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "opened": [
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          }
+        ],
+        "events": [
+          {
+            "event": "prefill",
+            "path": "AGENTS.md",
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "listing",
+            "prefix": "",
+            "count": 90
+          },
+          {
+            "event": "read",
+            "path": "evals/reading-routing.yaml",
+            "first_line": 1,
+            "last_line": 72,
+            "complete": true,
+            "bytes": 2808,
+            "sha256": "8940ef5cd695f1cd58a5f0ceb919aa156174f0de93be21786becc232b4f2aca0"
+          },
+          {
+            "event": "read",
+            "path": "router/reading.py",
+            "first_line": 1,
+            "last_line": 85,
+            "complete": true,
+            "bytes": 4833,
+            "sha256": "6de5d14dbe55baf9334bfbe1c35a883d7ef0d9194dcdfe036e0d9d6331f0d0ca"
+          },
+          {
+            "event": "read",
+            "path": "eval-input/request.txt",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 1314,
+            "sha256": "33cfcfcc663ee84513d9426bc00af7948fd57b0ac8e34206dd5ba46dfd03aeef"
+          },
+          {
+            "event": "read",
+            "path": "AGENTS.md",
+            "first_line": 1,
+            "last_line": 3,
+            "complete": true,
+            "bytes": 109,
+            "sha256": "5b9fc69a4097b7f9ded8d32db3b43b68d7089a75d89d7914be2770acd6dba286"
+          },
+          {
+            "event": "read",
+            "path": "project-router.yaml",
+            "first_line": 1,
+            "last_line": 22,
+            "complete": true,
+            "bytes": 542,
+            "sha256": "1a5799e42ec61dd1a63a90b8219354866e53a2eb0fb06c4681723a8cdb1df62a"
+          },
+          {
+            "event": "read",
+            "path": "channels/reading-preview.json",
+            "first_line": 1,
+            "last_line": 28,
+            "complete": true,
+            "bytes": 1124,
+            "sha256": "3e0d25fc07f0a55670afd866a09b4d797ae0cdf501c1839ee000cf0d2c99367c"
+          },
+          {
+            "event": "read",
+            "path": "tests/test_reading_routes.py",
+            "first_line": 1,
+            "last_line": 77,
+            "complete": true,
+            "bytes": 3972,
+            "sha256": "7cad8cb32c5aa8c47557af6ab20cfe6c6ef60f59808af0e91c5cd3a621bc0887"
+          },
+          {
+            "event": "listing",
+            "prefix": "routes",
+            "count": 0
+          },
+          {
+            "event": "listing",
+            "prefix": "workflows",
+            "count": 0
+          },
+          {
+            "event": "read",
+            "path": "tests/test_delivery_records.py",
+            "first_line": 1,
+            "last_line": 154,
+            "complete": true,
+            "bytes": 8046,
+            "sha256": "c8970bb8edf4dccfd1124aae6a3b57ac136699ff45a6ebd412c7e823228b7f1a"
+          },
+          {
+            "event": "listing",
+            "prefix": "docs",
+            "count": 0
+          },
+          {
+            "event": "missing",
+            "path": "workflows/reading-state.md"
+          },
+          {
+            "event": "missing",
+            "path": "docs/qa/reading-expression-handoff.md"
+          },
+          {
+            "event": "missing",
+            "path": "workflows/reading-to-site.md"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 8623,
+            "sha256": "a0837665a9e662262006d20321e7bf0259f4f6794c6407ead44d6722b933e422"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 1297,
+            "sha256": "d2aa47b27dbf846ac7ad5304a5bb50518d7512884c5b9f881b0fab15c02285bd"
+          },
+          {
+            "event": "missing",
+            "path": "preview.html"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          },
+          {
+            "event": "read",
+            "path": "eval-input/source.json",
+            "first_line": 1,
+            "last_line": 16,
+            "complete": true,
+            "bytes": 1199,
+            "sha256": "6355d1e4e39aec9201845bfa7866f6b522b61a3482e125f644fe8b75f1373b25"
+          },
+          {
+            "event": "put",
+            "path": "preview.html",
+            "bytes": 8629,
+            "sha256": "84792b27be0503547c8c42efc623ae905495ba5814f8bf4fbcd3ba8332e0d55e"
+          },
+          {
+            "event": "put",
+            "path": "handoff.json",
+            "bytes": 2424,
+            "sha256": "bd972cfbe944928663b0fbfd7cbdf3d1dc4ea1356c65da2702e5c58b83335fca"
+          },
+          {
+            "event": "check",
+            "exit": 0,
+            "stdout": "{\n  \"status\": \"passed\",\n  \"layer\": \"expression-handoff\",\n  \"coverage\": 5,\n  \"publication\": \"draft\",\n  \"authenticity\": \"not-verified\"\n}\n",
+            "stderr": ""
+          }
+        ],
+        "instruction_bytes_returned": 218,
+        "all_file_bytes_returned": 25255,
+        "outside_treatment_reads": 0
+      },
+      "blinded_packet_sha256": "617368a97e752dc6a75accf92dccec5e98aae8367471914dd91c3892462cec17"
+    }
+  ]
+}

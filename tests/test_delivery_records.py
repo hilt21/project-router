@@ -6,13 +6,14 @@ from tempfile import TemporaryDirectory
 from router.content import check_content
 from router.reading import check_handoff
 from router.receipts import feedback_next
-from router.repository import RouterError
+from router.repository import RouterError, sha256_hex
 
 
 def image_record(index):
     return {"image_id": f"frame-{index}",
             "generation": {"status": "passed", "n": 1, "call_id": f"call-{index}",
                            "canvas": "single", "width": 1080, "height": 1440,
+                           "artifact_path": f"file-{index}.png",
                            "artifact_sha256": str(index) * 64, "evidence": [f"file-{index}.png"]}}
 
 
@@ -41,6 +42,7 @@ class ContentDeliveryTests(unittest.TestCase):
             ({"n": 2}, "uncropped generation"),
             ({"call_id": "call-0"}, "uncropped generation"),
             ({"artifact_sha256": "0" * 64}, "distinct artifact digest"),
+            ({"artifact_path": "file-0.png"}, "distinct artifact path"),
             ({"width": 1440}, "planned ratio"),
         ]
         for fields, message in cases:
@@ -59,6 +61,9 @@ class ContentDeliveryTests(unittest.TestCase):
             check_content(data)
         del post["images"][0]["generation"]
         self.assertEqual(check_content(data)["channels"]["wechat"]["images_passed"], 0)
+        data["publication"] = "published"
+        with self.assertRaisesRegex(RouterError, "claim publication"):
+            check_content(data)
 
     def test_technical_exact_values_need_a_deterministic_method_and_independent_evidence(self):
         data = image_delivery(1)
@@ -73,6 +78,17 @@ class ContentDeliveryTests(unittest.TestCase):
             check_content(data)
         panel.update(visual_check="passed", visual_evidence=["final visual readback"])
         self.assertEqual(check_content(data)["status"], "passed")
+
+    def test_generated_asset_readback_detects_a_stale_digest(self):
+        data = image_delivery(1)
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            artifact = root / "file-0.png"
+            artifact.write_bytes(b"new image evidence")
+            with self.assertRaisesRegex(RouterError, "different digest"):
+                check_content(data, artifact_root=root)
+            data["posts"][0]["images"][0]["generation"]["artifact_sha256"] = sha256_hex(artifact.read_bytes())
+            self.assertEqual(check_content(data, artifact_root=root)["artifact_readback"], "checked")
 
 
 class FeedbackDecisionTests(unittest.TestCase):
@@ -121,7 +137,11 @@ class ReadingHandoffTests(unittest.TestCase):
             root = Path(temporary)
             with self.assertRaisesRegex(RouterError, "target file is missing"):
                 check_handoff(self.source, data, artifact_root=root)
-            (root / "preview.html").touch()
+            page = root / "preview.html"
+            page.write_text("<div id='branch'></div>")
+            with self.assertRaisesRegex(RouterError, "matching HTML anchor"):
+                check_handoff(self.source, data, artifact_root=root)
+            page.write_text("<div id='branch'></div><div id='thresholds'></div>")
             self.assertEqual(check_handoff(self.source, data, artifact_root=root)["coverage"], 3)
         data["publication"] = "saved"
         with self.assertRaisesRegex(RouterError, "Draft scope"):
