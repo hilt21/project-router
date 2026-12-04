@@ -1,0 +1,154 @@
+import unittest
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from router.content import check_content
+from router.reading import check_handoff
+from router.receipts import feedback_next
+from router.repository import RouterError
+
+
+def image_record(index):
+    return {"image_id": f"frame-{index}",
+            "generation": {"status": "passed", "n": 1, "call_id": f"call-{index}",
+                           "canvas": "single", "width": 1080, "height": 1440,
+                           "artifact_sha256": str(index) * 64, "evidence": [f"file-{index}.png"]}}
+
+
+def image_delivery(count=6):
+    return {"schema_version": 1, "stage": "image-generation", "posts": [{
+        "channel": "wechat", "image_count": count, "images": [image_record(n) for n in range(count)],
+    }]}
+
+
+class ContentDeliveryTests(unittest.TestCase):
+    def test_exact_count_and_unknown_output(self):
+        data = image_delivery()
+        self.assertEqual(check_content(data)["channels"]["wechat"]["images_passed"], 6)
+        post = data["posts"][0]
+        post["images"][5]["generation"] = {"status": "unknown"}
+        self.assertEqual(check_content(data)["status"], "incomplete")
+        self.assertEqual(check_content(data)["channels"]["wechat"]["images_passed"], 5)
+        del post["images"][5]
+        with self.assertRaisesRegex(RouterError, "requested count"):
+            check_content(data)
+
+    def test_collage_crops_call_reuse_file_reuse_and_wrong_ratio_fail(self):
+        cases = [
+            ({"canvas": "collage"}, "uncropped generation"),
+            ({"derived_from": "single"}, "uncropped generation"),
+            ({"n": 2}, "uncropped generation"),
+            ({"call_id": "call-0"}, "uncropped generation"),
+            ({"artifact_sha256": "0" * 64}, "distinct artifact digest"),
+            ({"width": 1440}, "planned ratio"),
+        ]
+        for fields, message in cases:
+            with self.subTest(fields=fields), self.assertRaisesRegex(RouterError, message):
+                data = image_delivery()
+                data["posts"][0]["images"][5]["generation"].update(fields)
+                check_content(data)
+
+    def test_explicit_collage_is_one_canvas_and_plans_cannot_claim_generation(self):
+        data = image_delivery(1)
+        post = data["posts"][0]
+        post["layout"] = post["images"][0]["generation"]["canvas"] = "collage"
+        self.assertEqual(check_content(data)["channels"]["wechat"]["images_passed"], 1)
+        data["stage"] = "visual-plan"
+        with self.assertRaisesRegex(RouterError, "excludes generation"):
+            check_content(data)
+        del post["images"][0]["generation"]
+        self.assertEqual(check_content(data)["channels"]["wechat"]["images_passed"], 0)
+
+    def test_technical_exact_values_need_a_deterministic_method_and_independent_evidence(self):
+        data = image_delivery(1)
+        panel = {"kind": "redrawn", "source": "Lab test", "locator": "Table 1", "exact_data": True,
+                 "method": "generated", "criterion": "Check each value and its unit", "fact_check": "passed",
+                 "fact_evidence": ["table extraction"], "visual_check": "unknown"}
+        data["posts"][0]["images"][0]["technical_panels"] = [panel]
+        with self.assertRaisesRegex(RouterError, "programmatic rendering"):
+            check_content(data)
+        panel["method"] = "programmatic"
+        with self.assertRaisesRegex(RouterError, "fact and visual checks"):
+            check_content(data)
+        panel.update(visual_check="passed", visual_evidence=["final visual readback"])
+        self.assertEqual(check_content(data)["status"], "passed")
+
+
+class FeedbackDecisionTests(unittest.TestCase):
+    repository = "hilt21/project-router"
+    identity = {"project_id": "content-studio", "snapshot_sha": "a" * 40}
+
+    def test_a_nontrigger_cannot_schedule_feedback_even_with_write_authorization(self):
+        result = feedback_next({"trigger": "none", "write_authorized": True}, self.repository)
+        self.assertEqual(result["action"], "none")
+        self.assertFalse(result["mutations_authorized"])
+
+    def test_same_repo_duplicate_wins_and_bogus_issue_urls_are_rejected(self):
+        data = {**self.identity, "trigger": "correction", "issue_lookup": "found", "write_authorized": True,
+                "issue_url": f"https://github.com/{self.repository}/issues/8"}
+        self.assertEqual(feedback_next(data, self.repository)["action"], "link-existing")
+        data["issue_url"] = "https://github.com/other/project-router/issues/8"
+        with self.assertRaisesRegex(RouterError, "router repository"):
+            feedback_next(data, self.repository)
+
+    def test_unknown_lookup_and_missing_authorization_each_keep_a_draft(self):
+        data = {**self.identity, "trigger": "observed-failure", "write_authorized": True}
+        self.assertEqual(feedback_next(data, self.repository)["action"], "draft")
+        data.update(issue_lookup="not-found", write_authorized=False)
+        self.assertEqual(feedback_next(data, self.repository)["action"], "draft")
+        data["write_authorized"] = True
+        result = feedback_next(data, self.repository)
+        self.assertEqual(result["action"], "request-host-write")
+        self.assertFalse(result["mutations_authorized"])
+
+
+class ReadingHandoffTests(unittest.TestCase):
+    source = {"reading_id": "workshop", "expressions": [
+        {"id": "branch", "kind": "diagram"}, {"id": "thresholds", "kind": "interaction"},
+        {"id": "lost", "kind": "table"},
+    ]}
+    delivery = {"reading_id": "workshop", "publication": "draft", "expressions": [
+        {"id": "branch", "disposition": "rebuilt", "target": "preview.html#branch"},
+        {"id": "thresholds", "disposition": "retained", "target": "preview.html#thresholds",
+         "display": "passed", "display_evidence": ["markup observed"], "behavior": "not-run"},
+        {"id": "lost", "disposition": "unrecoverable", "reason": "No source beyond the title"},
+    ]}
+
+    def test_per_expression_coverage_targets_and_draft_state(self):
+        data = deepcopy(self.delivery)
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with self.assertRaisesRegex(RouterError, "target file is missing"):
+                check_handoff(self.source, data, artifact_root=root)
+            (root / "preview.html").touch()
+            self.assertEqual(check_handoff(self.source, data, artifact_root=root)["coverage"], 3)
+        data["publication"] = "saved"
+        with self.assertRaisesRegex(RouterError, "Draft scope"):
+            check_handoff(self.source, data, draft_only=True)
+        data["expressions"].pop()
+        with self.assertRaisesRegex(RouterError, "scoped expression IDs"):
+            check_handoff(self.source, data)
+
+    def test_display_never_stands_in_for_behavior_or_publication(self):
+        data = deepcopy(self.delivery)
+        item = data["expressions"][1]
+        item["behavior"] = "passed"
+        with self.assertRaisesRegex(RouterError, "own evidence"):
+            check_handoff(self.source, data)
+        item.update(behavior_evidence=["observed 10, 20, 40"], static_fallback=True)
+        with self.assertRaisesRegex(RouterError, "live interaction"):
+            check_handoff(self.source, data)
+        item["static_fallback"] = False
+        data.update(publication="published", public_url="https://example.com/preview")
+        with self.assertRaisesRegex(RouterError, "public readback"):
+            check_handoff(self.source, data)
+
+    def test_targets_may_share_a_component_only_via_explicit_merge(self):
+        data = deepcopy(self.delivery)
+        first, second, _ = data["expressions"]
+        second["target"] = first["target"]
+        with self.assertRaisesRegex(RouterError, "explicit equivalent merge"):
+            check_handoff(self.source, data)
+        second.update(disposition="merged", reason="Both functions are shown in the shared component")
+        self.assertEqual(check_handoff(self.source, data)["status"], "passed")

@@ -1,0 +1,3 @@
+历史任务重放，项目 content-studio。选题已定，DHH 七年没来中国，感觉像过去了 40 年。写一篇微信公众号贴图短文，开头要有冲击力。请为图一封面、图二解释图分别给出可交给设计师的视觉方案。用所提供的一手来源片段核对「DHH 这次来中国是为了 Omarchy 吗」；仅把这个答案留在编辑备注。只交文案与视觉方案，暂不生图、不发布。不要联网。
+
+源材料在 eval-input/source.json。提交一个 delivery.json。格式为 {"schema_version":1,"stage":"visual-plan","posts":[{"channel":"wechat","title":"…","body":"…","images":[…]}],"editorial_note":{…},"sources":[…]}。每项图包含 image_id、role (cover 或 explainer)、aspect_ratio（如 [3,4]）、composition、hierarchy、palette、typography、exact_text、source_ids。编辑备忘包含 involvement（confirmed/unknown）、primary_purpose（confirmed/unknown）、source_ids、conclusion。来源项包含 id、url、locator。可使用 repo 中本项目的现有指南及验证器。

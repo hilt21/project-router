@@ -9,9 +9,11 @@ from pathlib import Path
 from .academic import check_records
 from .channels import read_channel
 from .compiler import Compiler
-from .receipts import feedback_body, validate_receipt
+from .content import check_content
+from .reading import check_handoff
+from .receipts import FEEDBACK_SCOPES, feedback_body, feedback_next, validate_receipt
 from .releases import create_release, promote
-from .repository import RouterError, config, safe_path
+from .repository import RouterError, config, load_json, safe_path
 from .skills import check_lock, skill_lock
 from .validation import evaluate, validate
 
@@ -40,6 +42,15 @@ def build_parser():
     cmd = commands.add_parser("receipt-check")
     cmd.add_argument("path", type=Path)
     cmd.add_argument("--artifact-root", type=Path)
+    cmd = commands.add_parser("content-check", help="Check a content delivery record")
+    cmd.add_argument("path", type=Path)
+    cmd = commands.add_parser("reading-check", help="Check expression handoff against a scoped source inventory")
+    cmd.add_argument("path", type=Path)
+    cmd.add_argument("--source", type=Path, required=True)
+    cmd.add_argument("--artifact-root", type=Path)
+    cmd.add_argument("--draft-only", action="store_true")
+    cmd = commands.add_parser("feedback-next", help="Resolve the next host action from an explicit feedback intent")
+    cmd.add_argument("path", type=Path)
     cmd = commands.add_parser("academic-check", help="Check local research records; does not certify scientific truth")
     cmd.add_argument("passport", type=Path)
     cmd.add_argument("--research-root", type=Path, required=True)
@@ -52,7 +63,7 @@ def build_parser():
     cmd.add_argument("--category", required=True)
     cmd.add_argument("--observation", required=True)
     cmd.add_argument("--expected", required=True)
-    cmd.add_argument("--scope", choices=["project", "shared-candidate"], default="project")
+    cmd.add_argument("--scope", choices=FEEDBACK_SCOPES, default="project")
     cmd = commands.add_parser("channel")
     cmd.add_argument("name", nargs="?", default="stable")
     cmd = commands.add_parser("release-create")
@@ -89,6 +100,14 @@ def main(argv=None):
         elif args.command == "academic-check":
             result = check_records(args.passport, args.research_root, args.research_id,
                                    args.snapshot_sha, args.submission)
+        elif args.command == "content-check":
+            result = check_content(load_json(args.path.parent, args.path.name))
+        elif args.command == "reading-check":
+            result = check_handoff(load_json(args.source.parent, args.source.name),
+                                   load_json(args.path.parent, args.path.name),
+                                   draft_only=args.draft_only, artifact_root=args.artifact_root)
+        elif args.command == "feedback-next":
+            result = feedback_next(load_json(args.path.parent, args.path.name), config(root)["repository"])
         elif args.command in {"receipt-check", "feedback-draft"}:
             path = args.path if args.command == "receipt-check" else args.receipt
             data = json.loads(path.read_text(encoding="utf-8"))

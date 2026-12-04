@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from router import core
+from router.content import check_content
 from scripts.check_wechat_title import count_title_characters, is_publishable_title
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,13 +54,27 @@ class ContentTests(unittest.TestCase):
             paths = core.instruction_paths(ROOT, project, mode)
             self.assertFalse(any(p.startswith("rules/content") for p in paths))
 
-    def test_wechat_title_contract_is_explicit_and_platform_scoped(self):
-        wechat = (ROOT / "rules/content-wechat.md").read_text(encoding="utf-8")
-        linkedin = (ROOT / "rules/content-linkedin.md").read_text(encoding="utf-8")
-        self.assertIn("20 个字符，包含标点", wechat)
-        self.assertIn("候选标题、选定标题和发布前最终标题", wechat)
-        self.assertIn("scripts/check_wechat_title.py", wechat)
-        self.assertNotIn("20 个字符，包含标点", linkedin)
+    def test_title_cap_checks_candidates_and_final_title_only_on_wechat(self):
+        post = {"channel": "wechat", "title": "可发布", "title_candidates": ["才" * 21]}
+        data = {"schema_version": 1, "stage": "draft", "posts": [post]}
+        with self.assertRaisesRegex(core.RouterError, "WeChat image-post titles"):
+            check_content(data)
+        post["title_candidates"] = []
+        post["title"] = "含标点在内的一行标题" * 4
+        with self.assertRaisesRegex(core.RouterError, "WeChat image-post titles"):
+            check_content(data)
+        post["channel"] = "linkedin"
+        self.assertEqual(check_content(data)["status"], "passed")
+
+    def test_length_counts_per_channel_and_respects_a_requested_range(self):
+        post = {"channel": "wechat", "body": "这 " * 50}
+        data = {"schema_version": 1, "stage": "draft", "posts": [post]}
+        self.assertEqual(check_content(data)["channels"]["wechat"]["body_length"], 50)
+        post["body_range"] = [150, 250]
+        with self.assertRaisesRegex(core.RouterError, "body length 50"):
+            check_content(data)
+        post.update(channel="linkedin", body="word " * 150)
+        self.assertEqual(check_content(data)["channels"]["linkedin"]["body_length"], 150)
 
     def test_wechat_title_count_boundary_and_punctuation(self):
         example = "企业AI用户的冰火两重天"

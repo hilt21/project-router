@@ -6,21 +6,13 @@ or leave additional headroom when preparing publication titles.
 """
 
 import argparse
+import sys
+from pathlib import Path
 
-MAX_TITLE_CHARS = 20
+if __package__ in ("", None):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-
-def count_title_characters(title: str) -> int:
-    return len(title)
-
-
-def is_publishable_title(title: str) -> bool:
-    return (
-        bool(title.strip())
-        and "\n" not in title
-        and "\r" not in title
-        and count_title_characters(title) <= MAX_TITLE_CHARS
-    )
+from router.content import MAX_TITLE_CHARS, count_title_characters, is_publishable_title
 
 
 def main() -> int:
