@@ -3,11 +3,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
+from typing import Literal, get_args
 
 from .repository import DIGEST, ID, require, safe_path, sha256_hex, strings
 
 Channel = Literal["wechat", "linkedin"]
+ImagePurpose = Literal["technical-evidence", "decorative"]
 MAX_TITLE_CHARS = 20
 
 
@@ -24,6 +25,7 @@ CHANNELS: dict[Channel, ChannelPolicy] = {
 }
 STAGES = {"topics", "draft", "visual-plan", "image-generation"}
 CLAIM_ROLES = {"source-observation", "editorial-judgment", "scope-limit"}
+IMAGE_PURPOSES = get_args(ImagePurpose)
 
 
 def count_title_characters(title: str) -> int:
@@ -84,10 +86,19 @@ def _check_claims(post: dict, sources: list) -> None:
             "Different evidence roles need distinct, non-overlapping spans")
 
 
-def _check_panels(image: dict, *, passed: bool) -> None:
-    panels = image.get("technical_panels", [])
-    require(isinstance(panels, list), "Technical panels must be a list")
-    require(image.get("technical") is not True or bool(panels), "Technical output needs an evidence panel")
+def _check_image_evidence(image: dict, *, planning: bool, passed: bool) -> None:
+    purpose = image.get("purpose")
+    require(purpose in IMAGE_PURPOSES,
+            f"Image purpose for {image['image_id']} must be technical-evidence or decorative")
+    technical = purpose == "technical-evidence"
+    if "technical" in image:
+        require(image["technical"] is technical, "Legacy technical flag conflicts with purpose")
+    if not technical:
+        require("technical_panels" not in image, "Decorative image cannot declare technical_panels")
+        return
+
+    panels = image.get("technical_panels")
+    require(isinstance(panels, list) and bool(panels), "Technical image needs at least one evidence panel")
     for panel in panels:
         require(isinstance(panel, dict) and panel.get("kind") in
                 ("original", "redrawn", "schematic", "inferred"), "Invalid technical panel kind")
@@ -95,11 +106,19 @@ def _check_panels(image: dict, *, passed: bool) -> None:
                     ("source", "locator", "method", "criterion")), "Technical panel needs a source and check")
         if panel.get("exact_data") is True:
             require(panel["method"] in ("original", "programmatic"), "Exact data needs source or programmatic rendering")
+        if planning:
+            require(panel.get("visual_check", "not-run") in ("not-run", "unknown")
+                    and panel.get("visual_evidence", []) == [],
+                    "Visual planning excludes final-image verification")
         if passed:
-            require(panel.get("fact_check") == panel.get("visual_check") == "passed"
-                    and bool(strings(panel, "fact_evidence", True))
-                    and bool(strings(panel, "visual_evidence", True)),
+            require(panel.get("fact_check") == panel.get("visual_check") == "passed",
                     "Technical output needs separate passing fact and visual checks")
+        for check in ("fact", "visual"):
+            if panel.get(f"{check}_check") == "passed":
+                field = f"{check}_evidence"
+                evidence = strings(panel, field)
+                require(bool(evidence) and all(ref.strip() for ref in evidence),
+                        f"Passing technical panel check needs non-blank {field}")
 
 
 def _check_images(post: dict, channel: Channel, stage: str, artifact_root: Path | None) -> tuple[int, int]:
@@ -118,6 +137,7 @@ def _check_images(post: dict, channel: Channel, stage: str, artifact_root: Path 
     require(layout in ("single", "collage"), "Invalid requested image layout")
     ids, calls, digests, paths = set(), set(), set(), set()
     completed = 0
+    planning = stage == "visual-plan"
     for image in images:
         image_id = image.get("image_id")
         require(isinstance(image_id, str) and ID.fullmatch(image_id) and image_id not in ids,
@@ -127,15 +147,13 @@ def _check_images(post: dict, channel: Channel, stage: str, artifact_root: Path 
         require(isinstance(ratio, (tuple, list)) and len(ratio) == 2
                 and all(type(n) is int and n > 0 for n in ratio), "Invalid aspect ratio")
         generation = image.get("generation")
-        if stage != "image-generation":
+        if planning:
             require("generation" not in image, "Visual planning excludes generation records")
-        if generation is None:
-            _check_panels(image, passed=False)
-            continue
-        require(isinstance(generation, dict) and generation.get("status") in
-                ("passed", "failed", "unknown", "not-run"), "Invalid generation status")
-        passed = generation["status"] == "passed"
-        _check_panels(image, passed=passed)
+        if generation is not None:
+            require(isinstance(generation, dict) and generation.get("status") in
+                    ("passed", "failed", "unknown", "not-run"), "Invalid generation status")
+        passed = generation is not None and generation["status"] == "passed"
+        _check_image_evidence(image, planning=planning, passed=passed)
         if not passed:
             continue
         call = generation.get("call_id")

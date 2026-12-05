@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Content delivery record",
+  "type": "object",
+  "required": ["schema_version", "stage", "posts"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "stage": {"enum": ["topics", "draft", "visual-plan", "image-generation"]},
+    "posts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["channel"],
+        "properties": {
+          "channel": {"enum": ["wechat", "linkedin"]},
+          "images": {"type": "array", "items": {"$ref": "#/$defs/image"}}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"stage": {"enum": ["visual-plan", "image-generation"]}}},
+      "then": {"properties": {"posts": {"items": {
+        "required": ["images"],
+        "properties": {"images": {"minItems": 1}}
+      }}}}
+    },
+    {
+      "if": {"properties": {"stage": {"enum": ["topics", "draft"]}}},
+      "then": {"properties": {"posts": {"items": {
+        "properties": {"images": {"maxItems": 0}, "image_count": false, "layout": false}
+      }}}}
+    },
+    {
+      "if": {"properties": {"stage": {"const": "visual-plan"}}},
+      "then": {"properties": {"posts": {"items": {"properties": {
+        "images": {"items": {"$ref": "#/$defs/plannedImage"}}
+      }}}}}
+    }
+  ],
+  "$defs": {
+    "image": {
+      "type": "object",
+      "required": ["image_id", "purpose"],
+      "properties": {
+        "image_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "purpose": {"enum": ["technical-evidence", "decorative"]},
+        "technical_panels": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/panel"}},
+        "generation": {
+          "type": ["object", "null"],
+          "required": ["status"],
+          "properties": {"status": {"enum": ["passed", "failed", "unknown", "not-run"]}}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"purpose": {"const": "technical-evidence"}}},
+          "then": {"required": ["technical_panels"], "properties": {"technical": {"const": true}}},
+          "else": {"properties": {"technical_panels": false, "technical": {"const": false}}}
+        },
+        {
+          "if": {
+            "required": ["generation"],
+            "properties": {
+              "purpose": {"const": "technical-evidence"},
+              "generation": {
+                "type": "object",
+                "required": ["status"],
+                "properties": {"status": {"const": "passed"}}
+              }
+            }
+          },
+          "then": {"properties": {"technical_panels": {"items": {
+            "required": ["fact_check", "visual_check"],
+            "properties": {"fact_check": {"const": "passed"}, "visual_check": {"const": "passed"}}
+          }}}}
+        }
+      ]
+    },
+    "plannedImage": {
+      "properties": {
+        "generation": false,
+        "technical_panels": {"items": {"properties": {
+          "visual_check": {"enum": ["unknown", "not-run"]},
+          "visual_evidence": {"const": []}
+        }}}
+      }
+    },
+    "panel": {
+      "type": "object",
+      "required": ["kind", "source", "locator", "method", "criterion"],
+      "properties": {
+        "kind": {"enum": ["original", "redrawn", "schematic", "inferred"]},
+        "source": {"$ref": "#/$defs/nonBlank"},
+        "locator": {"$ref": "#/$defs/nonBlank"},
+        "method": {"$ref": "#/$defs/nonBlank"},
+        "criterion": {"$ref": "#/$defs/nonBlank"}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["exact_data"], "properties": {"exact_data": {"const": true}}},
+          "then": {"properties": {"method": {"enum": ["original", "programmatic"]}}}
+        },
+        {
+          "if": {"required": ["fact_check"], "properties": {"fact_check": {"const": "passed"}}},
+          "then": {"required": ["fact_evidence"], "properties": {"fact_evidence": {"$ref": "#/$defs/evidence"}}}
+        },
+        {
+          "if": {"required": ["visual_check"], "properties": {"visual_check": {"const": "passed"}}},
+          "then": {"required": ["visual_evidence"], "properties": {"visual_evidence": {"$ref": "#/$defs/evidence"}}}
+        }
+      ]
+    },
+    "nonBlank": {"type": "string", "pattern": "\\S"},
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonBlank"}
+    }
+  }
+}

@@ -1,16 +1,18 @@
+import json
 import unittest
 from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import get_args
 
-from router.content import check_content
+from router.content import ImagePurpose, check_content
 from router.reading import check_handoff
 from router.receipts import feedback_next
 from router.repository import RouterError, sha256_hex
 
 
 def image_record(index):
-    return {"image_id": f"frame-{index}",
+    return {"image_id": f"frame-{index}", "purpose": "decorative",
             "generation": {"status": "passed", "n": 1, "call_id": f"call-{index}",
                            "canvas": "single", "width": 1080, "height": 1440,
                            "artifact_path": f"file-{index}.png",
@@ -23,7 +25,113 @@ def image_delivery(count=6):
     }]}
 
 
+def evidence_panel(locator="Table 1"):
+    return {"kind": "redrawn", "source": "Lab test", "locator": locator,
+            "method": "programmatic", "criterion": "Compare every value and unit with the source"}
+
+
 class ContentDeliveryTests(unittest.TestCase):
+    def test_every_image_needs_an_explicit_known_purpose_in_both_stages(self):
+        for stage in ("visual-plan", "image-generation"):
+            for fields in ({}, {"technical": True}, {"purpose": None}, {"purpose": ""},
+                           {"purpose": "decoration"}, {"purpose": False}, {"purpose": []}):
+                with self.subTest(stage=stage, fields=fields):
+                    data = image_delivery(2)
+                    data["stage"] = stage
+                    images = data["posts"][0]["images"]
+                    if stage == "visual-plan":
+                        for image in images:
+                            del image["generation"]
+                    del images[1]["purpose"]
+                    images[1].update(fields)
+                    with self.assertRaisesRegex(RouterError, "Image purpose"):
+                        check_content(data)
+
+    def test_technical_images_need_source_panels_in_plans_and_generation(self):
+        for stage in ("visual-plan", "image-generation"):
+            for fields, reason in (
+                ({}, "evidence panel"),
+                ({"technical_panels": []}, "evidence panel"),
+                ({"technical_panels": None}, "evidence panel"),
+                ({"technical_panels": [dict(evidence_panel(), locator=" ")]}, "source and check"),
+            ):
+                with self.subTest(stage=stage, fields=fields):
+                    data = image_delivery(1)
+                    data["stage"] = stage
+                    image = data["posts"][0]["images"][0]
+                    if stage == "visual-plan":
+                        del image["generation"]
+                    image.update(purpose="technical-evidence", **fields)
+                    with self.assertRaisesRegex(RouterError, reason):
+                        check_content(data)
+
+    def test_decorative_images_have_a_separate_path_and_reject_panel_or_flag_conflicts(self):
+        data = image_delivery(1)
+        image = data["posts"][0]["images"][0]
+        self.assertEqual(check_content(data)["channels"]["wechat"]["images_passed"], 1)
+        for panels in ([evidence_panel()], [], None):
+            with self.subTest(panels=panels), self.assertRaisesRegex(RouterError, "Decorative image"):
+                check_content({**data, "posts": [{"channel": "wechat", "images": [
+                    {**image, "technical_panels": panels},
+                ]}]})
+        for purpose, flag in (("technical-evidence", False), ("decorative", True), ("decorative", 0)):
+            record = {**image, "purpose": purpose, "technical": flag}
+            with self.subTest(purpose=purpose, flag=flag), self.assertRaisesRegex(RouterError, "conflicts with purpose"):
+                check_content({**data, "posts": [{"channel": "wechat", "images": [record]}]})
+
+    def test_technical_plan_keeps_final_image_verification_for_generation(self):
+        panel = evidence_panel()
+        image = {"image_id": "diagram", "purpose": "technical-evidence", "technical_panels": [panel]}
+        data = {"schema_version": 1, "stage": "visual-plan", "posts": [
+            {"channel": "wechat", "images": [image]},
+        ]}
+        result = check_content(data)
+        self.assertEqual((result["status"], result["channels"]["wechat"]["images_passed"]), ("passed", 0))
+        panel["visual_check"] = "not-run"
+        self.assertEqual(check_content(data)["status"], "passed")
+        panel.update(visual_check="passed", visual_evidence=["declared proof"])
+        with self.assertRaisesRegex(RouterError, "excludes final-image verification"):
+            check_content(data)
+
+    def test_each_technical_panel_needs_two_passing_evidence_records(self):
+        data = image_delivery(2)
+        technical = data["posts"][0]["images"][0]
+        panel = dict(evidence_panel(), fact_check="passed", fact_evidence=["compare source values"],
+                     visual_check="passed", visual_evidence=["inspect final export"])
+        technical.update(purpose="technical-evidence", technical=True,
+                         technical_panels=[panel, dict(panel, locator="Figure 2")])
+        result = check_content(data)
+        self.assertEqual((result["status"], result["authenticity"]), ("passed", "not-verified"))
+        self.assertEqual(result["channels"]["wechat"]["images_passed"], 2)
+        second = technical["technical_panels"][1]
+        second["visual_check"] = "failed"
+        with self.assertRaisesRegex(RouterError, "passing fact and visual checks"):
+            check_content(data)
+        second["visual_check"] = "passed"
+        for key, empty in (("fact_evidence", []), ("visual_evidence", [" "])):
+            with self.subTest(key=key), self.assertRaisesRegex(RouterError, key):
+                data_with_gap = deepcopy(data)
+                data_with_gap["posts"][0]["images"][0]["technical_panels"][1][key] = empty
+                check_content(data_with_gap)
+        technical["generation"] = {"status": "failed"}
+        second["visual_check"] = "failed"
+        result = check_content(data)
+        self.assertEqual((result["status"], result["channels"]["wechat"]["images_passed"]), ("incomplete", 1))
+
+    def test_templates_use_the_executable_purpose_enum_and_both_stages(self):
+        templates = Path(__file__).resolve().parents[1] / "templates"
+        schema = json.loads((templates / "content-delivery.schema.json").read_text())
+        image = schema["$defs"]["image"]
+        self.assertIn("purpose", image["required"])
+        self.assertEqual(set(image["properties"]["purpose"]["enum"]), set(get_args(ImagePurpose)))
+        for stage, passed_images in (("visual-plan", 0), ("image-generation", 2)):
+            with self.subTest(stage=stage):
+                data = json.loads((templates / f"content-{stage}.example.json").read_text())
+                self.assertEqual(data["stage"], stage)
+                result = check_content(data)
+                self.assertEqual((result["status"], result["authenticity"]), ("passed", "not-verified"))
+                self.assertEqual(result["channels"]["wechat"]["images_passed"], passed_images)
+
     def test_exact_count_and_unknown_output(self):
         data = image_delivery()
         self.assertEqual(check_content(data)["channels"]["wechat"]["images_passed"], 6)
@@ -67,10 +175,9 @@ class ContentDeliveryTests(unittest.TestCase):
 
     def test_technical_exact_values_need_a_deterministic_method_and_independent_evidence(self):
         data = image_delivery(1)
-        panel = {"kind": "redrawn", "source": "Lab test", "locator": "Table 1", "exact_data": True,
-                 "method": "generated", "criterion": "Check each value and its unit", "fact_check": "passed",
-                 "fact_evidence": ["table extraction"], "visual_check": "unknown"}
-        data["posts"][0]["images"][0]["technical_panels"] = [panel]
+        panel = dict(evidence_panel(), exact_data=True, method="generated", fact_check="passed",
+                     fact_evidence=["table extraction"], visual_check="unknown")
+        data["posts"][0]["images"][0].update(purpose="technical-evidence", technical_panels=[panel])
         with self.assertRaisesRegex(RouterError, "programmatic rendering"):
             check_content(data)
         panel["method"] = "programmatic"

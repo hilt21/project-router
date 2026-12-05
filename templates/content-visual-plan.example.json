@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "stage": "visual-plan",
+  "posts": [
+    {
+      "channel": "wechat",
+      "images": [
+        {
+          "image_id": "bench-chart",
+          "purpose": "technical-evidence",
+          "aspect_ratio": [3, 4],
+          "technical_panels": [
+            {
+              "kind": "redrawn",
+              "source": "Synthetic bench log",
+              "locator": "Table 1",
+              "method": "programmatic",
+              "criterion": "Compare each value, unit, label and axis with the source table",
+              "exact_data": true
+            }
+          ]
+        },
+        {
+          "image_id": "station-motif",
+          "purpose": "decorative",
+          "aspect_ratio": [3, 4]
+        }
+      ]
+    }
+  ]
+}
