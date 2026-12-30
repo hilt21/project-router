@@ -26,6 +26,7 @@ CHANNELS: dict[Channel, ChannelPolicy] = {
 STAGES = {"topics", "draft", "visual-plan", "image-generation"}
 CLAIM_ROLES = {"source-observation", "editorial-judgment", "scope-limit"}
 IMAGE_PURPOSES = get_args(ImagePurpose)
+BRIEF_FIELDS = ("composition", "hierarchy", "palette", "typography", "exact_text")
 
 
 def count_title_characters(title: str) -> int:
@@ -104,6 +105,7 @@ def _check_image_evidence(image: dict, *, planning: bool, passed: bool) -> None:
                 ("original", "redrawn", "schematic", "inferred"), "Invalid technical panel kind")
         require(all(isinstance(panel.get(key), str) and panel[key].strip() for key in
                     ("source", "locator", "method", "criterion")), "Technical panel needs a source and check")
+        require(type(panel.get("exact_data", False)) is bool, "Invalid exact_data flag")
         if panel.get("exact_data") is True:
             require(panel["method"] in ("original", "programmatic"), "Exact data needs source or programmatic rendering")
         if planning:
@@ -154,6 +156,9 @@ def _check_images(post: dict, channel: Channel, stage: str, artifact_root: Path 
                     ("passed", "failed", "unknown", "not-run"), "Invalid generation status")
         passed = generation is not None and generation["status"] == "passed"
         _check_image_evidence(image, planning=planning, passed=passed)
+        if planning:
+            require(all(isinstance(image.get(k), str) and image[k].strip() for k in BRIEF_FIELDS),
+                    "Visual plan needs composition, hierarchy, palette, typography and exact_text")
         if not passed:
             continue
         call = generation.get("call_id")
@@ -172,7 +177,7 @@ def _check_images(post: dict, channel: Channel, stage: str, artifact_root: Path 
         width, height = generation.get("width"), generation.get("height")
         require(type(width) is int and type(height) is int and width > 0 and height > 0
                 and width * ratio[1] == height * ratio[0], "Passed image dimensions must match the planned ratio")
-        require(bool(strings(generation, "evidence", True)), "Passed image needs observed result evidence")
+        require(any(v.strip() for v in strings(generation, "evidence", True)), "Passed image needs observed result evidence")
         calls.add(call)
         digests.add(digest)
         paths.add(artifact_path)
@@ -190,17 +195,33 @@ def check_content(data: dict, *, artifact_root: Path | None = None, evidence_cop
     sources = data.get("sources", [])
     require(isinstance(sources, list), "Content sources must be a list")
     results = {}
+    used = set()
     for post in posts:
         channel = post.get("channel") if isinstance(post, dict) else None
         require(isinstance(channel, str) and channel in CHANNELS and channel not in results,
                 "Content channels must be known and unique")
         length = check_copy(post, channel)
+        if stage == "draft":
+            require(length is not None, "Draft needs a body")
+        if stage == "topics":
+            titles = strings(post, "title_candidates", True)
+            require(titles and all(t.strip() for t in titles) and length is None,
+                    "Topics need nonempty candidates without article copy")
         if evidence_copy or "claims" in post:
             _check_claims(post, sources)
         count, completed = _check_images(post, channel, stage, artifact_root)
+        for image in post.get("images", []):
+            generation = image.get("generation") or {}
+            if generation.get("status") == "passed":
+                for key in ("call_id", "artifact_sha256", "artifact_path"):
+                    value = generation[key]
+                    if key == "artifact_path":
+                        value = safe_path(artifact_root or Path.cwd(), value).resolve()
+                    require((key, value) not in used, "Do not reuse generated images across channels")
+                    used.add((key, value))
         results[channel] = {"body_length": length, "image_count": count, "images_passed": completed}
     incomplete = stage == "image-generation" and any(r["images_passed"] < r["image_count"] for r in results.values())
     readback = artifact_root is not None and any(r["images_passed"] for r in results.values())
     return {"status": "incomplete" if incomplete else "passed", "layer": "content-contract",
-            "channels": results, "artifact_readback": "checked" if readback else "not-run",
+            "task_scope": "not-checked", "channels": results, "artifact_readback": "checked" if readback else "not-run",
             "authenticity": "not-verified"}

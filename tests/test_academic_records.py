@@ -84,6 +84,11 @@ class AcademicRecordTests(unittest.TestCase):
         self.assertEqual(result["semantic_extraction"], "unknown")
         self.assertFalse(result["mutations_authorized"])
 
+    def test_submission_stage_cannot_skip_readiness_by_omitting_flag(self):
+        self.audit("claim-support")["status"] = "unknown"
+        self.save_audits()
+        self.assertEqual(self.check(submission=False)["submission_status"], "blocked")
+
     def test_reference_existence_cannot_replace_claim_support(self):
         self.audit("claim-support")["status"] = "unknown"
         self.save_audits()
@@ -285,6 +290,7 @@ class AcademicRecordTests(unittest.TestCase):
         self.assertEqual(result["submission_status"], "eligible-for-human-review")
 
     def test_cli_consistency_and_submission_are_distinct(self):
+        self.passport["stage"] = "review"
         self.audit("claim-support")["status"] = "not-run"
         self.save_audits()
         args = ["academic-check", str(self.root / "passport.json"), "--research-root", str(self.root),

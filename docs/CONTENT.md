@@ -11,3 +11,5 @@
 [图片记录 Schema](../templates/content-delivery.schema.json) · [规划示例](../templates/content-visual-plan.example.json) · [生成示例](../templates/content-image-generation.example.json)
 
 [跨渠道内容探针](../evals/README.md) · [明确选用的设计阶段](DESIGN_LIBRARY.md)
+
+[按任务范围验收](ACCEPTANCE.md)。成稿需要正文，选题用 title_candidates，视觉规划逐图填写 composition、hierarchy、palette、typography 与 exact_text。无文字画面可明确写“无文字”。旧图像记录缺少用途时须人工重新分类。

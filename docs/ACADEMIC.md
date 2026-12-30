@@ -7,3 +7,5 @@ python -m router academic-check PASSPORT.json --research-root DIRECTORY --resear
 ```
 
 [材料记录模板](../templates/academic/README.md) · [科研生命周期证据](qa/academic-lifecycle.md)
+
+在首份完整稿和最终修订稿上分别追加 `--submission`。submission 阶段自动启用相同检查。只有 `eligible-for-human-review` 表示可交作者审查，普通阶段的一致性检查无法证明投稿条件已满足。

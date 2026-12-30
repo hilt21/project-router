@@ -6,6 +6,7 @@ import json
 import sys
 from pathlib import Path
 
+from .acceptance import check_content_scope
 from .academic import check_records
 from .channels import read_channel, render_bootstrap
 from .compiler import Compiler
@@ -40,13 +41,18 @@ def build_parser():
                          help="Load a declared optional resource of a selected design entry")
         cmd.add_argument("--capability", action="append", default=[])
     cmd = commands.add_parser("receipt-check")
+    cmd.add_argument("--scope", type=Path, help="Independent host task scope JSON")
+    cmd.add_argument("--browser", help="Chromium executable for trusted offline exercises")
     cmd.add_argument("path", type=Path)
     cmd.add_argument("--artifact-root", type=Path)
     cmd = commands.add_parser("content-check", help="Check a content delivery record")
+    cmd.add_argument("--scope", type=Path, help="Independent host task scope JSON")
     cmd.add_argument("path", type=Path)
     cmd.add_argument("--artifact-root", type=Path, help="Read back the recorded image files")
     cmd.add_argument("--evidence-copy", action="store_true", help="Require separate observation, judgment and limit spans")
     cmd = commands.add_parser("reading-check", help="Check expression handoff against a scoped source inventory")
+    cmd.add_argument("--browser", help="Chromium executable for trusted offline exercises")
+    cmd.add_argument("--accept", action="store_true", help="Require artifact and interaction checks")
     cmd.add_argument("path", type=Path)
     cmd.add_argument("--source", type=Path, required=True)
     cmd.add_argument("--artifact-root", type=Path)
@@ -60,12 +66,14 @@ def build_parser():
     cmd.add_argument("--snapshot-sha", required=True)
     cmd.add_argument("--submission", action="store_true", help="Check recorded submission prerequisites for human review")
     cmd = commands.add_parser("feedback-draft")
+    cmd.add_argument("--task-scope", dest="scope", type=Path, help="Independent host task scope JSON")
+    cmd.add_argument("--browser", help="Chromium executable for trusted offline exercises")
     cmd.add_argument("--artifact-root", type=Path)
     cmd.add_argument("--receipt", type=Path, required=True)
     cmd.add_argument("--category", required=True)
     cmd.add_argument("--observation", required=True)
     cmd.add_argument("--expected", required=True)
-    cmd.add_argument("--scope", choices=FEEDBACK_SCOPES, default="project")
+    cmd.add_argument("--scope", dest="feedback_scope", choices=FEEDBACK_SCOPES, default="project")
     cmd = commands.add_parser("channel")
     cmd.add_argument("name", nargs="?", default="stable")
     cmd = commands.add_parser("bootstrap", help="Render the copyable entry for a published project and channel")
@@ -84,6 +92,7 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     root = args.root.resolve()
     try:
+        scope = load_json(args.scope.parent, args.scope.name) if getattr(args, "scope", None) else None
         if args.command == "validate":
             result = validate(root)
         elif args.command == "eval":
@@ -106,12 +115,16 @@ def main(argv=None):
             result = check_records(args.passport, args.research_root, args.research_id,
                                    args.snapshot_sha, args.submission)
         elif args.command == "content-check":
-            result = check_content(load_json(args.path.parent, args.path.name), artifact_root=args.artifact_root,
-                                   evidence_copy=args.evidence_copy)
+            delivery = load_json(args.path.parent, args.path.name)
+            if scope is not None:
+                result = check_content_scope(scope, delivery, args.artifact_root, evidence_copy=args.evidence_copy)
+            else:
+                result = check_content(delivery, artifact_root=args.artifact_root, evidence_copy=args.evidence_copy)
         elif args.command == "reading-check":
             result = check_handoff(load_json(args.source.parent, args.source.name),
                                    load_json(args.path.parent, args.path.name),
-                                   draft_only=args.draft_only, artifact_root=args.artifact_root)
+                                   draft_only=args.draft_only, artifact_root=args.artifact_root,
+                                   accept=args.accept, browser=args.browser)
         elif args.command == "feedback-next":
             result = feedback_next(load_json(args.path.parent, args.path.name), config(root)["repository"])
         elif args.command in {"receipt-check", "feedback-draft"}:
@@ -119,9 +132,10 @@ def main(argv=None):
             data = json.loads(path.read_text(encoding="utf-8"))
             if args.command == "feedback-draft":
                 print(feedback_body(data, args.category, args.observation, args.expected,
-                                    args.scope, root, args.artifact_root))
+                                    args.feedback_scope, root, args.artifact_root,
+                                    task_scope=scope, browser=args.browser))
                 return 0
-            result = validate_receipt(data, root, args.artifact_root)
+            result = validate_receipt(data, root, args.artifact_root, scope=scope, browser=args.browser)
         elif args.command == "channel":
             result = read_channel(root, args.name)
         elif args.command == "bootstrap":

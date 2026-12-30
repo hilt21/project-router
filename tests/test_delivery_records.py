@@ -11,8 +11,11 @@ from router.receipts import feedback_next
 from router.repository import RouterError, sha256_hex
 
 
+BRIEF = dict(composition="bars", hierarchy="title before chart", palette="red", typography="sans", exact_text="A")
+
+
 def image_record(index):
-    return {"image_id": f"frame-{index}", "purpose": "decorative",
+    return {**BRIEF, "image_id": f"frame-{index}", "purpose": "decorative",
             "generation": {"status": "passed", "n": 1, "call_id": f"call-{index}",
                            "canvas": "single", "width": 1080, "height": 1440,
                            "artifact_path": f"file-{index}.png",
@@ -81,7 +84,7 @@ class ContentDeliveryTests(unittest.TestCase):
 
     def test_technical_plan_keeps_final_image_verification_for_generation(self):
         panel = evidence_panel()
-        image = {"image_id": "diagram", "purpose": "technical-evidence", "technical_panels": [panel]}
+        image = {**BRIEF, "image_id": "diagram", "purpose": "technical-evidence", "technical_panels": [panel]}
         data = {"schema_version": 1, "stage": "visual-plan", "posts": [
             {"channel": "wechat", "images": [image]},
         ]}

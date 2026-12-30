@@ -15,9 +15,9 @@ class ContentTests(unittest.TestCase):
     def plan(self, mode=None, images=False):
         return core.plan(ROOT, "content-studio", "公众号 LinkedIn 先别生图", ["web-search"], mode, images)
 
-    def test_content_modes_select_an_executable_check_without_extra_instructions(self):
+    def test_content_modes_keep_bounded_channel_guidance(self):
         path = "routes/content-studio.md"
-        self.assertEqual(core.document(ROOT, path)[1].strip(), "")
+        self.assertLess(len(core.read_text(ROOT, path).encode()), 2400)
         for mode in ("wechat", "linkedin", "dual"):
             with self.subTest(mode=mode):
                 result = self.plan(mode)
@@ -52,7 +52,7 @@ class ContentTests(unittest.TestCase):
         post["title"] = "含标点在内的一行标题" * 4
         with self.assertRaisesRegex(core.RouterError, "WeChat image-post titles"):
             check_content(data)
-        post["channel"] = "linkedin"
+        post.update(channel="linkedin", body="word " * 100)
         self.assertEqual(check_content(data)["status"], "passed")
 
     def test_length_counts_per_channel_and_respects_a_requested_range(self):

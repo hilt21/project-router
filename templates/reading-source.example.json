@@ -1,0 +1,10 @@
+{
+  "reading_id": "equipment-inspection",
+  "expressions": [
+    {
+      "id": "defect-calculator",
+      "kind": "interaction",
+      "probe": {"control": "quantity", "result": "total", "cases": {"10": "20", "20": "40", "40": "80"}}
+    }
+  ]
+}

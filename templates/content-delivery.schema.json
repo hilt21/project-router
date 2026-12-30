@@ -21,6 +21,19 @@
   },
   "allOf": [
     {
+      "if": {"properties": {"stage": {"const": "draft"}}},
+      "then": {"properties": {"posts": {"items": {
+        "required": ["body"], "properties": {"body": {"$ref": "#/$defs/nonBlank"}}
+      }}}}
+    },
+    {
+      "if": {"properties": {"stage": {"const": "topics"}}},
+      "then": {"properties": {"posts": {"items": {
+        "required": ["title_candidates"],
+        "properties": {"body": false, "title_candidates": {"$ref": "#/$defs/evidence"}}
+      }}}}
+    },
+    {
       "if": {"properties": {"stage": {"enum": ["visual-plan", "image-generation"]}}},
       "then": {"properties": {"posts": {"items": {
         "required": ["images"],
@@ -80,7 +93,13 @@
       ]
     },
     "plannedImage": {
+      "required": ["composition", "hierarchy", "palette", "typography", "exact_text"],
       "properties": {
+        "composition": {"$ref": "#/$defs/nonBlank"},
+        "hierarchy": {"$ref": "#/$defs/nonBlank"},
+        "palette": {"$ref": "#/$defs/nonBlank"},
+        "typography": {"$ref": "#/$defs/nonBlank"},
+        "exact_text": {"$ref": "#/$defs/nonBlank"},
         "generation": false,
         "technical_panels": {"items": {"properties": {
           "visual_check": {"enum": ["unknown", "not-run"]},
@@ -92,6 +111,7 @@
       "type": "object",
       "required": ["kind", "source", "locator", "method", "criterion"],
       "properties": {
+        "exact_data": {"type": "boolean"},
         "kind": {"enum": ["original", "redrawn", "schematic", "inferred"]},
         "source": {"$ref": "#/$defs/nonBlank"},
         "locator": {"$ref": "#/$defs/nonBlank"},

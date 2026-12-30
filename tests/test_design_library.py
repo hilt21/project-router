@@ -168,18 +168,40 @@ class DesignLibraryTests(RepositoryTestCase):
         artifact_root = self.root.parent / "artifacts"
         artifact_root.mkdir()
         output = artifact_root / "cover-plan.json"
-        output.write_text('{"stage":"visual-plan"}\n')
+        output.write_bytes((self.root / "templates/content-visual-plan.example.json").read_bytes())
+        self.scope = dict(project_id="content-studio", mode="wechat", stage="visual-plan",
+                          run_id="example-not-a-real-run", snapshot_sha=result["source"]["sha"],
+                          delivery=output.name, channels={"wechat": {"images": [
+                              {"image_id": "bench-chart", "purpose": "technical-evidence",
+                               "panels": [{"source": "Synthetic bench log", "locator": "Table 1"}]},
+                              {"image_id": "station-motif", "purpose": "decorative"}]}})
         receipt = core.load_json(self.root, "templates/receipt.example.json")
         receipt.update(project_id="content-studio", mode="wechat", snapshot_sha=result["source"]["sha"],
                        status="complete", design_library=result["design_library"],
                        source_readback=[{**d, "tool": "local-file-read"} for d in result["documents"]],
                        artifacts=[{"path": output.name, "sha256": design.digest(output.read_bytes())}],
-                       verification=[{"check": "fixture bytes", "status": "passed", "kind": "artifact-check", "evidence": [output.name]}])
+                       verification=[{"check": "content-check", "status": "passed", "kind": "artifact-check", "evidence": [output.name]}])
         return receipt, artifact_root
+
+    def test_complete_rechecks_task_scope_required_checks_and_artifact(self):
+        receipt, artifacts = self.make_receipt()
+        with self.assertRaisesRegex(core.RouterError, "scope"):
+            core.validate_receipt(receipt, self.root, artifacts)
+        with self.assertRaisesRegex(core.RouterError, "scope"):
+            core.validate_receipt(receipt, self.root, artifacts, scope=dict(self.scope, mode="dual"))
+        receipt["verification"][0]["check"] = "route-file-digest"
+        with self.assertRaisesRegex(core.RouterError, "content-check"):
+            core.validate_receipt(receipt, self.root, artifacts, scope=self.scope)
+        receipt["verification"][0]["check"] = "content-check"
+        output = artifacts / self.scope["delivery"]
+        output.write_text('{"schema_version":1,"stage":"visual-plan","posts":[{"channel":"wechat"}]}')
+        receipt["artifacts"][0]["sha256"] = design.digest(output.read_bytes())
+        with self.assertRaisesRegex(core.RouterError, "Image list"):
+            core.validate_receipt(receipt, self.root, artifacts, scope=self.scope)
 
     def test_receipt_checks_version_readback_and_artifact_bytes(self):
         receipt, artifacts = self.make_receipt()
-        self.assertEqual(core.validate_receipt(receipt, self.root, artifacts)["status"], "passed")
+        self.assertEqual(core.validate_receipt(receipt, self.root, artifacts, scope=self.scope)["status"], "passed")
         mutations = [lambda d: d["design_library"].update(commit_sha="b" * 40),
                      lambda d: d.update(snapshot_sha="b" * 40),
                      lambda d: d["design_library"]["entries"][0].update(content_sha256="b" * 64),
@@ -187,22 +209,22 @@ class DesignLibraryTests(RepositoryTestCase):
         for mutate in mutations:
             changed = copy.deepcopy(receipt)
             mutate(changed)
-            with self.assertRaises(core.RouterError): core.validate_receipt(changed, self.root, artifacts)
+            with self.assertRaises(core.RouterError): core.validate_receipt(changed, self.root, artifacts, scope=self.scope)
         with self.assertRaisesRegex(core.RouterError, "artifact-root"):
             core.validate_receipt(receipt, self.root)
         (artifacts / "cover-plan.json").write_text("tampered output")
         with self.assertRaisesRegex(core.RouterError, "artifact digest mismatch"):
-            core.validate_receipt(receipt, self.root, artifacts)
+            core.validate_receipt(receipt, self.root, artifacts, scope=self.scope)
 
     def test_partial_receipt_accepts_missing_readback_but_rejects_wrong_hashes(self):
         receipt, artifacts = self.make_receipt()
         receipt.update(status="partial", artifacts=[])
         path = receipt["design_library"]["entries"][0]["documents"][0]["path"]
         receipt["source_readback"] = [d for d in receipt["source_readback"] if d["path"] != path]
-        self.assertEqual(core.validate_receipt(receipt, self.root, artifacts)["status"], "passed")
+        self.assertEqual(core.validate_receipt(receipt, self.root, artifacts, scope=self.scope)["status"], "passed")
         receipt["source_readback"].append({"path": path, "sha256": "b" * 64, "tool": "fixture"})
         with self.assertRaisesRegex(core.RouterError, "matching source readback"):
-            core.validate_receipt(receipt, self.root, artifacts)
+            core.validate_receipt(receipt, self.root, artifacts, scope=self.scope)
 
     def test_malformed_receipt_entries_and_artifact_paths_fail(self):
         receipt, artifacts = self.make_receipt()
@@ -214,7 +236,7 @@ class DesignLibraryTests(RepositoryTestCase):
             changed = copy.deepcopy(receipt)
             mutate(changed)
             with self.assertRaises(core.RouterError):
-                core.validate_receipt(changed, self.root, artifacts)
+                core.validate_receipt(changed, self.root, artifacts, scope=self.scope)
 
 
 if __name__ == "__main__":

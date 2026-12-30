@@ -7,6 +7,11 @@
       "images": [
         {
           "image_id": "bench-chart",
+          "composition": "Two vertical bars with units",
+          "hierarchy": "Heading above the plot",
+          "palette": "Blue on white",
+          "typography": "Sans with tabular numbers",
+          "exact_text": "Bench results (ms)",
           "purpose": "technical-evidence",
           "aspect_ratio": [3, 4],
           "technical_panels": [
@@ -22,6 +27,11 @@
         },
         {
           "image_id": "station-motif",
+          "composition": "Station roof silhouette",
+          "hierarchy": "Open sky above a narrow skyline",
+          "palette": "Navy and white",
+          "typography": "No type",
+          "exact_text": "No text",
           "purpose": "decorative",
           "aspect_ratio": [3, 4]
         }

@@ -17,9 +17,9 @@ class ReadingRouteTests(unittest.TestCase):
         self.assertEqual(route["modes"], ["read", "curate"])
         self.assertEqual(self.plan(task="引用文字中的发布到网站")["mode"], "read")
 
-    def test_curate_loads_the_handoff_check_and_no_extra_instruction_documents(self):
+    def test_curate_loads_the_handoff_check_and_bounded_transition_guidance(self):
         path = "routes/interactive-reading.md"
-        self.assertEqual(core.document(ROOT, path)[1].strip(), "")
+        self.assertLess(len(core.read_text(ROOT, path).encode()), 2400)
         result = self.plan("curate", "先给草稿")
         self.assertEqual([d["path"] for d in result["documents"]], [path])
         self.assertEqual(result["skills"], [])
