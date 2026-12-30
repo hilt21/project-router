@@ -36,7 +36,7 @@ release history guard 的首次手工调用传入 origin/main，被脚本拒绝�
 
 ## 使用与发布
 
-用户可复制 [完整独立项目指令](../READING_PROJECT_INSTRUCTIONS.md) 的正文开始使用。候选路由提交供 PR 审阅；远程短入口必须等专用 reading-preview 频道发布后使用，不能退回既有频道并声称新路由已启用。
+用户可复制 [完整独立项目指令](https://github.com/hilt21/project-router/blob/4483122664cab095bfc9a9647169b3721abce5de/docs/READING_PROJECT_INSTRUCTIONS.md) 的正文开始使用。候选路由提交供 PR 审阅；远程短入口必须等专用 reading-preview 频道发布后使用，不能退回既有频道并声称新路由已启用。
 
 ## 授权后同步与复核
 

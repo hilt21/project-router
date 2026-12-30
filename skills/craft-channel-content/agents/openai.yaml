@@ -1,4 +1,0 @@
-interface:
-  display_name: "内容创作与复盘"
-  short_description: "Create platform-specific posts, visuals and retrospectives"
-  default_prompt: "Use $craft-channel-content to create an evidence-grounded post for the requested platform and stage."

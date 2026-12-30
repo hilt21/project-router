@@ -20,7 +20,7 @@ def create_release(root: Path, version: str, commit: str) -> dict:
         raise RouterError("Release source commit unavailable locally") from exc
     if resolved != commit:
         raise RouterError("Release source commit mismatch")
-    governed = ["project-router.yaml", "pyproject.toml", "AGENTS.md", ".github", "bootstrap", "router", "routes", "rules", "workflows", "skills", "registry", "tests", "evals", "BOOTSTRAP.md", "docs/PROTOCOL.md", "templates", "feedback", "scripts"]
+    governed = ["project-router.yaml", "pyproject.toml", "AGENTS.md", ".github", "bootstrap", "router", "routes", "rules", "workflows", "skills", "registry", "tests", "evals", "BOOTSTRAP.md", "templates", "feedback", "scripts"]
     diff = subprocess.check_output(["git", "-C", str(root), "diff", commit, "--", *governed], text=True)
     untracked = subprocess.check_output(["git", "-C", str(root), "ls-files", "--others", "--exclude-standard", "--", *governed], text=True)
     if diff or untracked:

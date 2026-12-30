@@ -5,51 +5,28 @@
       "path": "skills/audit-mathematical-rigor/SKILL.md",
       "activation": "document",
       "files": {
-        "skills/audit-mathematical-rigor/SKILL.md": "0db0fd3ffcea8fc39b3faf738d9ed642b50c30b67e8eba53fa92f79ad3bb80ce",
-        "skills/audit-mathematical-rigor/agents/openai.yaml": "44d8b817ca8346bad41d7861ad3268af4904d75e6577645156bad09e47bbfb13"
+        "skills/audit-mathematical-rigor/SKILL.md": "4d85054ff9b5ead44a2b299439f964da84a0e11632b1fff0c23d270cdb2f2697"
       }
     },
     "audit-publication-readiness": {
       "path": "skills/audit-publication-readiness/SKILL.md",
       "activation": "document",
       "files": {
-        "skills/audit-publication-readiness/SKILL.md": "b8abba8c20bc212b939bf64caaf251d72b32b750186230b6eb5dd8fbe04b3cf1",
-        "skills/audit-publication-readiness/agents/openai.yaml": "035072e037f4334a2b68b8039dcaa3d0f9c37c979878918d3994ed1f7e186a61"
+        "skills/audit-publication-readiness/SKILL.md": "0f3fe39eecb15b1c1734522e8e81a2a2ff0f7066e72f0e47897009744f3722a0"
       }
     },
     "build-literature-evidence": {
       "path": "skills/build-literature-evidence/SKILL.md",
       "activation": "document",
       "files": {
-        "skills/build-literature-evidence/SKILL.md": "cfc7803b9beaf899e06480973075ca8421de12350656572744a57c7a647a11b4",
-        "skills/build-literature-evidence/agents/openai.yaml": "c0312b76a33f2d9650529d3f59bae95218870ac604e6b81a9647a308c8151f96"
-      }
-    },
-    "capture-router-feedback": {
-      "path": "skills/capture-router-feedback/SKILL.md",
-      "activation": "document",
-      "files": {
-        "skills/capture-router-feedback/SKILL.md": "cf35584e2578f739a92d130a776f076bbe6c0c487dbd4bfcff6ddf08e07ab8e5",
-        "skills/capture-router-feedback/agents/openai.yaml": "35f370cfe8e4778f6b0d86f9b70adeb0e13dbe0824cecfd0e2f9e667b5524fb9"
-      }
-    },
-    "craft-channel-content": {
-      "path": "skills/craft-channel-content/SKILL.md",
-      "activation": "document",
-      "files": {
-        "skills/craft-channel-content/SKILL.md": "9aeb3814cc9932d151b47caef89bfdd6af4dfb84cdebf42614a2f78da671586b",
-        "skills/craft-channel-content/agents/openai.yaml": "2ade3cd9927d4c4679e226d6c3028050af3b6448ab55cfdefef0f2b0c4016900"
+        "skills/build-literature-evidence/SKILL.md": "42f458877946359d0b45f27701be02daf8725d204ec2056063c36dc8c853f48c"
       }
     },
     "design-library": {
       "path": "skills/design-library/SKILL.md",
       "activation": "document",
       "files": {
-        "skills/design-library/SKILL.md": "159218f7813a0bff9d4cc62cd772a93a9077cae1886cf0b72a1e221fbc7802f0",
-        "skills/design-library/entries/channel-draft-review/INSTRUCTIONS.md": "4bcc05fff19d90c6b1f347699e5097b39384fc91eeab135eb803e32463f0b7c1",
-        "skills/design-library/entries/mono-color-editorial/CHECKLIST.md": "8d21b7dc4eaae7690ea49da8394b648c60b7029dd0e56ba64089fb31b363f715",
-        "skills/design-library/entries/mono-color-editorial/PROMPT.md": "22d10d9af4c813208c6829aada59492990b423194c7b0b2e41ef90e900728fdc",
-        "skills/design-library/entries/mono-color-editorial/SKILL.md": "ccc37783e78e741a40de90161281bac2b5c3e307f9b3ba4426bd3feb58d01ebb",
+        "skills/design-library/SKILL.md": "235fc0ccc1b0f865ab328b816848c5065c74867bd6dbe29002cf68891d9889cc",
         "skills/design-library/index.json": "3561452b60b7b2865120085604c505216f82cfdd0224bf8f0bce0a082d3da397",
         "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/channel-draft-review/INSTRUCTIONS.md": "83328479443c2c868cc19aac2d48af3a69f699e417f7a4ab4a9c9410d46b3c4c",
         "skills/design-library/snapshots/5b62dca86807af65825a23b2ad656bd6e3297253-2a158f3edbd0/entries/mono-color-editorial/CHECKLIST.md": "8d21b7dc4eaae7690ea49da8394b648c60b7029dd0e56ba64089fb31b363f715",
@@ -75,48 +52,35 @@
       "path": "skills/research-open-source/SKILL.md",
       "activation": "document",
       "files": {
-        "skills/research-open-source/SKILL.md": "53c03600a0409966ff315ed2348767e57d11c471453f28bd7e6a46f1684b61ff",
-        "skills/research-open-source/agents/openai.yaml": "2b257212beff36175663cf3b41f929a33d7197a51f4c1a4d358263ccc93dcf27"
+        "skills/research-open-source/SKILL.md": "3853f2911ad964e38250461007eb53cc09e2f680b0c963d099a3708f7bac6008"
       }
     },
     "review-academic-manuscript": {
       "path": "skills/review-academic-manuscript/SKILL.md",
       "activation": "document",
       "files": {
-        "skills/review-academic-manuscript/SKILL.md": "1b9f412ad0943af639d3f00310608659a6d45bb4b7edf68b0febec95f656f885",
-        "skills/review-academic-manuscript/agents/openai.yaml": "eafbf909db564fbf9cd90e107459518703b157bef413e3dd4a8e4fb7685ba292"
+        "skills/review-academic-manuscript/SKILL.md": "0b96f8adeccfac99f2e90e8a574733a8a26ddf0d0704bc0103c6fb1314a8c0e2"
       }
     },
     "scope-academic-research": {
       "path": "skills/scope-academic-research/SKILL.md",
       "activation": "document",
       "files": {
-        "skills/scope-academic-research/SKILL.md": "186f3d34984b1dfaa2fc73c78090192c8eab36e761ce5498014e5bac89352b40",
-        "skills/scope-academic-research/agents/openai.yaml": "87f8071debcfbc84487019311bbf096c1dcca7c6bc9330b5fe4baa517a11917a"
+        "skills/scope-academic-research/SKILL.md": "cbbc54a5dcb9d9e33fe1e281c8c2c9604f4888f7fdc9c7ad46bc28afeb0ae68b"
       }
     },
     "validate-research-experiments": {
       "path": "skills/validate-research-experiments/SKILL.md",
       "activation": "document",
       "files": {
-        "skills/validate-research-experiments/SKILL.md": "5d0edcc0b1ea063d93f3bdb056f80386b0baf8294c5946b323ad5091221c1f64",
-        "skills/validate-research-experiments/agents/openai.yaml": "9b412cd1fe8eecfbe28d2aab5ed84f2f422df07612f328dbafec5b7d22d14f24"
-      }
-    },
-    "verify-delivery": {
-      "path": "skills/verify-delivery/SKILL.md",
-      "activation": "document",
-      "files": {
-        "skills/verify-delivery/SKILL.md": "4df4d5554c42fa0bc13b967c3eada739483a78d08bc11fdd2483d2b070768b91",
-        "skills/verify-delivery/agents/openai.yaml": "15cc858ba29ef6bc94f7c5fb44f071bf1c75d28a4568fab21c832f338e677597"
+        "skills/validate-research-experiments/SKILL.md": "74a4b8974c209ef174f5d7206aed233378b9f9ee9c8db616ecea3bfc18232df5"
       }
     },
     "write-academic-manuscript": {
       "path": "skills/write-academic-manuscript/SKILL.md",
       "activation": "document",
       "files": {
-        "skills/write-academic-manuscript/SKILL.md": "26a1f90538f0ea2a21433e42079587315e13bcc52b49e6076566caf38fc3129d",
-        "skills/write-academic-manuscript/agents/openai.yaml": "0f5681c6e27c50d5129f108b80dbeb34dd1f0418d0a4476f525faa11e3e0b0d3"
+        "skills/write-academic-manuscript/SKILL.md": "dbe4f9879f8409fe842ae00a27c240f5d37cb0040bf97fbd327be84be552cdb4"
       }
     }
   }

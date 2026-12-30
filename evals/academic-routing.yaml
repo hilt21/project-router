@@ -79,7 +79,8 @@ cases:
     expected:
       mode: pipeline
       status: ready
-      skills: [{id: verify-delivery, activation: document}]
+      skills: []
+      delivery_checks: [academic-check, receipt-check]
   - id: academic-no-github
     project_id: academic-research
     task: 检查证明
@@ -110,5 +111,4 @@ cases:
     capabilities: [github-read]
     expected:
       skills:
-        - {id: verify-delivery, activation: document}
         - {id: audit-mathematical-rigor, activation: document}

@@ -245,6 +245,7 @@ def check_records(passport_path: Path, research_root: Path, research_id: str,
     require(isinstance(snapshot_sha, str) and SHA.fullmatch(snapshot_sha), "Full workflow SHA required")
     root = research_root.absolute()
     passport = _read_passport(passport_path, root, research_id)
+    submission = submission or passport["stage"] == "submission"
     artifacts = _inspect_artifacts(passport, root)
     ledger = _read_claims(passport, root, research_id, artifacts)
     audits, superseded, audit_current = _read_audits(passport, root, research_id, ledger, artifacts)
