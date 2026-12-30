@@ -67,6 +67,7 @@ CLI 针对当前工作树编译候选执行包。要复现发布版，先按项�
 
 - [个人自定义指令](custom-instructions/README.md)：复制 ChatGPT 和 Codex 各版本，查阅审计、回归测试与回滚方法。该目录独立于项目指令加载和频道发布。
 - [Skills Map](catalog/skills/README.md)：按任务检索收藏中的技能储备；[维护命令与边界](docs/SKILLS_MAP.md)
+- [技能渐进式披露设计与验收](docs/SKILL_DISCLOSURE.md) · [pstack 上游调查](docs/PSTACK.md)
 - [个人 AI 工作流管理器 PRD](docs/PERSONAL_WORKFLOW_PRD.md)：个人产品方向、需求、验收标准与待决事项
 - [架构与边界](docs/ARCHITECTURE.md)
 - [科研工作流与本地证据检查](docs/ACADEMIC.md)

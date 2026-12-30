@@ -2,6 +2,8 @@
 
 Skills Map 是技能储备目录，用于按任务发现候选、判断适配成本和追溯来源。入口为 [地图](../catalog/skills/README.md)。目录不进入活动执行包，不安装技能，不执行上游脚本。
 
+[渐进式披露设计与验收](SKILL_DISCLOSURE.md) · [pstack 上游调查](PSTACK.md)。设计中的后续阶段不代表已发布能力。
+
 ## 当前实现
 
 - GitHub 收藏通过公开 REST API 采集；原始响应只在采集环境暂存，仓库保留精简元数据快照。
