@@ -16,3 +16,7 @@ python -m pip install -e .
 python -m router validate
 python -m router --help
 ```
+
+[交付验收](docs/ACCEPTANCE.md) · [内容](docs/CONTENT.md) · [伴读](docs/READING.md) · [科研](docs/ACADEMIC.md)
+
+[个人自定义指令](custom-instructions/README.md) 独立保存 ChatGPT 和 Codex 版本、审计、回放及回滚方法，不进入项目执行包或频道发布。

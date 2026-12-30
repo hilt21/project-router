@@ -60,6 +60,7 @@ def _check_target(target, artifact_root: Path | None, anchors: dict) -> tuple[st
         file = safe_path(artifact_root, name)
         name = str(file.resolve())
         require(file.is_file(), "Expression target file is missing")
+        require(file.stat().st_size > 0, "Empty expression file")
         if url.fragment and file.suffix.lower() in (".html", ".htm"):
             if file not in anchors:
                 parser = _HTMLIDs()
@@ -117,6 +118,8 @@ def check_handoff(source: dict, delivery: dict, *, draft_only: bool = False,
             if disposition in PLACED:
                 require(record.get("display") == "passed", "Display evidence required")
                 file, fragment = key
+                require(not fragment or Path(file).suffix.lower() in (".htm", ".html"),
+                        "Fragment verification requires HTML")
                 require(sha256_hex(Path(file).read_bytes()) == record.get("artifact_sha256"),
                         "Stale expression artifact")
                 if kind == "interaction":

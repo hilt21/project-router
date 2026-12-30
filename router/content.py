@@ -172,8 +172,9 @@ def _check_images(post: dict, channel: Channel, stage: str, artifact_root: Path 
         artifact_path = safe_path(artifact_root or Path.cwd(), generation.get("artifact_path")).resolve()
         require(artifact_path not in paths, "Passed image needs a distinct artifact path")
         if artifact_root is not None:
-            require(artifact_path.is_file() and sha256_hex(artifact_path.read_bytes()) == digest,
-                    "Image artifact is missing or has a different digest")
+            require(artifact_path.is_file() and artifact_path.stat().st_size > 0
+                    and sha256_hex(artifact_path.read_bytes()) == digest,
+                    "Image artifact is missing, empty or has a different digest")
         width, height = generation.get("width"), generation.get("height")
         require(type(width) is int and type(height) is int and width > 0 and height > 0
                 and width * ratio[1] == height * ratio[0], "Passed image dimensions must match the planned ratio")

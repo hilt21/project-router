@@ -60,6 +60,16 @@ class ScopeTests(unittest.TestCase):
         with self.assertRaisesRegex(RouterError, "composition"):
             check_content(data)
 
+    def test_empty_image_is_not_a_delivered_asset(self):
+        data = json.loads((TEMPLATES / "content-image-generation.example.json").read_text())
+        image = data["posts"][0]["images"][0]
+        image["generation"]["artifact_sha256"] = sha256_hex(b"")
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / image["generation"]["artifact_path"]).touch()
+            with self.assertRaisesRegex(RouterError, "empty"):
+                check_content(data, artifact_root=root)
+
     def test_data_flag_must_be_boolean(self):
         data = json.loads((TEMPLATES / "content-image-generation.example.json").read_text())
         data["posts"][0]["images"][0]["technical_panels"][0].update(exact_data="true", method="generated")
@@ -87,6 +97,15 @@ class ReadingTests(unittest.TestCase):
         self.data["expressions"].append(dict(self.record, id="b", target="./index.html#%61"))
         with self.assertRaisesRegex(RouterError, "explicit equivalent merge"):
             check_handoff(self.source, self.data, artifact_root=self.root)
+
+    def test_empty_and_unverifiable_fragment_fail_even_with_matching_hash(self):
+        self.source["expressions"][0]["kind"] = "diagram"
+        self.record.update(target="preview.txt#none", display="passed", display_evidence=["observed"])
+        for content, message in [(b"", "Empty"), (b"caption", "requires HTML")]:
+            (self.root / "preview.txt").write_bytes(content)
+            self.record["artifact_sha256"] = sha256_hex(content)
+            with self.assertRaisesRegex(RouterError, message):
+                check_handoff(self.source, self.data, artifact_root=self.root, accept=True)
 
     def test_coverage_is_not_interaction_acceptance(self):
         self.page.write_text('<section id="a">20</section>')
