@@ -2,33 +2,24 @@
 schema_version: 2
 id: content-studio
 title: 内容创作
-workflow: workflows/content.md
-rules:
-  - rules/shared.md
-  - rules/content.md
-skills:
-  - craft-channel-content
-  - verify-delivery
+skills: []
+delivery_checks: [receipt-check]
 modes: [wechat, linkedin, dual, select-channel]
 default_mode: select-channel
 needs_input_modes: [select-channel]
 required_capabilities: [web-search]
 mode_config:
   wechat:
-    rules: [rules/content-wechat.md]
+    delivery_checks: [content-check]
   linkedin:
-    rules: [rules/content-linkedin.md]
+    delivery_checks: [content-check]
   dual:
-    rules: [rules/content-wechat.md, rules/content-linkedin.md]
+    delivery_checks: [content-check]
   select-channel: {}
 ---
 
-# 内容创作
+按本轮意图、已选渠道和上次停点选 mode。缺渠道先推荐，确有歧义才询问。先确定交付范围，选题给差异化方向，成稿仅交所需文案，视觉规划停在方案。直接生图在内部规划，逐图生成并验收，只重试失败项。续办不扩大授权。
 
-先根据当前请求及本项目已明确的上下文确认渠道、受众和交付阶段。`wechat` 对应公众号贴图短文，`linkedin` 对应英文专业短文。只加载当前模式的专属规则。
+明确读者关心的问题、真实反差、读后收益、一手证据、转述价值及长期定位。开头在正文兑现，区分原作者观察、独立判断和适用边界。微信用自然中文，LinkedIn 默认英文专业视角，dual 共用证据并分别组织。润色审校选 draft-review，指定风格按 registry/design-library.json 选对应阶段。
 
-用户指定一个平台时只执行该模式；同时指定两个平台时选择 `dual`，共用事实底稿，分别重构叙事与视觉。未指定平台时先根据主题与目标受众推荐；上下文足够时说明选择并进入对应模式，仅在答案会实质改变交付时简短询问。`select-channel` 表示宿主尚未作出选择，不能阻塞已明确的双渠道任务。
-
-宿主将选择显式传入 CLI 的 `--mode`，schema 2 不按关键词猜渠道。用户只要求选题、单篇正文或视觉方案时停在对应阶段；已选择选题时继续创作。用户直接要求生图时使用当前指令直接执行，无需额外确认。历史任务的生图与发布授权不自动扩展到本轮回放。
-
-设计库是本路由的按阶段依赖。成稿需要润色或审校时按工作流加载 `draft-review`。视觉方案或已授权的生图阶段在用户明确选择风格时加载对应设计条目。按 `registry/skills.yaml` 解析 `design-library`，读取该适配器的 `SKILL.md` 和索引，再读取对应阶段的入口及声明依赖。渠道和阶段须先确定。CLI 用 `--design-entry STAGE=ID` 接收宿主选择，可为多个所需阶段分别传入。
+执行前按 docs/ACCEPTANCE.md 固定渠道、阶段与要求。来源型评论启用 evidence_copy。按 docs/CONTENT.md 逐图定用途，核对技术图的几何、连接、实际变量和数据，证据不明时标待审。只按真实平台数据和观察窗口复盘。

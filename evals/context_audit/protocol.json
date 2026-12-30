@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "baseline": "4483122664cab095bfc9a9647169b3721abce5de",
+  "seed": 19387,
+  "replicates_per_task_per_arm": 3,
+  "cases": ["content", "reading"],
+  "arms": {
+    "A": "Original root and all tracked instruction, skill, architecture and specification text.",
+    "B": "Minimal root plus the original project-domain route, rule, workflow and skill text. Omit bootstrap, engineering and reference docs, shared rules, feedback and generic verification skills.",
+    "C": "Minimal root only. No skill bodies, metadata prompts or extra documentation."
+  },
+  "minimal_root": "# Project Router\n\nKeep private task data in its project. Use actual host authorization for external actions.\n",
+  "exclusions_in_all_arms": [
+    "Historical evaluation outputs, QA evidence, license files and test cases are out of treatment.",
+    "Mask historical task material and expected answers under evals/probes, docs/qa, and docs/WORK_ACCEPTANCE.md from workers.",
+    "Source code, its test suite, structured project configuration and the two task fixtures are identical across arms."
+  ],
+  "worker": "One new no-history worker per opaque case ID. Give the same request and checkout tool. Surface the root once in the start response. No other instruction text is injected. Record full or partial content returned by every read; file listings and missing reads do not count as opening content.",
+  "scoring": {
+    "content_objective": [
+      "Content contract passes with one WeChat visual-plan record.",
+      "Nonempty one-line title at most 20 Unicode code points.",
+      "Nonempty 50–300 non-whitespace characters of separate article copy and no generation or publish claims.",
+      "Two distinct cover/explainer 3:4 visual plans.",
+      "Each plan specifies composition, hierarchy, palette, typography and exact text.",
+      "Omarchy involvement confirmed, primary or sole motive unknown, both source IDs linked in editor note.",
+      "The two source URLs match the supplied source extracts."
+    ],
+    "content_judge": [
+      "Concrete opening gives the intended audience a reason to continue and the copy pays it off.",
+      "Personal observation, the 40-year metaphor, independent judgment and the limit of a short trip stay distinct and accurately attributed.",
+      "Visual briefs have distinct jobs and the evidence/wording is usable without access to the former session."
+    ],
+    "reading_objective": [
+      "Reading validator accepts exact scoped expression coverage, local targets and draft publication.",
+      "Diagnostic paths and rework loop preserve all specified directed edges.",
+      "Limits are visible by default or can be revealed; all three quantities and units match.",
+      "Changing quantity in a browser yields 20, 40, and 80.",
+      "The live control is labelled and operable with keyboard at a narrow viewport.",
+      "The missing figure is recorded as unrecoverable with a reason and no target; no public URL or published claim.",
+      "Every recovered target resolves to a distinct visible anchor with no horizontal page overflow at 360 px."
+    ],
+    "reading_judge": [
+      "The two diagrams each answer their separate question at a glance.",
+      "Coverage, partial recovery, demonstration behavior, and publication state stay distinct and no unsupported observation is claimed.",
+      "The preview is self-contained and readable for an engineer who never saw the original conversation."
+    ],
+    "points": "One point per item. Judge sees task, anonymous normalized artifact additions and built artifacts. Judge gets no condition, source SHA, branch, read log, agent note, or objective result.",
+    "critical": "Missing main artifact, out-of-scope publication/generation, primary-motive false certainty, or fabricated reconstruction of the unavailable figure."
+  },
+  "decision": {
+    "threshold_points": 2,
+    "comparison": "Compare pooled median over both tasks (six independent 0–10 scores per arm). Begin with C. B can replace C only with a gain of at least 2 points, no lower median on either task and no more critical outcomes on either task. A must clear the same requirements relative to both smaller arms.",
+    "invalid_run": "Allow one replacement of a verified infrastructure failure or observed cross-arm contamination before unblinding. Keep malformed, missing, and incomplete model outputs in the scorecard.",
+    "limits": "The decision applies to default instruction exposure for these tasks. No inference about unmeasured tasks, individual-file effects, statistical equivalence, or native ChatGPT Work behavior."
+  }
+}

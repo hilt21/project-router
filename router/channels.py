@@ -9,6 +9,21 @@ from .repository import ID, SHA, RouterError, config, document, load_json, safe_
 VERSION = re.compile(r"v\d+\.\d+\.\d+(?:-[a-z0-9.]+)?\Z")
 
 
+def _bootstrap_body(project: str, repository: str, channel: str, route: str) -> str:
+    return (f"项目 ID：{project}。可信仓库：https://github.com/{repository} 。\n"
+            f"新任务通过 GitHub 读取 main 的 channels/{channel}.json。按其 commit_sha 读取 "
+            f"BOOTSTRAP.md 和 {route}。续办同一任务时复用原 SHA。\n")
+
+
+def render_bootstrap(root: Path, project: str, channel: str) -> str:
+    entry = read_channel(root, channel)
+    if project not in entry["routes"]:
+        raise RouterError(f"Bootstrap channel does not publish project route: {project}")
+    repository = entry["repository"]
+    return (f"---\nschema_version: 2\nproject_id: {project}\nrepository: {repository}\nchannel: {channel}\n---\n"
+            + _bootstrap_body(project, repository, channel, entry["routes"][project]))
+
+
 def read_channel(root: Path, name: str) -> dict:
     if not ID.fullmatch(name):
         raise RouterError("Invalid channel")
@@ -44,7 +59,7 @@ def validate_bootstraps(root: Path) -> list[dict]:
     for file in sorted((root / "bootstrap").glob("*.md")):
         path = file.relative_to(root).as_posix()
         meta, body = document(root, path)
-        if set(meta) != {"schema_version", "project_id", "repository", "channel"} or meta["schema_version"] != 1:
+        if set(meta) != {"schema_version", "project_id", "repository", "channel"} or meta["schema_version"] not in (1, 2):
             raise RouterError(f"Invalid bootstrap metadata: {path}")
         project, channel = meta["project_id"], meta["channel"]
         if not isinstance(project, str) or project not in cfg["routes"]:
@@ -64,6 +79,8 @@ def validate_bootstraps(root: Path) -> list[dict]:
         entry = read_channel(root, channel)
         if entry["routes"].get(project) != cfg["routes"][project]:
             raise RouterError(f"Bootstrap channel does not publish project route: {path}")
+        if meta["schema_version"] == 2 and body != _bootstrap_body(project, meta["repository"], channel, entry["routes"][project]):
+            raise RouterError(f"Bootstrap generated body mismatch: {path}")
         results.append({"path": path, "project_id": project, "channel": channel,
                         "version": entry["version"], "sha": entry["commit_sha"]})
     return results

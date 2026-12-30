@@ -26,14 +26,14 @@ class RouterTests(RepositoryTestCase):
 
         with patch.object(Path, "read_text", counted):
             self.assertEqual(compile_plan()["status"], "ready")
-            self.edit("skills/verify-delivery/SKILL.md", "交付证据检查", "交付检查")
+            self.edit("skills/research-open-source/SKILL.md", "真实源码", "项目源码")
             with self.assertRaisesRegex(core.RouterError, "lock mismatch"):
                 compile_plan()
         self.assertEqual(reads["project-router.yaml"], 2)
         self.assertEqual(reads["registry/skills.yaml"], 2)
 
     def test_missing_workflow_blocks(self):
-        self.edit("routes/new-project.md", "workflows/research.md", "workflows/missing.md")
+        self.edit("routes/new-project.md", "skills:", "workflow: workflows/missing.md\nskills:")
         with self.assertRaisesRegex(core.RouterError, "Missing file"):
             core.validate(self.root)
 
@@ -43,17 +43,19 @@ class RouterTests(RepositoryTestCase):
             core.instruction_paths(self.root, "new-project")
 
     def test_cycle_blocks(self):
-        self.edit("rules/shared.md", "includes: []", "includes: [rules/shared.md]")
+        self.edit("workflows/interactive-reading.md", "includes: []",
+                  "includes: [workflows/interactive-reading.md]")
         with self.assertRaisesRegex(core.RouterError, "Instruction cycle"):
-            core.instruction_paths(self.root, "new-project")
+            core.instruction_paths(self.root, "interactive-reading")
 
     def test_cross_project_workflow_blocks(self):
-        self.edit("routes/new-project.md", "workflows/research.md", "workflows/content.md")
+        self.edit("routes/new-project.md", "skills:", "workflow: workflows/interactive-reading.md\nskills:")
         with self.assertRaisesRegex(core.RouterError, "Cross-project workflow"):
             core.validate(self.root)
 
     def test_cross_project_rule_blocks(self):
-        self.edit("rules/research.md", "project_ids: [new-project]", "project_ids: [content-studio]")
+        (self.root / "other-project.md").write_text("---\nproject_ids: [content-studio]\n---\n")
+        self.edit("routes/new-project.md", "skills:", "rules: [other-project.md]\nskills:")
         with self.assertRaisesRegex(core.RouterError, "Cross-project rule"):
             core.validate(self.root)
 
@@ -66,29 +68,29 @@ class RouterTests(RepositoryTestCase):
             core.safe_path(self.root, "/etc/passwd")
 
     def test_symlink_blocks(self):
-        (self.root / "rules/link.md").symlink_to(self.root / "rules/shared.md")
+        (self.root / "link.md").symlink_to(self.root / "routes/new-project.md")
         with self.assertRaisesRegex(core.RouterError, "Symlink"):
-            core.safe_path(self.root, "rules/link.md")
+            core.safe_path(self.root, "link.md")
 
     def test_duplicate_yaml_key_blocks(self):
         with self.assertRaisesRegex(core.RouterError, "Duplicate YAML key"):
             core.parse_yaml("workflow: a\nworkflow: b\n", "example")
 
     def test_skill_content_drift_blocks(self):
-        self.edit("skills/verify-delivery/SKILL.md", "交付证据检查", "交付检查")
+        self.edit("skills/research-open-source/SKILL.md", "真实源码", "项目源码")
         with self.assertRaisesRegex(core.RouterError, "lock mismatch"):
             core.check_lock(self.root)
 
     def test_added_skill_file_drift_blocks(self):
-        (self.root / "skills/verify-delivery/extra.txt").write_text("unexpected")
+        (self.root / "skills/research-open-source/extra.txt").write_text("unexpected")
         with self.assertRaisesRegex(core.RouterError, "lock mismatch"):
             core.check_lock(self.root)
 
     def test_packet_is_project_scoped(self):
         result = core.plan(self.root, "new-project", "Compare", ["web-search", "github-read"])
         paths = {x["path"] for x in result["documents"]}
-        self.assertNotIn("rules/content.md", paths)
-        self.assertNotIn("skills/craft-channel-content/SKILL.md", paths)
+        self.assertNotIn("routes/content-studio.md", paths)
+        self.assertNotIn("workflows/interactive-reading.md", paths)
         self.assertIn("SHA-256:", core.packet(self.root, result))
 
     def test_missing_tools_do_not_grant_mutations(self):

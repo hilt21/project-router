@@ -79,7 +79,7 @@ class DisclosureTests(RepositoryTestCase):
     def test_index_read_roundtrip_and_refusals(self):
         code, index = self.active()
         self.assertEqual(code, 0)
-        self.assertEqual([x["id"] for x in index["skills"]], ["verify-delivery", "audit-mathematical-rigor"])
+        self.assertEqual([x["id"] for x in index["skills"]], ["audit-mathematical-rigor"])
         self.assertTrue(all("text" not in x for x in index["skills"]))
         digest = index["plan_sha256"]
         code, result = self.active(skill="audit-mathematical-rigor", digest=digest)
@@ -90,20 +90,20 @@ class DisclosureTests(RepositoryTestCase):
         self.assertFalse(result["mutations_authorized"])
         self.assertEqual(result["behavioral_verification"], "not-run")
         for skill in ("pstack-domain", "research-open-source", "write-academic-manuscript",
-                      "capture-router-feedback", "../rules/shared.md"):
+                      "capture-router-feedback", "verify-delivery", "../BOOTSTRAP.md"):
             code, error = self.active(skill=skill, digest=digest)
             self.assertEqual(code, 1)
             self.assertIn("outside current plan", error["error"])
-        code, error = self.active("scope", skill="verify-delivery", digest=digest)
+        code, error = self.active("scope", skill="scope-academic-research", digest=digest)
         self.assertEqual(code, 1)
         self.assertIn("Plan changed", error["error"])
-        path = self.root / "rules/shared.md"
+        path = self.root / "routes/academic-research.md"
         path.write_text(path.read_text() + "Updated rule.\n")
-        self.assertEqual(self.active(skill="verify-delivery", digest=digest)[0], 1)
+        self.assertEqual(self.active(skill="audit-mathematical-rigor", digest=digest)[0], 1)
 
     def test_unready_never_discloses(self):
         for mode, tools, status in [("math", False, "blocked"), ("select-stage", True, "needs-input")]:
-            for skill in (None, "verify-delivery"):
+            for skill in (None, "audit-mathematical-rigor"):
                 code, result = self.active(mode, tools=tools, skill=skill, digest="0" * 64)
                 self.assertEqual((code, result["status"], result["skills"]), (2, status, []))
 
@@ -111,10 +111,10 @@ class DisclosureTests(RepositoryTestCase):
         compiler = Compiler(self.root)
         plan, _ = compiler.compile("academic-research", "review", ["github-read"], "math")
         digest = disclose(compiler, plan)["plan_sha256"]
-        path = self.root / "skills/verify-delivery/SKILL.md"
+        path = self.root / "skills/audit-mathematical-rigor/SKILL.md"
         path.write_bytes(path.read_bytes() + b"\n")
         with self.assertRaisesRegex(RouterError, "after compilation"):
-            disclose(compiler, plan, "verify-delivery", digest)
+            disclose(compiler, plan, "audit-mathematical-rigor", digest)
         code, result = self.active()
         self.assertEqual(code, 1)
         self.assertIn("lock mismatch", result["error"])

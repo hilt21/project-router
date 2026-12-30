@@ -6,12 +6,40 @@ import re
 from datetime import datetime
 
 from . import design
-from .repository import DIGEST, ID, SHA, RouterError
+from .acceptance import check_completion
+from .repository import DIGEST, ID, SHA, RouterError, require
 
 SECRET = re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{20,}|sk-(?:proj-)?[A-Za-z0-9_-]{20,}|Bearer\s+[A-Za-z0-9._-]{16,})", re.I)
+FEEDBACK_CATEGORIES = ("routing", "quality", "environment", "conflict", "preference", "unknown")
+FEEDBACK_SCOPES = ("project", "shared-candidate")
+FEEDBACK_TRIGGERS = ("correction", "durable-constraint", "observed-failure", "verified-learning")
 
 
-def validate_receipt(data: dict, root=None, artifact_root=None) -> dict:
+def feedback_next(data: dict, repository: str) -> dict:
+    """Resolve the action after the host supplies its intent and authorization decisions."""
+    trigger = data.get("trigger")
+    require(trigger in (*FEEDBACK_TRIGGERS, "none", "unknown"), "Invalid feedback intent")
+    result = {"status": "passed", "action": "none", "mutations_authorized": False}
+    if trigger in ("none", "unknown"):
+        return result
+    project, sha = data.get("project_id"), data.get("snapshot_sha")
+    require(isinstance(project, str) and ID.fullmatch(project)
+            and isinstance(sha, str) and SHA.fullmatch(sha), "Feedback needs the project and pinned snapshot")
+    lookup, url = data.get("issue_lookup", "unknown"), data.get("issue_url")
+    require(lookup in ("not-found", "found", "unknown"), "Invalid issue lookup")
+    if lookup == "found":
+        require(isinstance(url, str) and re.fullmatch(
+            rf"https://github\.com/{re.escape(repository)}/issues/[1-9][0-9]*", url),
+            "Existing issue needs a URL in the router repository")
+        return {**result, "action": "link-existing", "issue_url": url}
+    require(url is None, "Only a confirmed lookup can identify an existing issue")
+    require(type(data.get("write_authorized", False)) is bool, "Invalid authorization input")
+    if data.get("write_authorized") and lookup == "not-found":
+        return {**result, "action": "request-host-write"}
+    return {**result, "action": "draft", "deduplication": lookup}
+
+
+def validate_receipt(data: dict, root=None, artifact_root=None, *, scope=None, browser=None) -> dict:
     if data.get("schema_version") != 1:
         raise RouterError("Invalid receipt schema")
     for key in ("run_id", "project_id", "mode", "status", "created_at"):
@@ -46,7 +74,7 @@ def validate_receipt(data: dict, root=None, artifact_root=None) -> dict:
         if check.get("kind") not in {"tool-readback", "artifact-check", "human-check", "self-report"}:
             raise RouterError("Invalid evidence kind")
         evidence = check.get("evidence", [])
-        if not isinstance(evidence, list) or any(not isinstance(x, str) or not x for x in evidence):
+        if not isinstance(evidence, list) or any(not isinstance(x, str) or not x.strip() for x in evidence):
             raise RouterError("Invalid evidence references")
         if check["status"] == "passed" and (not evidence or check["kind"] == "self-report"):
             raise RouterError("Passing checks need observable evidence beyond self-report")
@@ -55,15 +83,18 @@ def validate_receipt(data: dict, root=None, artifact_root=None) -> dict:
     if SECRET.search(json.dumps(data)):
         raise RouterError("Potential credential in receipt; redact before sharing")
     design.validate_receipt(data, root, artifact_root)
-    return {"status": "passed", "layer": "receipt-structure", "authenticity": "not-verified"}
+    result = {"status": "passed", "layer": "receipt-structure", "authenticity": "not-verified"}
+    if status == "complete":
+        result.update(check_completion(data, root, artifact_root, scope, browser))
+    return result
 
 
 def feedback_body(receipt: dict, category: str, observation: str, expected: str, scope: str,
-                  root=None, artifact_root=None) -> str:
-    validate_receipt(receipt, root, artifact_root)
-    if category not in {"routing", "quality", "environment", "conflict", "preference", "unknown"}:
+                  root=None, artifact_root=None, *, task_scope=None, browser=None) -> str:
+    validate_receipt(receipt, root, artifact_root, scope=task_scope, browser=browser)
+    if category not in FEEDBACK_CATEGORIES:
         raise RouterError("Invalid feedback category")
-    if scope not in {"project", "shared-candidate"}:
+    if scope not in FEEDBACK_SCOPES:
         raise RouterError("Invalid feedback scope")
     if not observation.strip() or not expected.strip():
         raise RouterError("Observation and expected behavior are required")

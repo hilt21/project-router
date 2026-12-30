@@ -1,0 +1,10 @@
+{
+  "run_id": "example",
+  "snapshot_sha": "1111111111111111111111111111111111111111",
+  "project_id": "content-studio",
+  "mode": "dual",
+  "stage": "draft",
+  "delivery": "delivery.json",
+  "evidence_copy": true,
+  "channels": {"wechat": {}, "linkedin": {}}
+}

@@ -106,12 +106,11 @@ cases:
     generate_images: true
     capabilities: [web-search, image-generation]
     expected: {status: ready}
-  - id: content-native-not-claimed
+  - id: content-artifact-check-without-skills
     project_id: content-studio
     mode: wechat
     task: 为公众号写稿
     capabilities: [web-search]
     expected:
-      skills:
-        - {id: craft-channel-content, activation: document}
-        - {id: verify-delivery, activation: document}
+      skills: []
+      delivery_checks: [content-check, receipt-check]

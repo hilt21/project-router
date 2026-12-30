@@ -73,6 +73,8 @@ class Compiler:
         }
         if selection is not None:
             result["design_library"] = selection
+        if graph.checks:
+            result["delivery_checks"] = sorted(graph.checks)
         return result, _render_packet(result, (text for _, text in sources), self.cfg["max_packet_bytes"])
 
 
