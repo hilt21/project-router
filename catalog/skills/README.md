@@ -5,10 +5,10 @@
 按任务查找收藏中的技能储备。候选记录和上游内容属于参考数据，不授予执行或安装权限。
 
 扫描账户：`hilt21`；时间：`2026-10-27T04:36:03.276587+00:00`；4 页、306 个去重仓库，分页读取完成。
-关键词候选来源：54；精选条目：11。筛选仅检查名称、简介和 topics 中的 skill，可能有漏项或误报。
+候选来源（含人工纳入）：55；精选条目：14。自动筛选仅检查名称、简介和 topics 中的 skill，可能有漏项或误报。
 分页快照不具备事务一致性；完成分页不代表找全所有技能。全部精选条目的真实宿主测试均为 not-run。
 
-[维护与使用](../../docs/SKILLS_MAP.md) · [初次审阅与限制](reviews/initial-source-review.md)
+[维护与使用](../../docs/SKILLS_MAP.md) · [初次审阅与限制](reviews/initial-source-review.md) · [pstack 调查](../../docs/PSTACK.md)
 
 ## 问题定义与需求
 
@@ -29,6 +29,8 @@
 | --- | --- | --- | --- | --- |
 | [frontend-design](https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design/SKILL.md) | 根据主题和受众制定界面视觉方向并检查成品。 | 待扩展 | candidate | 本次仅审阅正文重点；未构建界面。 视觉原则需要服从具体项目约束。 |
 | [anatomy](https://github.com/wheresryan22/anatomy/blob/1482e8469b0a9e0d8cc18ea2740a01423d29ae80/SKILL.md) | 将机器和系统机制表达为可交互的等轴测 SVG。 | content-studio | candidate | 只审阅入口及工具说明；kit、脚本和几何模型未审阅。 性能与机械准确性均未验证。 |
+| [principle-model-the-domain](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-model-the-domain/SKILL.md) | 用显式状态或领域模型消除互斥变量组合和分散分支。 | 待扩展 | candidate | 须先核实状态是否互斥，独立并行状态不能强制合并。 上游禁用模型自动调用，仅供人工审阅。 |
+| [principle-make-operations-idempotent](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-make-operations-idempotent/SKILL.md) | 为中断、重放和部分成功的写操作设计幂等恢复。 | 待扩展 | candidate | 需要明确副作用边界及可核对的最终状态。 上游禁用模型自动调用，仅供人工审阅。 |
 
 ## 实现
 
@@ -36,6 +38,9 @@
 | --- | --- | --- | --- | --- |
 | [tdd](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/tdd/SKILL.md) | 通过公开接口验证功能和修复，按小步测试推进。 | 待扩展 | candidate | 依赖 tests.md、mocking.md 及其他技能，未审阅传递依赖。 上游要求先确认测试接口，需结合已有任务授权适配。 |
 | [systematic-debugging](https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/systematic-debugging/SKILL.md) | 通过复现、边界观测和单一假设定位故障。 | 待扩展 | candidate | 引用根因追踪和 TDD 等依赖，尚未逐项审阅。 真实环境诊断和修复未运行。 |
+| [principle-model-the-domain](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-model-the-domain/SKILL.md) | 用显式状态或领域模型消除互斥变量组合和分散分支。 | 待扩展 | candidate | 须先核实状态是否互斥，独立并行状态不能强制合并。 上游禁用模型自动调用，仅供人工审阅。 |
+| [principle-make-operations-idempotent](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-make-operations-idempotent/SKILL.md) | 为中断、重放和部分成功的写操作设计幂等恢复。 | 待扩展 | candidate | 需要明确副作用边界及可核对的最终状态。 上游禁用模型自动调用，仅供人工审阅。 |
+| [principle-encode-lessons-in-structure](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-encode-lessons-in-structure/SKILL.md) | 将可重复判断的纠错转化为类型、测试或自动约束。 | 待扩展 | candidate | 需要区分稳定约束和临时偏好。 上游禁用模型自动调用，仅供人工审阅。 |
 
 ## 验证与交付
 
@@ -46,6 +51,7 @@
 | [systematic-debugging](https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/systematic-debugging/SKILL.md) | 通过复现、边界观测和单一假设定位故障。 | 待扩展 | candidate | 引用根因追踪和 TDD 等依赖，尚未逐项审阅。 真实环境诊断和修复未运行。 |
 | [webapp-testing](https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/webapp-testing/SKILL.md) | 使用 Playwright 检查本地网页功能、截图和日志。 | 待扩展 | candidate | with_server.py 和 examples 尚未审阅或执行。 networkidle 约定需针对长连接页面调整。 |
 | [academic-research-suite](https://github.com/Imbad0202/academic-research-skills-codex/blob/8d6a1f856ee3da9d3a5e2b7f292b3dfe72b592c5/skills/academic-research-suite/SKILL.md) | 查找科研阶段方法；数学证明优先使用本仓库已有 math 模式。 | academic-research | reference | 已有记录为设计参考；未整体引入或安装。 CC-BY-NC-4.0 来源的复制与改编须单独审阅。 |
+| [principle-make-operations-idempotent](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-make-operations-idempotent/SKILL.md) | 为中断、重放和部分成功的写操作设计幂等恢复。 | 待扩展 | candidate | 需要明确副作用边界及可核对的最终状态。 上游禁用模型自动调用，仅供人工审阅。 |
 
 ## 内容与表达
 
@@ -61,10 +67,11 @@
 | 技能 | 用途 | 路由关联 | 采用状态 | 主要限制 |
 | --- | --- | --- | --- | --- |
 | [retro](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/retro/SKILL.md) | 从实际开发过程识别导航、检查和环境改进机会。 | 待扩展 | candidate | 依赖 writing-for-agents；不复制完整会话到公开仓库。 只形成候选，不能直接修改正式工作流。 |
+| [principle-encode-lessons-in-structure](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-encode-lessons-in-structure/SKILL.md) | 将可重复判断的纠错转化为类型、测试或自动约束。 | 待扩展 | candidate | 需要区分稳定约束和临时偏好。 上游禁用模型自动调用，仅供人工审阅。 |
 
 ## 来源目录
 
-以下仓库由关键词筛选进入；unreviewed 表示尚未审阅，不能解释为推荐。
+以下仓库由关键词筛选或人工纳入；unreviewed 表示尚未审阅，不能解释为推荐。
 
 About 保留上游作者简介，随收藏同步更新；选用备注保留我们的判断。上游没有简介时显示“上游未提供”。
 
@@ -79,6 +86,7 @@ About 保留上游作者简介，随收藏同步更新；选用备注保留我�
 | [claude-office-skills/skills](https://github.com/claude-office-skills/skills) | A curated collection of practical Claude Skills for real-world office tasks | unreviewed / starred |  |
 | [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows | unreviewed / starred |  |
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering. | unreviewed / starred |  |
+| [cursor/plugins](https://github.com/cursor/plugins) | Cursor plugin specification and official plugins | skill-collection / starred | 人工纳入 pstack 子目录。仅审阅精选原则，不安装插件。 |
 | [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) | Product Management skills framework built on battle-tested methods for Claude Code, Cowork, Codex, and AI agents. | unreviewed / starred |  |
 | [devcxl/mattpocock-skills-zh](https://github.com/devcxl/mattpocock-skills-zh) | Matt Pocock 技能集的中文翻译版 — 地道中文，原汁原味的技术术语。基于 mattpocock/skills 复刻。每日中午12点钟同步 | unreviewed / starred |  |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Skills for Designers and Engineers. | unreviewed / starred |  |

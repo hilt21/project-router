@@ -9,6 +9,7 @@ from pathlib import Path
 from .academic import check_records
 from .channels import read_channel
 from .compiler import Compiler
+from .disclosure import disclose
 from .receipts import feedback_body, validate_receipt
 from .releases import create_release, promote
 from .repository import RouterError, config, safe_path
@@ -26,8 +27,11 @@ def build_parser():
     action = lock.add_mutually_exclusive_group(required=True)
     action.add_argument("--check", action="store_true")
     action.add_argument("--write", action="store_true")
-    for name in ("plan", "packet"):
+    for name in ("plan", "packet", "skill-index", "skill-read"):
         cmd = commands.add_parser(name)
+        if name == "skill-read":
+            cmd.add_argument("--skill", required=True)
+            cmd.add_argument("--plan-sha256", required=True)
         cmd.add_argument("--project", required=True)
         cmd.add_argument("--task", required=True)
         cmd.add_argument("--mode")
@@ -79,11 +83,16 @@ def main(argv=None):
                 path.write_text(json.dumps(skill_lock(root), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             check_lock(root)
             result = {"status": "passed", "layer": "skill-integrity"}
-        elif args.command in {"plan", "packet"}:
-            result, text = Compiler(root).compile(
+        elif args.command in {"plan", "packet", "skill-index", "skill-read"}:
+            compiler = Compiler(root)
+            result, text = compiler.compile(
                 args.project, args.task, args.capability, args.mode, args.generate_images,
                 args.design_entry, args.design_resource)
-            if args.command == "packet":
+            if args.command == "skill-index":
+                result = disclose(compiler, result)
+            elif args.command == "skill-read":
+                result = disclose(compiler, result, args.skill, args.plan_sha256)
+            elif args.command == "packet":
                 print(text)
                 return 0 if result["status"] == "ready" else 2
         elif args.command == "academic-check":

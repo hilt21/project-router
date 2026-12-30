@@ -20,6 +20,7 @@
 | 交付回执与反馈草稿 | [receipts.py](../router/receipts.py) | `python -m unittest tests.test_receipts tests.test_design_library` |
 | 科研材料、审计有效性、投稿门槛 | [academic.py](../router/academic.py) | `python -m unittest tests.test_academic_records` |
 | 技能目录的导入、检索与生成 | [catalog.py](../router/catalog.py) | `python -m unittest tests.test_catalog` |
+| 按当前计划列出与摘读技能 | [disclosure.py](../router/disclosure.py)、[cli.py](../router/cli.py) | `python -m unittest tests.test_disclosure` |
 | 全库静态检查与路由评测 | [validation.py](../router/validation.py) | `python -m unittest tests.test_evaluation` |
 | 命令参数、输出与退出码 | [cli.py](../router/cli.py) | `python -m router --help`，并运行相应领域测试 |
 

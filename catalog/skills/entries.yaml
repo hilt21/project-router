@@ -1,6 +1,11 @@
 schema_version: 1
 entries:
   matt-to-spec:
+    signals:
+    - PRD
+    - 需求规格
+    - 需求访谈
+    - product spec
     name: to-spec
     source: gh-1148788086
     path: skills/engineering/to-spec/SKILL.md
@@ -35,6 +40,11 @@ entries:
     host_tests: []
     review: catalog/skills/reviews/initial-source-review.md
   matt-tdd:
+    signals:
+    - TDD
+    - 测试驱动
+    - test driven
+    - test-driven
     name: tdd
     source: gh-1148788086
     path: skills/engineering/tdd/SKILL.md
@@ -68,6 +78,10 @@ entries:
     host_tests: []
     review: catalog/skills/reviews/initial-source-review.md
   matt-retro:
+    signals:
+    - 项目复盘
+    - retrospective
+    - 迭代复盘
     name: retro
     source: gh-1148788086
     path: skills/engineering/retro/SKILL.md
@@ -101,6 +115,11 @@ entries:
     host_tests: []
     review: catalog/skills/reviews/initial-source-review.md
   superpowers-verify:
+    signals:
+    - 交付证据
+    - 上线
+    - 交付验收
+    - verify delivery
     name: verification-before-completion
     source: gh-1073224795
     path: skills/verification-before-completion/SKILL.md
@@ -138,6 +157,12 @@ entries:
     host_tests: []
     review: catalog/skills/reviews/initial-source-review.md
   superpowers-debug:
+    signals:
+    - 定位根因
+    - 偶发故障
+    - 故障排查
+    - root cause
+    - debugging
     name: systematic-debugging
     source: gh-1073224795
     path: skills/systematic-debugging/SKILL.md
@@ -171,6 +196,10 @@ entries:
     host_tests: []
     review: catalog/skills/reviews/initial-source-review.md
   anthropic-frontend:
+    signals:
+    - 前端设计
+    - 界面设计
+    - frontend design
     name: frontend-design
     source: gh-1061953414
     path: skills/frontend-design/SKILL.md
@@ -203,6 +232,11 @@ entries:
     host_tests: []
     review: catalog/skills/reviews/initial-source-review.md
   anthropic-webapp-testing:
+    signals:
+    - 浏览器验收
+    - Playwright
+    - 上线
+    - browser QA
     name: webapp-testing
     source: gh-1061953414
     path: skills/webapp-testing/SKILL.md
@@ -240,6 +274,11 @@ entries:
     host_tests: []
     review: catalog/skills/reviews/initial-source-review.md
   anthropic-doc-coauthoring:
+    signals:
+    - PRD
+    - 协作写作
+    - 联合撰写
+    - co-author
     name: doc-coauthoring
     source: gh-1061953414
     path: skills/doc-coauthoring/SKILL.md
@@ -275,6 +314,10 @@ entries:
     host_tests: []
     review: catalog/skills/reviews/initial-source-review.md
   humanizer:
+    signals:
+    - 去AI味
+    - 去 AI 味
+    - humanize
     name: humanizer
     source: gh-1136666433
     path: SKILL.md
@@ -309,6 +352,10 @@ entries:
     host_tests: []
     review: catalog/skills/reviews/initial-source-review.md
   anatomy:
+    signals:
+    - 机械图解
+    - 制动图解
+    - engineering diagram
     name: anatomy
     source: gh-1410124849
     path: SKILL.md
@@ -346,6 +393,11 @@ entries:
     host_tests: []
     review: catalog/skills/reviews/initial-source-review.md
   ars-research-reference:
+    signals:
+    - 数学证明
+    - 数学推导
+    - math proof
+    - mathematical proof
     name: academic-research-suite
     source: gh-1220899692
     path: skills/academic-research-suite/SKILL.md
@@ -387,3 +439,126 @@ entries:
     host_tests: []
     review: catalog/skills/reviews/initial-source-review.md
     provenance: registry/academic-references.yaml
+  pstack-domain:
+    name: principle-model-the-domain
+    source: gh-1140229822
+    path: pstack/skills/principle-model-the-domain/SKILL.md
+    blob_sha: 88ba012f47bd51b2db0758c657610d56f871e1ba
+    content_sha256: 97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8
+    commit_sha: af458a9b16b38f5777f6961c27cd628910380dfa
+    purpose: 用显式状态或领域模型消除互斥变量组合和分散分支。
+    avoid: 局部逻辑已清晰，抽象无法减少非法状态。
+    stages:
+    - design
+    - implement
+    projects: []
+    keywords:
+    - 状态机
+    - 领域建模
+    - state machine
+    signals:
+    - 隐式状态机
+    - 互斥状态
+    - 非法状态
+    - 布尔标记
+    - 多个布尔值
+    - 布尔值同时
+    - state machine
+    - state machines
+    - boolean flags
+    - domain modeling
+    tools: []
+    limitations:
+    - 须先核实状态是否互斥，独立并行状态不能强制合并。
+    - 上游禁用模型自动调用，仅供人工审阅。
+    local_skills: []
+    relationship: complements
+    adoption: candidate
+    review_status: source-read
+    review_scope: 完整读取叶子入口和 pstack/LICENSE；未运行插件、脚本或真实宿主测试。
+    license: MIT
+    license_status: file-read
+    host_tests: []
+    review: docs/PSTACK.md
+  pstack-idempotency:
+    exclude_signals: [只读查询, read-only query]
+    name: principle-make-operations-idempotent
+    source: gh-1140229822
+    path: pstack/skills/principle-make-operations-idempotent/SKILL.md
+    blob_sha: 7c61fe4b203bfae1de7db570af4c57fd0ba0a3d3
+    content_sha256: 76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5
+    commit_sha: af458a9b16b38f5777f6961c27cd628910380dfa
+    purpose: 为中断、重放和部分成功的写操作设计幂等恢复。
+    avoid: 只读查询或无副作用的展示刷新。
+    stages:
+    - design
+    - implement
+    - verify
+    projects: []
+    keywords:
+    - 幂等
+    - 重试
+    - idempotency
+    signals:
+    - 幂等
+    - 重试同步
+    - 创建了两次
+    - 接口重放
+    - 重复写入
+    - 重复扣款
+    - 重复提交
+    - duplicate writes
+    - idempotent
+    - idempotency
+    - partial writes
+    tools: []
+    limitations:
+    - 需要明确副作用边界及可核对的最终状态。
+    - 上游禁用模型自动调用，仅供人工审阅。
+    local_skills: []
+    relationship: complements
+    adoption: candidate
+    review_status: source-read
+    review_scope: 完整读取叶子入口和 pstack/LICENSE；未运行插件、脚本或真实宿主测试。
+    license: MIT
+    license_status: file-read
+    host_tests: []
+    review: docs/PSTACK.md
+  pstack-structure:
+    name: principle-encode-lessons-in-structure
+    source: gh-1140229822
+    path: pstack/skills/principle-encode-lessons-in-structure/SKILL.md
+    blob_sha: 4a96f77fe70e36cb030f9c5efa142f66877bf58a
+    content_sha256: 228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9
+    commit_sha: af458a9b16b38f5777f6961c27cd628910380dfa
+    purpose: 将可重复判断的纠错转化为类型、测试或自动约束。
+    avoid: 一次性偏好或依赖主观判断的表达。
+    stages:
+    - implement
+    - maintain
+    projects: []
+    keywords:
+    - 防错
+    - 结构化约束
+    - error prevention
+    signals:
+    - 自动防错
+    - 变成 linter
+    - 重复提醒
+    - 重复纠错
+    - 反复纠正
+    - recurring correction
+    - repeated instructions
+    tools: []
+    limitations:
+    - 需要区分稳定约束和临时偏好。
+    - 上游禁用模型自动调用，仅供人工审阅。
+    local_skills: []
+    relationship: complements
+    adoption: candidate
+    review_status: source-read
+    review_scope: 完整读取叶子入口和 pstack/LICENSE；未运行插件、脚本或真实宿主测试。
+    license: MIT
+    license_status: file-read
+    host_tests: []
+    review: docs/PSTACK.md

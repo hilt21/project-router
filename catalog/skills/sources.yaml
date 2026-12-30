@@ -264,6 +264,23 @@ sources:
       pushed_at: '2026-10-26T19:16:55Z'
       starred_at: '2026-09-08T12:03:08Z'
       declared_license: MIT
+  gh-1140229822:
+    github_id: 1140229822
+    kind: skill-collection
+    notes: 人工纳入 pstack 子目录。仅审阅精选原则，不安装插件。
+    discovery: manual
+    repository: cursor/plugins
+    star_state: starred
+    upstream:
+      id: 1140229822
+      full_name: cursor/plugins
+      description: Cursor plugin specification and official plugins
+      topics: []
+      default_branch: main
+      archived: false
+      pushed_at: '2026-10-27T04:33:35Z'
+      starred_at: '2026-10-04T17:34:14Z'
+      declared_license: unknown
   gh-1150205470:
     github_id: 1150205470
     kind: unreviewed

@@ -20,3 +20,20 @@
 ## 更新方法
 
 先固定新提交，枚举入口、引用和许可证的增删，按 blob 对照改动。对入选叶子读取完整文件，复算内容 SHA-256，同步条目和来源证据，生成地图并回放。不能仅凭插件版本号复用旧评价。详见[设计和验收](SKILL_DISCLOSURE.md)。
+
+## 固定版本入口索引
+
+按路径做初筛，分类为维护者判断。下表保留上游目录名，便于按需定位。所有分组共享本文开头的不可变版本。
+
+| 检索方向 | 数量 | 入口目录 |
+| --- | ---: | --- |
+| [目标与理解](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills) | 7 | `how`、`in-your-own-words`、`interrogate`、`reframe`、`sharpen`、`teach`、`why` |
+| [设计、实现与验证](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills) | 11 | `architect`、`benchmark-checklist`、`blast-radius`、`correct`、`create-formal-verification-skill`、`create-verification-skill`、`maintain-formal-verification-skill`、`maintain-verification-skill`、`statechart`、`tdd`、`typescript-best-practices` |
+| [编排与自动化](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills) | 7 | `arena`、`automate-me`、`figure-it-out`、`poteto-help`、`poteto-mode`、`setup-pstack`、`swarm` |
+| [记录与学习](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills) | 3 | `recall`、`reflect`、`show-me-your-work` |
+| [表达、交互与个人习惯](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills) | 8 | `bro`、`ketchup`、`ketchup-video`、`make-bot-ui`、`no-comments`、`no-prose`、`technical-writing`、`unslop` |
+| [叶子原则（统一前缀 principle-）](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills) | 24 | `attack-the-premise`、`boundary-discipline`、`build-the-lever`、`encode-lessons-in-structure`、`exhaust-the-design-space`、`experience-first`、`explain-the-number`、`fix-root-causes`、`foundational-thinking`、`guard-the-context-window`、`laziness-protocol`、`make-operations-idempotent`、`migrate-callers-then-delete-legacy-apis`、`minimize-reader-load`、`model-the-domain`、`never-block-on-the-human`、`outcome-oriented-execution`、`prove-it-works`、`redesign-from-first-principles`、`separate-before-serializing-shared-state`、`sequence-verifiable-units`、`subtract-before-you-add`、`test-behavior-not-implementation`、`type-system-discipline` |
+| [操作手册](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks) | 22 | `authoring-a-skill`、`autonomous-run`、`autopilot-full`、`autopilot-stack`、`babysit`、`bug-fix`、`eval`、`feature`、`hillclimb`、`investigation`、`multi-phase-plan`、`opening-a-pr`、`pause-safely`、`perf-issue`、`prototype`、`refactoring`、`runtime-forensics`、`session-pickup`、`shipping`、`trace-forensics`、`visual-parity`、`worktree-cleanup` |
+| [Benny 自动化](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/automations/benny/skills) | 3 | `reproduce-and-fix-issues`、`setup-benny`、`triage-issue-reports` |
+
+直接入口位于 `skills/<目录名>/SKILL.md`。操作手册按 `skills/poteto-mode/playbooks/<名称>.md` 定位。自动化入口位于 `automations/benny/skills/<目录名>/SKILL.md`。这些路径供审阅者检索，不能据此推导可执行依赖。
