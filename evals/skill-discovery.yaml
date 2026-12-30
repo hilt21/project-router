@@ -1,0 +1,24 @@
+baseline: 560402edfaa532ceefc2437dc0e2061104f16ac8
+cases:
+  - {query: "PRD", expected: [matt-to-spec, anthropic-doc-coauthoring]}
+  - {query: "数学证明", expected: [ars-research-reference]}
+  - {query: "上线", expected: [superpowers-verify, anthropic-webapp-testing]}
+  - {query: "Playwright", expected: [anthropic-webapp-testing]}
+  - {query: "重试同步后写了两条记录", expected: [pstack-idempotency]}
+  - {query: "重放同一事件导致重复写入", expected: [pstack-idempotency]}
+  - {query: "Avoid duplicate writes after a crash", expected: [pstack-idempotency]}
+  - {query: "找出隐式状态机并简化控制流程", expected: [pstack-domain]}
+  - {query: "Multiple conflicting boolean flags in checkout", expected: [pstack-domain]}
+  - {query: "同一条纠错重复出现，如何自动防错？", expected: [pstack-structure]}
+  - {query: "把重复提醒改成静态检查", expected: [pstack-structure]}
+  - {query: "定位根因并防止重试时重复写入", expected: [superpowers-debug, pstack-idempotency]}
+  - {query: "用浏览器验收移动端", expected: [anthropic-webapp-testing]}
+  - {query: "发布前核验交付证据", expected: [superpowers-verify]}
+  - {query: "请把需求访谈整理成 PRD", expected: [matt-to-spec, anthropic-doc-coauthoring]}
+  - {query: "调查偶发故障的根因", expected: [superpowers-debug]}
+  - {query: "只改文档标题，保留原格式", expected: []}
+  - {query: "Explain the latest contest results", expected: []}
+  - {query: "无需浏览器验收，只调整标点", expected: []}
+  - {query: "不要分析隐式状态机，只翻译标题", expected: []}
+  - {query: "同步会议时间", expected: []}
+  - {query: "打印数据库中已有记录的数量", expected: []}
