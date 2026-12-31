@@ -1,6 +1,8 @@
 # 如何比较版本
 
-本目录是独立的人工回放方案。router eval 检查项目路由，不能验证聊天行为。
+本目录独立记录指令回放与试验。router eval 检查项目路由，不能验证聊天行为。
+
+计算机全局 AGENTS.md 使用[独立行为评价与消融方案](global-agents/cases.md)。已有的[模型筛查](global-agents/pilot.md)采用单独分组，结果分开统计。
 
 ## ChatGPT 对照组与评分
 

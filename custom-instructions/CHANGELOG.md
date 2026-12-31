@@ -1,5 +1,11 @@
 # 版本与审计记录
 
+## 2026-12-31 · 计算机全局 AGENTS.md 首次归档
+
+- [版本索引](agents-md/README.md)包含 v1.0 基线、v2.0、v2.1、v2.1.1、v3.0 和 v3.1。保留各版独立正文。无 Active 版本。
+- [审计](agents-md/audit.md)与[方法对照](agents-md/reference.md)记录工程概念、渐进式披露和候选参考边界。未改变 Skills Map 准入或发布状态。
+- [模型筛查](evaluations/global-agents/pilot.md)中 18 次编码试验全部通过，14 次可见入口均未被调用。另有 4 次检索正控。保留 v3.1 为候选，继续使用[行为评价方案](evaluations/global-agents/cases.md)检验增量价值。
+
 ## 2026-12-30 · Codex 首次归档
 
 - [v0.0](codex/v0.0.md) 为使用者确认的空白基线，0 字节。仅清空该设置即可恢复基线。
