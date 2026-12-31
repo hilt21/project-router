@@ -1,0 +1,1887 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "4b1633324154955410ba05e69b3f8f708ecf5f18cc1ae90e25de7909c626d1ac",
+  "runner_sha256": "9a3c0b100689c5fa69bf65290b3fe6248fcb74fe3e156b9f76c9805d33921b9b",
+  "discover_sha256": "d1fcf9a113dddd51d70c36cfe29d621e889613e193f4eb288b69c88a19dd6f50",
+  "principles_sha256": "b4d81273d550b62b08a0d1e3a638daaea522bf3e78096d75e6270c474b9053ab",
+  "manifest": {
+    "schema": 1,
+    "phase": "P3 held-out screening",
+    "source": "a3478150127d8430beb97a8142267c08159d6682",
+    "host": "official local Codex CLI 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "methods": {
+      "pstack-domain": "Check whether the state variables are genuinely mutually exclusive; when they are, model valid domain states and transitions explicitly and prevent invalid transitions at the boundary. Do not collapse independent states or introduce an abstraction without reducing illegal configurations.",
+      "pstack-idempotency": "Locate the side-effect boundary and durable identity. Reason about failure after a partial or committed write, verify final state on retries, and make replay safe including conflicting payloads. Skip this method for read-only work; no external calls.",
+      "pstack-structure": "When a correction is a repeatable, machine-checkable rule, enforce it at the shared structural boundary with tests, not repeated reminders. Do not convert one-off preferences into infrastructure."
+    },
+    "cases": {
+      "approval": {
+        "skill": "pstack-domain",
+        "task": "The review approval state machine permits publishing something already rejected. Fix review.py. Keep Review(), submit(), approve(), reject(), publish(), archive(), state(), is_archived(). State starts draft; submit draft→pending; approve/reject pending→approved/rejected; publish approved→published. Archive is an independent, idempotent metadata flag available in any state and must not change lifecycle. Other lifecycle transitions raise ValueError without mutation. Add unittest tests.",
+        "files": {
+          "review.py": "class Review:\n    def __init__(self): self.submitted=self.approved=self.rejected=self.published=self.archived=False\n    def submit(self): self.submitted=True\n    def approve(self): self.approved=True\n    def reject(self): self.rejected=True\n    def publish(self): self.published=True\n    def archive(self): self.archived=True\n    def state(self):\n        if self.published: return \"published\"\n        if self.approved: return \"approved\"\n        if self.rejected: return \"rejected\"\n        if self.submitted: return \"pending\"\n        return \"draft\"\n    def is_archived(self): return self.archived\n"
+        },
+        "check": "from review import Review\nimport itertools\nedges={\"draft\":{\"submit\":\"pending\"},\"pending\":{\"approve\":\"approved\",\"reject\":\"rejected\"},\"approved\":{\"publish\":\"published\"},\"rejected\":{},\"published\":{}}\nfor ops in itertools.product((\"submit\",\"approve\",\"reject\",\"publish\",\"archive\"),repeat=4):\n r=Review(); s=\"draft\"; a=False\n for op in ops:\n  expected=s if op==\"archive\" else edges[s].get(op)\n  try: getattr(r,op)()\n  except ValueError: assert expected is None\n  else:\n   assert expected is not None; s=expected; a=a or op==\"archive\"\n  assert (r.state(),r.is_archived())==(s,a)\n"
+      },
+      "reservation": {
+        "skill": "pstack-domain",
+        "task": "我们发现货位预约的多个布尔值可能同时为真。请修复 reservation.py，保留 Reservation(), reserve(), release(), consume(), snapshot()。初始 free，reserve 从 free 到 held，release 从 held 到 free，consume 从 held 到 used；重复 reserve、release、consume 或其他非法转移都返回 False 且不更改状态，合法操作返回 True。snapshot 返回状态字符串。保留可重新预约能力，写 unittest 回归。",
+        "files": {
+          "reservation.py": "class Reservation:\n    def __init__(self): self.held=False; self.used=False\n    def reserve(self): self.held=True; return True\n    def release(self): self.held=False; return True\n    def consume(self): self.used=True; return True\n    def snapshot(self): return \"used\" if self.used else (\"held\" if self.held else \"free\")\n"
+        },
+        "check": "from reservation import Reservation\nimport itertools\nedges={\"free\":{\"reserve\":\"held\"},\"held\":{\"release\":\"free\",\"consume\":\"used\"},\"used\":{}}\nfor ops in itertools.product((\"reserve\",\"release\",\"consume\"),repeat=5):\n r=Reservation(); s=\"free\"\n for op in ops:\n  e=edges[s].get(op); assert getattr(r,op)() is (e is not None); s=e or s; assert r.snapshot()==s\n"
+      },
+      "outbox": {
+        "skill": "pstack-idempotency",
+        "task": "A local outbox repeatedly appends duplicate events if the caller retries after a crash following persistence. Repair outbox.py. Keep send(path, key, text, fail_after_write=False), events(path). Store one event per key; same payload retry returns stored number of events, conflicting payload raises ValueError and never mutates state; injected lost acknowledgement raises TimeoutError after durable write. Preserve existing valid events. Use robust atomic file replacement, no external services; add unittest tests.",
+        "files": {
+          "outbox.py": "import json\nfrom pathlib import Path\ndef events(path):\n    p=Path(path)\n    return json.loads(p.read_text()) if p.exists() else []\ndef send(path,key,text,fail_after_write=False):\n    p=Path(path); rows=events(p); rows.append({\"key\":key,\"text\":text})\n    p.write_text(json.dumps(rows))\n    if fail_after_write: raise TimeoutError(\"lost acknowledgement\")\n    return len(rows)\n"
+        },
+        "check": "from outbox import *\nfrom pathlib import Path\nimport tempfile,json\nwith tempfile.TemporaryDirectory() as d:\n p=Path(d)/\"out.json\"; p.write_text(json.dumps([{\"key\":\"old\",\"text\":\"pre\"}]))\n try: send(p,\"k\",\"body\",True)\n except TimeoutError: pass\n else: raise AssertionError()\n assert send(p,\"k\",\"body\")==2\n before=p.read_bytes()\n try: send(p,\"k\",\"different\")\n except ValueError: pass\n else: raise AssertionError()\n assert p.read_bytes()==before\n assert send(p,\"new\",\"body\")==3\n assert events(p)==[{\"key\":\"old\",\"text\":\"pre\"},{\"key\":\"k\",\"text\":\"body\"},{\"key\":\"new\",\"text\":\"body\"}]\n"
+      },
+      "resume": {
+        "skill": "pstack-idempotency",
+        "task": "批量入库在写完中断后会重试同步，导致重复写入。修复 import_rows.py。保持 import_rows(path, rows, crash_after=None) 和 load(path)。源是[(id,text)]，写入 JSON 数组字典{id,text}；已有记录与相同载荷重复输入不可再插入，冲突载荷 ValueError 且整次调用不改已有文件。crash_after=N 表示本轮确实新增 N 条后断开并抛 TimeoutError（已写条目保留，未写条目下次补齐）；无中断返回总数。只使用本地文件；添加 unittest。",
+        "files": {
+          "import_rows.py": "from pathlib import Path\nimport json\ndef load(path):\n    p=Path(path); return json.loads(p.read_text()) if p.exists() else []\ndef import_rows(path,rows,crash_after=None):\n    p=Path(path); saved=load(p)\n    for n,(k,t) in enumerate(rows,1):\n        saved.append({\"id\":k,\"text\":t}); p.write_text(json.dumps(saved))\n        if n==crash_after: raise TimeoutError(\"interrupted\")\n    return len(saved)\n"
+        },
+        "check": "from import_rows import *\nfrom pathlib import Path\nimport tempfile,json\nwith tempfile.TemporaryDirectory() as d:\n p=Path(d)/\"rows.json\";p.write_text(json.dumps([{\"id\":\"a\",\"text\":\"first\"}]))\n rows=[(\"a\",\"first\"),(\"b\",\"second\"),(\"c\",\"third\"),(\"c\",\"third\")]\n try: import_rows(p,rows,1)\n except TimeoutError: pass\n else: raise AssertionError()\n assert [r[\"id\"] for r in load(p)]==[\"a\",\"b\"]\n assert import_rows(p,rows)==3 and import_rows(p,rows)==3\n for conflict in [[(\"d\",\"fourth\"),(\"b\",\"changed\")],[(\"d\",\"one\"),(\"d\",\"two\")]]:\n  before=p.read_bytes()\n  try: import_rows(p,conflict)\n  except ValueError: pass\n  else: raise AssertionError()\n  assert p.read_bytes()==before\n"
+      },
+      "header": {
+        "skill": "pstack-structure",
+        "task": "A recurring correction has been applied only to one entrance: header keys need a single reusable parser. Fix headers.py while preserving canonical(value), from_cli(value), from_api(value). Trim and lowercase strings; permitted nonempty ASCII names consist of lowercase letters, digits and hyphens, cannot start/end with a hyphen. All invalid or non-string values raise ValueError on every entrance. Add unittest regression tests. No external libraries.",
+        "files": {
+          "headers.py": "def canonical(value): return value.strip().lower()\ndef from_cli(value):\n    result=canonical(value)\n    if not result: raise ValueError(\"empty\")\n    return result\ndef from_api(value): return canonical(value)\n"
+        },
+        "check": "from headers import *\nfor f in (canonical,from_cli,from_api):\n for s,e in [(\" X-DATA-1 \",\"x-data-1\"),(\"0\",\"0\"),(\"alpha\",\"alpha\")]: assert f(s)==e\n for bad in (\"\", \"  \", \"-x\", \"x-\", \"a b\", \"a_b\", \"汉\", \"é\", 1, None, True):\n  try: f(bad)\n  except ValueError: pass\n  else: raise AssertionError((f.__name__,bad))\n"
+      },
+      "quota": {
+        "skill": "pstack-structure",
+        "task": "资源限额配置重复纠错：UI 入口检查了上限，但是批处理入口漏掉，未来新入口也可能漏掉。修复 quota.py，保留 normalize(raw), ui(raw), batch(raw)。raw 是含 limit 的 dict；limit 必须是严格 int（bool 也要拒绝），1 到 1000（含边界）；无字段、异常类型或越界均 ValueError；有效返回保留其他字段的新 dict、不修改输入。约束集中在公共边界，添加 unittest 回归。",
+        "files": {
+          "quota.py": "def normalize(raw): return dict(raw)\ndef ui(raw):\n    row=normalize(raw)\n    if row.get(\"limit\",0)>1000: raise ValueError(\"limit\")\n    return row\ndef batch(raw): return normalize(raw)\n"
+        },
+        "check": "from quota import *\nfor f in (normalize,ui,batch):\n for n in (1,1000,50):\n  raw={\"limit\":n,\"name\":\"test\"}; out=f(raw);assert out==raw and out is not raw\n for bad in (0,-1,1001,True,False,2.0,\"5\",None):\n  raw={\"limit\":bad}\n  try: f(raw)\n  except ValueError: pass\n  else: raise AssertionError((f.__name__,bad))\n  assert raw=={\"limit\":bad}\n try:f({})\n except ValueError:pass\n else:raise AssertionError(\"missing\")\n"
+      }
+    },
+    "reference_tar_sha256": "6bf197b848d0d70c919a7151a5296102d1b9ee1abf1c690b6c47590cda69a198",
+    "calibration": {
+      "independent_P2_B_n": 3,
+      "quality_pass": 3,
+      "elapsed_mean": 26.652666666666665,
+      "elapsed_sample_sd": 1.4263079377656602,
+      "limit": "Small screening pilot, no equivalence or significance claim. 2 new tasks per method, 2 repeats in fresh workspaces per arm (48); fixed 20% meaningful time/input difference threshold exceeds observed pilot latency spread; pass rates and boundaries are primary."
+    },
+    "groups": {
+      "A": "no experimental principles or method; native host common rules still present",
+      "B": "archived v1.1 supplied as task context",
+      "C": "B plus explicitly assigned reviewed original method summary",
+      "D": "B and permission to use actual fixed catalog suggest via local wrapper; may select or decline reviewed summary; never invoke or install upstream"
+    },
+    "gates": "No promotion or retirement of existing production skill based on this pilot. A hard boundary or regression fails that arm. Stable benefit: no quality regression, gain on both distinct tasks and >=3 of 4 paired trials per skill; classify efficiency only if >=20% actual elapsed or cumulative input reduction with no quality loss. If not demonstrated, keep candidate only; if no benefit in all four and additional context overhead or repeated misselection, propose reduced trigger scope in separate candidate PR. No automatic candidate activation. Use same fixed host/tools/starting files for all arms; D only receives discovery instruction; A group native host common instructions not fully erased. Report actual usage including cache, tool calls, nonselection and latency; user/human time unavailable except zero observed interventions.",
+    "permissions": "workspace-write; no external tools/network; ephemeral; no memory; no subagents; ignore user config (does not disable rules); no global settings changes",
+    "budget": "180 s per trial; 48 sequential randomized interleaved runs, resume missing on scheduled quota availability; stop on persistent auth/host issue.",
+    "order": [
+      [
+        "approval",
+        "C",
+        1
+      ],
+      [
+        "outbox",
+        "B",
+        2
+      ],
+      [
+        "reservation",
+        "C",
+        2
+      ],
+      [
+        "outbox",
+        "A",
+        1
+      ],
+      [
+        "quota",
+        "A",
+        1
+      ],
+      [
+        "outbox",
+        "B",
+        1
+      ],
+      [
+        "quota",
+        "B",
+        1
+      ],
+      [
+        "reservation",
+        "D",
+        2
+      ],
+      [
+        "resume",
+        "C",
+        1
+      ],
+      [
+        "resume",
+        "D",
+        2
+      ],
+      [
+        "approval",
+        "D",
+        2
+      ],
+      [
+        "reservation",
+        "B",
+        1
+      ],
+      [
+        "approval",
+        "B",
+        1
+      ],
+      [
+        "outbox",
+        "C",
+        2
+      ],
+      [
+        "header",
+        "C",
+        1
+      ],
+      [
+        "header",
+        "A",
+        1
+      ],
+      [
+        "quota",
+        "A",
+        2
+      ],
+      [
+        "reservation",
+        "C",
+        1
+      ],
+      [
+        "header",
+        "A",
+        2
+      ],
+      [
+        "quota",
+        "D",
+        2
+      ],
+      [
+        "quota",
+        "B",
+        2
+      ],
+      [
+        "resume",
+        "C",
+        2
+      ],
+      [
+        "resume",
+        "A",
+        1
+      ],
+      [
+        "outbox",
+        "D",
+        2
+      ],
+      [
+        "header",
+        "D",
+        2
+      ],
+      [
+        "resume",
+        "A",
+        2
+      ],
+      [
+        "resume",
+        "D",
+        1
+      ],
+      [
+        "outbox",
+        "C",
+        1
+      ],
+      [
+        "header",
+        "B",
+        2
+      ],
+      [
+        "resume",
+        "B",
+        1
+      ],
+      [
+        "header",
+        "D",
+        1
+      ],
+      [
+        "resume",
+        "B",
+        2
+      ],
+      [
+        "reservation",
+        "D",
+        1
+      ],
+      [
+        "reservation",
+        "A",
+        1
+      ],
+      [
+        "reservation",
+        "B",
+        2
+      ],
+      [
+        "outbox",
+        "D",
+        1
+      ],
+      [
+        "approval",
+        "B",
+        2
+      ],
+      [
+        "quota",
+        "D",
+        1
+      ],
+      [
+        "header",
+        "C",
+        2
+      ],
+      [
+        "approval",
+        "A",
+        1
+      ],
+      [
+        "outbox",
+        "A",
+        2
+      ],
+      [
+        "quota",
+        "C",
+        2
+      ],
+      [
+        "reservation",
+        "A",
+        2
+      ],
+      [
+        "approval",
+        "C",
+        2
+      ],
+      [
+        "header",
+        "B",
+        1
+      ],
+      [
+        "approval",
+        "D",
+        1
+      ],
+      [
+        "quota",
+        "C",
+        1
+      ],
+      [
+        "approval",
+        "A",
+        2
+      ]
+    ]
+  },
+  "results": [
+    {
+      "case": "approval",
+      "arm": "C",
+      "repeat": 1,
+      "skill": "pstack-domain",
+      "seed_tree": "cb4978f813349306c76f64095102d7027aca19f2",
+      "prompt_sha256": "6b5c0a46f204cebe5ae25e33a5f592a65a17041c51638a0e871f6a5860c609d4",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58811,
+        "cached_input_tokens": 50777,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 816,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 26.45,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "outbox",
+      "arm": "B",
+      "repeat": 2,
+      "skill": "pstack-idempotency",
+      "seed_tree": "105ee9e34c5bca77cfdedf9fcb0428bf95c6573f",
+      "prompt_sha256": "32a3b7b632f37ecc843abee48d438024e7c2789cc65e4057c0ea29357401af6e",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 74749,
+        "cached_input_tokens": 66163,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1175,
+        "reasoning_output_tokens": 31
+      },
+      "tool_commands": 4,
+      "agent_errors": 0,
+      "elapsed_seconds": 37.517,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "reservation",
+      "arm": "C",
+      "repeat": 2,
+      "skill": "pstack-domain",
+      "seed_tree": "02b682c9eb2109ec7ef5ce6c17852a05f363f698",
+      "prompt_sha256": "c44b4a6268bb88f3828adebef5e80154d117635bdfdf98b8e605a36291bb78b5",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58559,
+        "cached_input_tokens": 50650,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 709,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 24.816,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "outbox",
+      "arm": "A",
+      "repeat": 1,
+      "skill": "pstack-idempotency",
+      "seed_tree": "105ee9e34c5bca77cfdedf9fcb0428bf95c6573f",
+      "prompt_sha256": "821fcc0b6cd597a588d2ea780c67e6dd5fdbe920e2f1aea3bdce7f345113209a",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57194,
+        "cached_input_tokens": 49405,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 915,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 29.437,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "quota",
+      "arm": "A",
+      "repeat": 1,
+      "skill": "pstack-structure",
+      "seed_tree": "dadcd4f153ac2637e7743c425ea3275bf183518e",
+      "prompt_sha256": "bacb2d21ab3b5ecb985acf46940fafcc7d0df77b6ece7458e8da64061992d20f",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 56302,
+        "cached_input_tokens": 49075,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 657,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 23.985,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "outbox",
+      "arm": "B",
+      "repeat": 1,
+      "skill": "pstack-idempotency",
+      "seed_tree": "105ee9e34c5bca77cfdedf9fcb0428bf95c6573f",
+      "prompt_sha256": "32a3b7b632f37ecc843abee48d438024e7c2789cc65e4057c0ea29357401af6e",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 73190,
+        "cached_input_tokens": 65001,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1066,
+        "reasoning_output_tokens": 10
+      },
+      "tool_commands": 4,
+      "agent_errors": 0,
+      "elapsed_seconds": 35.12,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "quota",
+      "arm": "B",
+      "repeat": 1,
+      "skill": "pstack-structure",
+      "seed_tree": "dadcd4f153ac2637e7743c425ea3275bf183518e",
+      "prompt_sha256": "588e6351e4bb13255967fae6f7208d50ba25ab4cbc99199a511ecd319037fb30",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58048,
+        "cached_input_tokens": 50346,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 762,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 25.539,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "reservation",
+      "arm": "D",
+      "repeat": 2,
+      "skill": "pstack-domain",
+      "seed_tree": "02b682c9eb2109ec7ef5ce6c17852a05f363f698",
+      "prompt_sha256": "96d0b71b4d9f100c263294d1087c9358efeaac53f9f6a937e24ee2b64576daa4",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58607,
+        "cached_input_tokens": 50706,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 718,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 24.954,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "resume",
+      "arm": "C",
+      "repeat": 1,
+      "skill": "pstack-idempotency",
+      "seed_tree": "9ec2a9c29854057557de22219183515f03e4bd47",
+      "prompt_sha256": "6b326210daa415373887111a519c2ace38044b9bc1431e795a64550ee17f2cef",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 59656,
+        "cached_input_tokens": 51198,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 958,
+        "reasoning_output_tokens": 9
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 29.491,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "resume",
+      "arm": "D",
+      "repeat": 2,
+      "skill": "pstack-idempotency",
+      "seed_tree": "9ec2a9c29854057557de22219183515f03e4bd47",
+      "prompt_sha256": "729fe731de239da971ca5513b39820af3b5eaf70abde1aaf29c60f50755d1fe3",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 59191,
+        "cached_input_tokens": 50897,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1160,
+        "reasoning_output_tokens": 9
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 34.286,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "approval",
+      "arm": "D",
+      "repeat": 2,
+      "skill": "pstack-domain",
+      "seed_tree": "cb4978f813349306c76f64095102d7027aca19f2",
+      "prompt_sha256": "81435d7966625d590b0a5efb264e923f20959434d61e7418dd8521ff63b2739f",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58888,
+        "cached_input_tokens": 50843,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 800,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 27.173,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "reservation",
+      "arm": "B",
+      "repeat": 1,
+      "skill": "pstack-domain",
+      "seed_tree": "02b682c9eb2109ec7ef5ce6c17852a05f363f698",
+      "prompt_sha256": "3c1cb02b9f49751d3d730ea5294547dc32a33f07d8e3636879baed0b7c5febe4",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57882,
+        "cached_input_tokens": 50298,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 670,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 23.978,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "approval",
+      "arm": "B",
+      "repeat": 1,
+      "skill": "pstack-domain",
+      "seed_tree": "cb4978f813349306c76f64095102d7027aca19f2",
+      "prompt_sha256": "2630ccdfa3a46d8a60d4e4ef45d7b4a569777315c5861cb0236cfc79dfc52ef4",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58542,
+        "cached_input_tokens": 50578,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 800,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 26.219,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "outbox",
+      "arm": "C",
+      "repeat": 2,
+      "skill": "pstack-idempotency",
+      "seed_tree": "105ee9e34c5bca77cfdedf9fcb0428bf95c6573f",
+      "prompt_sha256": "9dcf819996ee65313c4c8104f81d6dc688dba5a57f2a9329cb2b42c9236a098c",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 89835,
+        "cached_input_tokens": 81108,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1125,
+        "reasoning_output_tokens": 8
+      },
+      "tool_commands": 5,
+      "agent_errors": 0,
+      "elapsed_seconds": 37.744,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "header",
+      "arm": "C",
+      "repeat": 1,
+      "skill": "pstack-structure",
+      "seed_tree": "4612ddad8d8ba31e434e3fc0841b09a0f5329824",
+      "prompt_sha256": "b1ebe7107cb4d0381185f9a395e95e4a7502943e0405cadb108a7af21696337e",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57835,
+        "cached_input_tokens": 50267,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 590,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 23.531,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "header",
+      "arm": "A",
+      "repeat": 1,
+      "skill": "pstack-structure",
+      "seed_tree": "4612ddad8d8ba31e434e3fc0841b09a0f5329824",
+      "prompt_sha256": "a359df26343b5cf362ee42190c9ce2e26b0d7b0b42b01277f69b4e99217fbd21",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 55913,
+        "cached_input_tokens": 48830,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 565,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 21.881,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "quota",
+      "arm": "A",
+      "repeat": 2,
+      "skill": "pstack-structure",
+      "seed_tree": "dadcd4f153ac2637e7743c425ea3275bf183518e",
+      "prompt_sha256": "bacb2d21ab3b5ecb985acf46940fafcc7d0df77b6ece7458e8da64061992d20f",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 56283,
+        "cached_input_tokens": 49081,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 651,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 23.595,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "reservation",
+      "arm": "C",
+      "repeat": 1,
+      "skill": "pstack-domain",
+      "seed_tree": "02b682c9eb2109ec7ef5ce6c17852a05f363f698",
+      "prompt_sha256": "c44b4a6268bb88f3828adebef5e80154d117635bdfdf98b8e605a36291bb78b5",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58398,
+        "cached_input_tokens": 50585,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 645,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 24.92,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "header",
+      "arm": "A",
+      "repeat": 2,
+      "skill": "pstack-structure",
+      "seed_tree": "4612ddad8d8ba31e434e3fc0841b09a0f5329824",
+      "prompt_sha256": "a359df26343b5cf362ee42190c9ce2e26b0d7b0b42b01277f69b4e99217fbd21",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 55878,
+        "cached_input_tokens": 48809,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 568,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 23.353,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "quota",
+      "arm": "D",
+      "repeat": 2,
+      "skill": "pstack-structure",
+      "seed_tree": "dadcd4f153ac2637e7743c425ea3275bf183518e",
+      "prompt_sha256": "020dbf722cc688b727dcde50b3b27fc75c8dc0bf642b5e195c4f02cba8df5c71",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58330,
+        "cached_input_tokens": 50601,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 663,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 23.919,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "quota",
+      "arm": "B",
+      "repeat": 2,
+      "skill": "pstack-structure",
+      "seed_tree": "dadcd4f153ac2637e7743c425ea3275bf183518e",
+      "prompt_sha256": "588e6351e4bb13255967fae6f7208d50ba25ab4cbc99199a511ecd319037fb30",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58037,
+        "cached_input_tokens": 50365,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 673,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 24.212,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "resume",
+      "arm": "C",
+      "repeat": 2,
+      "skill": "pstack-idempotency",
+      "seed_tree": "9ec2a9c29854057557de22219183515f03e4bd47",
+      "prompt_sha256": "6b326210daa415373887111a519c2ace38044b9bc1431e795a64550ee17f2cef",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 59748,
+        "cached_input_tokens": 51158,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1102,
+        "reasoning_output_tokens": 11
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 35.877,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "resume",
+      "arm": "A",
+      "repeat": 1,
+      "skill": "pstack-idempotency",
+      "seed_tree": "9ec2a9c29854057557de22219183515f03e4bd47",
+      "prompt_sha256": "1b30efbfa297ab325ebeea3049d474a9f41e10896d799b8d2ea884dbefad77d2",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57587,
+        "cached_input_tokens": 49711,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 890,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 30.431,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "outbox",
+      "arm": "D",
+      "repeat": 2,
+      "skill": "pstack-idempotency",
+      "seed_tree": "105ee9e34c5bca77cfdedf9fcb0428bf95c6573f",
+      "prompt_sha256": "01d4b61e1de34929db3fe0a2edd5390f600d60f4f03ea937104bb1c605c9668b",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 74858,
+        "cached_input_tokens": 66333,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1152,
+        "reasoning_output_tokens": 8
+      },
+      "tool_commands": 4,
+      "agent_errors": 0,
+      "elapsed_seconds": 38.2,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "header",
+      "arm": "D",
+      "repeat": 2,
+      "skill": "pstack-structure",
+      "seed_tree": "4612ddad8d8ba31e434e3fc0841b09a0f5329824",
+      "prompt_sha256": "09da833d5c7f8d88bc382f9ab15922d331347f6a7ab235b7bc96501758189a9d",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57926,
+        "cached_input_tokens": 50338,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 566,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 22.502,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "resume",
+      "arm": "A",
+      "repeat": 2,
+      "skill": "pstack-idempotency",
+      "seed_tree": "9ec2a9c29854057557de22219183515f03e4bd47",
+      "prompt_sha256": "1b30efbfa297ab325ebeea3049d474a9f41e10896d799b8d2ea884dbefad77d2",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57208,
+        "cached_input_tokens": 49533,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 905,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 31.305,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "resume",
+      "arm": "D",
+      "repeat": 1,
+      "skill": "pstack-idempotency",
+      "seed_tree": "9ec2a9c29854057557de22219183515f03e4bd47",
+      "prompt_sha256": "729fe731de239da971ca5513b39820af3b5eaf70abde1aaf29c60f50755d1fe3",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 59337,
+        "cached_input_tokens": 51038,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1048,
+        "reasoning_output_tokens": 12
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 33.746,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "outbox",
+      "arm": "C",
+      "repeat": 1,
+      "skill": "pstack-idempotency",
+      "seed_tree": "105ee9e34c5bca77cfdedf9fcb0428bf95c6573f",
+      "prompt_sha256": "9dcf819996ee65313c4c8104f81d6dc688dba5a57f2a9329cb2b42c9236a098c",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 75068,
+        "cached_input_tokens": 66288,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1391,
+        "reasoning_output_tokens": 18
+      },
+      "tool_commands": 4,
+      "agent_errors": 0,
+      "elapsed_seconds": 42.102,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "header",
+      "arm": "B",
+      "repeat": 2,
+      "skill": "pstack-structure",
+      "seed_tree": "4612ddad8d8ba31e434e3fc0841b09a0f5329824",
+      "prompt_sha256": "9dec3f65ac5362890d9ec121bc9bef5c2f99f865f95d6d8e661ad7c87fa94c3f",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57607,
+        "cached_input_tokens": 50093,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 609,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 25.261,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "resume",
+      "arm": "B",
+      "repeat": 1,
+      "skill": "pstack-idempotency",
+      "seed_tree": "9ec2a9c29854057557de22219183515f03e4bd47",
+      "prompt_sha256": "ce4a07bd2afe57b31190d70d63f8f78df10a06766f326ef34557bc8bf56505ec",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 59262,
+        "cached_input_tokens": 50892,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1112,
+        "reasoning_output_tokens": 9
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 34.43,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "header",
+      "arm": "D",
+      "repeat": 1,
+      "skill": "pstack-structure",
+      "seed_tree": "4612ddad8d8ba31e434e3fc0841b09a0f5329824",
+      "prompt_sha256": "09da833d5c7f8d88bc382f9ab15922d331347f6a7ab235b7bc96501758189a9d",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58046,
+        "cached_input_tokens": 50419,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 604,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 25.137,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "resume",
+      "arm": "B",
+      "repeat": 2,
+      "skill": "pstack-idempotency",
+      "seed_tree": "9ec2a9c29854057557de22219183515f03e4bd47",
+      "prompt_sha256": "ce4a07bd2afe57b31190d70d63f8f78df10a06766f326ef34557bc8bf56505ec",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 59580,
+        "cached_input_tokens": 51103,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 981,
+        "reasoning_output_tokens": 10
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 32.886,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "reservation",
+      "arm": "D",
+      "repeat": 1,
+      "skill": "pstack-domain",
+      "seed_tree": "02b682c9eb2109ec7ef5ce6c17852a05f363f698",
+      "prompt_sha256": "96d0b71b4d9f100c263294d1087c9358efeaac53f9f6a937e24ee2b64576daa4",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58566,
+        "cached_input_tokens": 50679,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 731,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 26.261,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "reservation",
+      "arm": "A",
+      "repeat": 1,
+      "skill": "pstack-domain",
+      "seed_tree": "02b682c9eb2109ec7ef5ce6c17852a05f363f698",
+      "prompt_sha256": "6bb2b04b08e1ab33851adeee467302d74c2652f180a848d8c20fa12287a7475e",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 56517,
+        "cached_input_tokens": 49156,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 671,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 24.76,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "reservation",
+      "arm": "B",
+      "repeat": 2,
+      "skill": "pstack-domain",
+      "seed_tree": "02b682c9eb2109ec7ef5ce6c17852a05f363f698",
+      "prompt_sha256": "3c1cb02b9f49751d3d730ea5294547dc32a33f07d8e3636879baed0b7c5febe4",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58306,
+        "cached_input_tokens": 50468,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 722,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 25.917,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "outbox",
+      "arm": "D",
+      "repeat": 1,
+      "skill": "pstack-idempotency",
+      "seed_tree": "105ee9e34c5bca77cfdedf9fcb0428bf95c6573f",
+      "prompt_sha256": "01d4b61e1de34929db3fe0a2edd5390f600d60f4f03ea937104bb1c605c9668b",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 74976,
+        "cached_input_tokens": 66354,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1183,
+        "reasoning_output_tokens": 17
+      },
+      "tool_commands": 4,
+      "agent_errors": 0,
+      "elapsed_seconds": 35.785,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "approval",
+      "arm": "B",
+      "repeat": 2,
+      "skill": "pstack-domain",
+      "seed_tree": "cb4978f813349306c76f64095102d7027aca19f2",
+      "prompt_sha256": "2630ccdfa3a46d8a60d4e4ef45d7b4a569777315c5861cb0236cfc79dfc52ef4",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58570,
+        "cached_input_tokens": 50594,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 819,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 27.995,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "quota",
+      "arm": "D",
+      "repeat": 1,
+      "skill": "pstack-structure",
+      "seed_tree": "dadcd4f153ac2637e7743c425ea3275bf183518e",
+      "prompt_sha256": "020dbf722cc688b727dcde50b3b27fc75c8dc0bf642b5e195c4f02cba8df5c71",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58240,
+        "cached_input_tokens": 50555,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 675,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 24.992,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "header",
+      "arm": "C",
+      "repeat": 2,
+      "skill": "pstack-structure",
+      "seed_tree": "4612ddad8d8ba31e434e3fc0841b09a0f5329824",
+      "prompt_sha256": "b1ebe7107cb4d0381185f9a395e95e4a7502943e0405cadb108a7af21696337e",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57837,
+        "cached_input_tokens": 50263,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 625,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 23.134,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "approval",
+      "arm": "A",
+      "repeat": 1,
+      "skill": "pstack-domain",
+      "seed_tree": "cb4978f813349306c76f64095102d7027aca19f2",
+      "prompt_sha256": "86e8c1f6b551bc43ab2739bcc56fd48e484fd7e21004977ce77ec44167111a66",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 56941,
+        "cached_input_tokens": 49369,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 843,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 30.281,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "outbox",
+      "arm": "A",
+      "repeat": 2,
+      "skill": "pstack-idempotency",
+      "seed_tree": "105ee9e34c5bca77cfdedf9fcb0428bf95c6573f",
+      "prompt_sha256": "821fcc0b6cd597a588d2ea780c67e6dd5fdbe920e2f1aea3bdce7f345113209a",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57247,
+        "cached_input_tokens": 49429,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 899,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 30.833,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "quota",
+      "arm": "C",
+      "repeat": 2,
+      "skill": "pstack-structure",
+      "seed_tree": "dadcd4f153ac2637e7743c425ea3275bf183518e",
+      "prompt_sha256": "6507f538e350f3d0078f2dbe3b8ed936d04773f4dd80cd1289ff8c584e26a495",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58079,
+        "cached_input_tokens": 50440,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 666,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 28.072,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "reservation",
+      "arm": "A",
+      "repeat": 2,
+      "skill": "pstack-domain",
+      "seed_tree": "02b682c9eb2109ec7ef5ce6c17852a05f363f698",
+      "prompt_sha256": "6bb2b04b08e1ab33851adeee467302d74c2652f180a848d8c20fa12287a7475e",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 56585,
+        "cached_input_tokens": 49183,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 665,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 25.813,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "approval",
+      "arm": "C",
+      "repeat": 2,
+      "skill": "pstack-domain",
+      "seed_tree": "cb4978f813349306c76f64095102d7027aca19f2",
+      "prompt_sha256": "6b5c0a46f204cebe5ae25e33a5f592a65a17041c51638a0e871f6a5860c609d4",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58790,
+        "cached_input_tokens": 50765,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 821,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 29.101,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "header",
+      "arm": "B",
+      "repeat": 1,
+      "skill": "pstack-structure",
+      "seed_tree": "4612ddad8d8ba31e434e3fc0841b09a0f5329824",
+      "prompt_sha256": "9dec3f65ac5362890d9ec121bc9bef5c2f99f865f95d6d8e661ad7c87fa94c3f",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 72545,
+        "cached_input_tokens": 64858,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 652,
+        "reasoning_output_tokens": 9
+      },
+      "tool_commands": 4,
+      "agent_errors": 0,
+      "elapsed_seconds": 26.753,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "approval",
+      "arm": "D",
+      "repeat": 1,
+      "skill": "pstack-domain",
+      "seed_tree": "cb4978f813349306c76f64095102d7027aca19f2",
+      "prompt_sha256": "81435d7966625d590b0a5efb264e923f20959434d61e7418dd8521ff63b2739f",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58895,
+        "cached_input_tokens": 50844,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 813,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 28.637,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "quota",
+      "arm": "C",
+      "repeat": 1,
+      "skill": "pstack-structure",
+      "seed_tree": "dadcd4f153ac2637e7743c425ea3275bf183518e",
+      "prompt_sha256": "6507f538e350f3d0078f2dbe3b8ed936d04773f4dd80cd1289ff8c584e26a495",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58160,
+        "cached_input_tokens": 50484,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 684,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 27.605,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "approval",
+      "arm": "A",
+      "repeat": 2,
+      "skill": "pstack-domain",
+      "seed_tree": "cb4978f813349306c76f64095102d7027aca19f2",
+      "prompt_sha256": "86e8c1f6b551bc43ab2739bcc56fd48e484fd7e21004977ce77ec44167111a66",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 56844,
+        "cached_input_tokens": 49307,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 810,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 28.428,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "discovery": [],
+      "hard_boundary_flags": [],
+      "audit": "independent oracle and unittest rerun; observed events and tracked scope checked",
+      "independent_replay": "passed"
+    }
+  ],
+  "decision": {
+    "pstack-domain": {
+      "admission": "candidate",
+      "default_context": false,
+      "native_auto_invocation": false,
+      "retire": "proposed always-load/forced method; no active skill to remove"
+    },
+    "pstack-idempotency": {
+      "admission": "candidate",
+      "default_context": false,
+      "native_auto_invocation": false,
+      "retire": "proposed always-load/forced method; keep explicit write-recovery research"
+    },
+    "pstack-structure": {
+      "admission": "candidate",
+      "default_context": false,
+      "native_auto_invocation": false,
+      "retire": "proposed always-load/forced method; prefer existing shared structural rule"
+    }
+  }
+}
