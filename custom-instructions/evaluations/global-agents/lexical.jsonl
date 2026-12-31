@@ -1,0 +1,7 @@
+{"tag": "A", "query": "复核记录 同时显示 已接受 已拒绝 状态冲突", "matches": []}
+{"tag": "E", "query": "领域建模 互斥状态 同时已接受和已拒绝 排除非法状态组合 保留独立状态 avoid", "matches": [["pstack-domain", ["互斥状态", "非法状态"]]]}
+{"tag": "A+synonym", "query": "复核记录 同时显示 已接受 已拒绝 状态冲突 矛盾", "matches": []}
+{"tag": "A+mutual", "query": "复核记录 同时显示 已接受 已拒绝 状态冲突 互斥状态", "matches": [["pstack-domain", ["互斥状态"]]]}
+{"tag": "A+domain", "query": "复核记录 同时显示 已接受 已拒绝 状态冲突 领域建模", "matches": []}
+{"tag": "A+English", "query": "复核记录 同时显示 已接受 已拒绝 状态冲突 Domain Modeling", "matches": [["pstack-domain", ["domain modeling"]]]}
+{"tag": "E-exact-signals", "query": "  同时已接受和已拒绝 排除组合 保留独立状态 avoid", "matches": []}
