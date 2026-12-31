@@ -1,0 +1,11 @@
+{
+  "commit": "560402edfaa532ceefc2437dc0e2061104f16ac8",
+  "query_file_sha256": "006d54c448318c706a2311f88476a8b9e34807c61d59d3310c3e9d159b533da8",
+  "command": "python -m router.catalog find --query QUERY",
+  "nonempty": {
+    "PRD": ["matt-to-spec", "anthropic-doc-coauthoring"],
+    "数学证明": ["ars-research-reference"],
+    "上线": ["superpowers-verify", "anthropic-webapp-testing"],
+    "Playwright": ["anthropic-webapp-testing"]
+  }
+}

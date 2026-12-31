@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-10-27",
+  "reviewed_at": "2026-12-30",
   "entries": {
     "matt-to-spec": {
       "repository": "mattpocock/skills",
@@ -14,7 +14,8 @@
         "blob_sha": "f1dd2c09108dde1a5f56097cee8461b3ea834499",
         "content_sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
       },
-      "source_id": "gh-1148788086"
+      "source_id": "gh-1148788086",
+      "reviewed_at": "2026-10-27"
     },
     "matt-tdd": {
       "repository": "mattpocock/skills",
@@ -28,7 +29,8 @@
         "blob_sha": "f1dd2c09108dde1a5f56097cee8461b3ea834499",
         "content_sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
       },
-      "source_id": "gh-1148788086"
+      "source_id": "gh-1148788086",
+      "reviewed_at": "2026-10-27"
     },
     "matt-retro": {
       "repository": "mattpocock/skills",
@@ -42,7 +44,8 @@
         "blob_sha": "f1dd2c09108dde1a5f56097cee8461b3ea834499",
         "content_sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
       },
-      "source_id": "gh-1148788086"
+      "source_id": "gh-1148788086",
+      "reviewed_at": "2026-10-27"
     },
     "superpowers-verify": {
       "repository": "obra/superpowers",
@@ -56,7 +59,8 @@
         "blob_sha": "abf0390320aa14406af7a520b9b0739fdda9bf08",
         "content_sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
       },
-      "source_id": "gh-1073224795"
+      "source_id": "gh-1073224795",
+      "reviewed_at": "2026-10-27"
     },
     "superpowers-debug": {
       "repository": "obra/superpowers",
@@ -70,7 +74,8 @@
         "blob_sha": "abf0390320aa14406af7a520b9b0739fdda9bf08",
         "content_sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
       },
-      "source_id": "gh-1073224795"
+      "source_id": "gh-1073224795",
+      "reviewed_at": "2026-10-27"
     },
     "anthropic-frontend": {
       "repository": "anthropics/skills",
@@ -84,7 +89,8 @@
         "blob_sha": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
         "content_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
       },
-      "source_id": "gh-1061953414"
+      "source_id": "gh-1061953414",
+      "reviewed_at": "2026-10-27"
     },
     "anthropic-webapp-testing": {
       "repository": "anthropics/skills",
@@ -98,7 +104,8 @@
         "blob_sha": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
         "content_sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362"
       },
-      "source_id": "gh-1061953414"
+      "source_id": "gh-1061953414",
+      "reviewed_at": "2026-10-27"
     },
     "anthropic-doc-coauthoring": {
       "repository": "anthropics/skills",
@@ -107,7 +114,8 @@
       "blob_sha": "a5a69839ef4a161131d80b6daef10037a9686f4a",
       "content_sha256": "2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4",
       "read_scope": "完整入口文件已取回；审阅 frontmatter 与正文重点；未审阅全部引用、脚本或传递依赖。",
-      "source_id": "gh-1061953414"
+      "source_id": "gh-1061953414",
+      "reviewed_at": "2026-10-27"
     },
     "humanizer": {
       "repository": "blader/humanizer",
@@ -121,7 +129,8 @@
         "blob_sha": "625297fb778f32eb39d3a5b97e3e3b611b7304d6",
         "content_sha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96"
       },
-      "source_id": "gh-1136666433"
+      "source_id": "gh-1136666433",
+      "reviewed_at": "2026-10-27"
     },
     "anatomy": {
       "repository": "wheresryan22/anatomy",
@@ -135,7 +144,8 @@
         "blob_sha": "aa20733917ffc919b6b04834e6a6e22909df7c76",
         "content_sha256": "87c078ab9d90a3044f359e6b563d4e6afea7aa060897cf4f21618687b3856796"
       },
-      "source_id": "gh-1410124849"
+      "source_id": "gh-1410124849",
+      "reviewed_at": "2026-10-27"
     },
     "ars-research-reference": {
       "repository": "Imbad0202/academic-research-skills-codex",
@@ -144,7 +154,53 @@
       "blob_sha": "1e2f8abc142f9ded85f20016916b2cca03822dc0",
       "content_sha256": "5922ab7d20f251f4568694b4ebefbe89e04eecf42e332a0a22fd371b719ba38a",
       "read_scope": "完整入口文件已取回；审阅 frontmatter 与正文重点；未审阅全部引用、脚本或传递依赖。",
-      "source_id": "gh-1220899692"
+      "source_id": "gh-1220899692",
+      "reviewed_at": "2026-10-27"
+    },
+    "pstack-domain": {
+      "repository": "cursor/plugins",
+      "path": "pstack/skills/principle-model-the-domain/SKILL.md",
+      "blob_sha": "88ba012f47bd51b2db0758c657610d56f871e1ba",
+      "content_sha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
+      "commit_sha": "af458a9b16b38f5777f6961c27cd628910380dfa",
+      "read_scope": "完整读取叶子入口和 pstack/LICENSE；未运行插件、脚本或真实宿主测试。",
+      "license_read": {
+        "path": "pstack/LICENSE",
+        "blob_sha": "6b5400237fdf6545be0b8fae370d6f2fcff8fb25",
+        "content_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e"
+      },
+      "source_id": "gh-1140229822",
+      "reviewed_at": "2026-12-30"
+    },
+    "pstack-idempotency": {
+      "repository": "cursor/plugins",
+      "path": "pstack/skills/principle-make-operations-idempotent/SKILL.md",
+      "blob_sha": "7c61fe4b203bfae1de7db570af4c57fd0ba0a3d3",
+      "content_sha256": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5",
+      "commit_sha": "af458a9b16b38f5777f6961c27cd628910380dfa",
+      "read_scope": "完整读取叶子入口和 pstack/LICENSE；未运行插件、脚本或真实宿主测试。",
+      "license_read": {
+        "path": "pstack/LICENSE",
+        "blob_sha": "6b5400237fdf6545be0b8fae370d6f2fcff8fb25",
+        "content_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e"
+      },
+      "source_id": "gh-1140229822",
+      "reviewed_at": "2026-12-30"
+    },
+    "pstack-structure": {
+      "repository": "cursor/plugins",
+      "path": "pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "blob_sha": "4a96f77fe70e36cb030f9c5efa142f66877bf58a",
+      "content_sha256": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9",
+      "commit_sha": "af458a9b16b38f5777f6961c27cd628910380dfa",
+      "read_scope": "完整读取叶子入口和 pstack/LICENSE；未运行插件、脚本或真实宿主测试。",
+      "license_read": {
+        "path": "pstack/LICENSE",
+        "blob_sha": "6b5400237fdf6545be0b8fae370d6f2fcff8fb25",
+        "content_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e"
+      },
+      "source_id": "gh-1140229822",
+      "reviewed_at": "2026-12-30"
     }
   }
 }

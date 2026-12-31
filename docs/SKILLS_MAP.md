@@ -2,6 +2,8 @@
 
 Skills Map 是技能储备目录，用于按任务发现候选、判断适配成本和追溯来源。入口为 [地图](../catalog/skills/README.md)。目录不进入活动执行包，不安装技能，不执行上游脚本。
 
+[渐进式披露设计与验收](SKILL_DISCLOSURE.md) · [pstack 上游调查](PSTACK.md)。设计中的后续阶段不代表已发布能力。
+
 ## 当前实现
 
 - GitHub 收藏通过公开 REST API 采集；原始响应只在采集环境暂存，仓库保留精简元数据快照。
@@ -84,3 +86,36 @@ python -m unittest discover -s tests -v
 ```
 
 目录检查覆盖来源快照一致性、条目身份、来源读取记录、路由关联和生成文档是否过期。编译器拒绝 catalog/ 路径进入指令图。检查不会联网证明远程文件仍可访问，也不能证明外部代码安全、许可证适用范围或技能效果。实际验收见 [QA 记录](qa/skills-map.md)。
+
+## 渐进式披露试验
+
+首批人工纳入的来源为收藏快照中已有的 cursor/plugins。精选增加 3 项，当前总量见[生成地图](../catalog/skills/README.md)。入口需显式调用，旧 find 的分词规则不变。维护者按任务描述查看摘要，然后用 ID 查单项证据。
+
+```sh
+python -m router.catalog suggest --query '定位根因并防止重试时重复写入'
+python -m router.catalog show pstack-idempotency
+```
+
+预期命中幂等恢复与根因排查。摘要最多列 3 个命中短语，结果默认 3 条，可用 --limit 指定 1 至 5 条。total 为截断前总数。--stage 和 --project 限定候选集合，未绑定项目的条目不会出现在限定项目的结果里。候选详情包含固定上游 URL 与审阅路径，不能直接进入执行包。
+
+在 entries.yaml 为每个候选维护可选的 signals 和 exclude_signals 短语列表。排除信号优先，其他情况比较 ID、名称和触发短语。完全一致的名称或 ID 优先，再按不同信号数降序和 ID 升序排列。英文检查词边界，近距离否定只做启发式过滤。没有向量服务或自动选择。自然语言改写可能漏选，仍可用 find 或地图查阅。新增来源以快照内的数字 ID 登记 discovery 为 manual，保留原始快照，重新 render 和 check。
+
+### 按计划摘读本地技能
+
+以下 Bash 示例在同一份检出上分两次调用 CLI。需要 Python 3.11+ 和 PyYAML。声明 github-read 仅用于演示编译条件。
+
+```bash
+args=(--project academic-research --mode math --task '复核推导' --capability github-read)
+index=$(python -m router skill-index "${args[@]}") || exit $?
+printf '%s\n' "$index"
+digest=$(printf '%s' "$index" | python -c 'import json,sys; print(json.load(sys.stdin)["plan_sha256"])')
+python -m router skill-read "${args[@]}" --skill audit-mathematical-rigor --plan-sha256 "$digest"
+```
+
+索引返回已选技能的 ID、路径和 SHA-256。读取时重新编译计划，比较 plan_sha256 和目标文件摘要，仅返回一个技能。指纹绑定编译结果，不充当授权令牌，也不区分解析到同一计划的任务措辞。用同一源 SHA 和相同参数重放。工作树变化后重新获取清单。该接口用于检查单份材料，不能省略公共规则和其他必需依赖。
+
+* 缺少工具或模式待选时返回 2 和空技能列表。
+* 候选 ID、其他项目或阶段的技能、失效指纹、锁漂移均拒绝读取。无效输入或配置错误返回 1。
+* 正常摘读返回 0，保留 mutations_authorized=false 和 behavioral_verification=not-run。
+
+[回放与验收结果](qa/skill-disclosure.md)

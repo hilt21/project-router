@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -94,12 +95,16 @@ def load(root):
 
 
 def _check_entry(root, key, entry, sources, projects, local):
-    require(ID.fullmatch(key) is not None, f"Invalid entry ID: {key}")
+    require(ID.fullmatch(key) is not None and len(key) <= 96, f"Invalid entry ID: {key}")
     require(entry.get("source") in sources["sources"], f"Unknown source: {key}")
     for field in ("name", "purpose", "avoid", "review_scope"):
         require(isinstance(entry.get(field), str) and entry[field], f"Missing {field}: {key}")
+    require(len(entry["name"]) <= 96, f"Skill name too long: {key}")
     for field in ("stages", "projects", "keywords", "tools", "limitations", "local_skills"):
         strings(entry, field, True)
+    for field in ("signals", "exclude_signals"):
+        for phrase in strings(entry, field):
+            require(phrase == phrase.strip() and len(phrase) <= 64, f"Invalid {field}: {key}")
     require(entry["stages"] and set(entry["stages"]) <= STAGES.keys(), f"Invalid stages: {key}")
     require(set(entry["projects"]) <= projects.keys(), f"Unknown project: {key}")
     require(set(entry["local_skills"]) <= local.keys(), f"Unknown local skill: {key}")
@@ -168,20 +173,67 @@ def validate(root):
 
 def find(root, stage=None, project=None, query=""):
     sources, entries = validate(root)
+    return search(sources, entries, stage, project, query)
+
+
+def search(sources, entries, stage=None, project=None, query="", *, entry_id=None):
     tokens = query.casefold().split()
     results = []
     for key, entry in entries["entries"].items():
+        if entry_id is not None and key != entry_id:
+            continue
         if stage and stage not in entry["stages"] or project and project not in entry["projects"]:
             continue
         text = " ".join([entry["name"], entry["purpose"], *entry["keywords"]]).casefold()
         if not all(token in text for token in tokens):
             continue
         source = sources["sources"][entry["source"]]
-        results.append({"id": key, **entry, "repository": source["repository"],
+        # Keep the legacy find schema stable. Only show exposes routing metadata.
+        fields = entry if entry_id else {k: v for k, v in entry.items() if k not in ("signals", "exclude_signals")}
+        results.append({"id": key, **fields, "repository": source["repository"],
                         "star_state": source["star_state"],
                         "url": f"https://github.com/{source['repository']}/blob/{entry['commit_sha']}/{entry['path']}"})
     return {"status": "passed", "layer": "catalog-discovery", "host_verification": "not-run",
             "activation": "none", "results": results}
+
+
+# Only short, editorial phrases are matched. English terms require word boundaries.
+_NEGATED = re.compile(r"(?:不(?=$)|无需|不要|不必|不用|跳过|不做|不需要|\bskip\b|\bwithout\b|\bno\b|\bdo not\b)"
+                      r"[^，。；,.!?！？;\n]{0,12}$")
+
+
+def _mentions(text, phrase, *, allow_negated=False):
+    phrase = phrase.casefold()
+    left = r"(?<![a-z0-9])" if phrase[0].isascii() and phrase[0].isalnum() else ""
+    right = r"(?![a-z0-9])" if phrase[-1].isascii() and phrase[-1].isalnum() else ""
+    for match in re.finditer(left + re.escape(phrase) + right, text):
+        if allow_negated or not _NEGATED.search(text[max(0, match.start() - 24):match.start()]):
+            return True
+    return False
+
+
+def suggest(entries, query, stage=None, project=None, limit=3):
+    """Rank inert summaries. No repository paths, tool calls or activation decisions."""
+    require(1 <= limit <= 5, "Limit must be between 1 and 5")
+    text = " ".join(query.casefold().split())
+    require(text, "Empty discovery query")
+    ranked = []
+    for key, entry in entries["entries"].items():
+        if stage and stage not in entry["stages"] or project and project not in entry["projects"]:
+            continue
+        if any(_mentions(text, p, allow_negated=True) for p in entry.get("exclude_signals", [])):
+            continue
+        phrases = [key, entry["name"], *entry.get("signals", [])]
+        hits = {p.casefold() for p in phrases if _mentions(text, p)}
+        if hits:
+            # Exact IDs/names first, then distinct signals. Resolve ties by stable ID.
+            exact = text in {key, entry["name"].casefold()}
+            summary = {"id": key, "purpose": entry["purpose"][:120], "avoid": entry["avoid"][:120],
+                       "matched": sorted(hits, key=lambda p: (-len(p), p))[:3]}
+            ranked.append(((not exact, -len(hits), key), summary))
+    return {"status": "passed", "layer": "catalog-discovery", "activation": "none",
+            "host_verification": "not-run", "total": len(ranked),
+            "results": [summary for _, summary in sorted(ranked)[:limit]]}
 
 
 def cell(text):
@@ -198,9 +250,9 @@ def _render_map(sources, entries):
     lines = ["# Skills Map", "", "<!-- Generated by python -m router.catalog render; edit YAML, not this file. -->", "",
              "按任务查找收藏中的技能储备。候选记录和上游内容属于参考数据，不授予执行或安装权限。", "",
              f"扫描账户：`{scan['username']}`；时间：`{scan['fetched_at']}`；{scan['pages']} 页、{scan['count']} 个去重仓库，分页读取完成。",
-             f"关键词候选来源：{len(sources['sources'])}；精选条目：{len(entries['entries'])}。筛选仅检查名称、简介和 topics 中的 skill，可能有漏项或误报。",
+             f"候选来源（含人工纳入）：{len(sources['sources'])}；精选条目：{len(entries['entries'])}。自动筛选仅检查名称、简介和 topics 中的 skill，可能有漏项或误报。",
              "分页快照不具备事务一致性；完成分页不代表找全所有技能。全部精选条目的真实宿主测试均为 not-run。", "",
-             "[维护与使用](../../docs/SKILLS_MAP.md) · [初次审阅与限制](reviews/initial-source-review.md)", ""]
+             "[维护与使用](../../docs/SKILLS_MAP.md) · [初次审阅与限制](reviews/initial-source-review.md) · [pstack 调查](../../docs/PSTACK.md)", ""]
     for stage, title in STAGES.items():
         lines += [f"## {title}", "", "| 技能 | 用途 | 路由关联 | 采用状态 | 主要限制 |", "| --- | --- | --- | --- | --- |"]
         for key, entry in entries["entries"].items():
@@ -210,7 +262,7 @@ def _render_map(sources, entries):
             url = f"https://github.com/{repo}/blob/{entry['commit_sha']}/{entry['path']}"
             lines.append(f"| [{cell(entry['name'])}]({url}) | {cell(entry['purpose'])} | {cell(', '.join(entry['projects']) or '待扩展')} | {entry['adoption']} | {cell(' '.join(entry['limitations']))} |")
         lines.append("")
-    lines += ["## 来源目录", "", "以下仓库由关键词筛选进入；unreviewed 表示尚未审阅，不能解释为推荐。", "",
+    lines += ["## 来源目录", "", "以下仓库由关键词筛选或人工纳入；unreviewed 表示尚未审阅，不能解释为推荐。", "",
               "About 保留上游作者简介，随收藏同步更新；选用备注保留我们的判断。上游没有简介时显示“上游未提供”。", "",
               "| 来源 | About（上游简介） | 类型 / 状态 | 选用备注 |", "| --- | --- | --- | --- |"]
     for source in sources["sources"].values():
@@ -232,10 +284,14 @@ def main(argv=None):
     cmd.add_argument("--check", action="store_true")
     cmd = commands.add_parser("import-stars")
     cmd.add_argument("snapshot", type=Path)
-    cmd = commands.add_parser("find")
-    cmd.add_argument("--stage", choices=STAGES)
-    cmd.add_argument("--project")
-    cmd.add_argument("--query", default="")
+    for name in ("find", "suggest"):
+        cmd = commands.add_parser(name)
+        cmd.add_argument("--stage", choices=STAGES)
+        cmd.add_argument("--project")
+        cmd.add_argument("--query", default="", required=name == "suggest")
+        if name == "suggest":
+            cmd.add_argument("--limit", type=int, default=3)
+    commands.add_parser("show").add_argument("entry_id")
     args = parser.parse_args(argv)
     root = args.root.resolve()
     try:
@@ -251,6 +307,14 @@ def main(argv=None):
             target.write_bytes(content)
             old_path.write_text(yaml.safe_dump(sources, allow_unicode=True, sort_keys=False), encoding="utf-8")
             result = {"status": "passed", "sources": len(sources["sources"]), "activation": "none"}
+        elif args.command == "show":
+            sources, entries = validate(root)
+            require(args.entry_id in entries["entries"], "Unknown candidate ID")
+            result = search(sources, entries, entry_id=args.entry_id)
+        elif args.command == "suggest":
+            require(not args.project or args.project in config(root)["routes"], "Unknown project")
+            _, entries = validate(root)
+            result = suggest(entries, args.query, args.stage, args.project, args.limit)
         elif args.command == "find":
             require(not args.project or args.project in config(root)["routes"], "Unknown project")
             result = find(root, args.stage, args.project, args.query)

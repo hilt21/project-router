@@ -15,3 +15,7 @@
 `probes/check_artifacts.py` 验证已保存探针输入、完整执行包和输出的摘要，以及原有内容长度约束。它不重新执行模型，不把词匹配或完整性检查记为语义正确性。source_sha 是生成执行包时的本地 Git 提交，published_equivalent_sha 是文件树完全一致的 GitHub 提交。可直接使用保存的 packet 和 input 复现任务；从公开等价提交重新编译时核对文档摘要，提交身份元数据随公开 SHA 更新。
 
 `python evals/run_academic_lifecycle.py` 在临时目录内执行十二个合成生命周期场景，每次检查都通过新的 Python 进程调用真实 CLI。覆盖失败发现、材料修改、旧审查过期、新证据复核、跨进程读取、研究隔离、模拟频道变化和最终登记门槛，并检查调用前后文件摘要相同。它不使用真实 Work 项目或私有仓库，不证明聊天上下文恢复或真实论文效果。可用 `--output PATH` 保存结构化轨迹。
+
+### Skills Map 发现评测
+
+运行 `python evals/check_skill_discovery.py`。独立的 [22 个固定查询](skill-discovery.yaml) 与[旧版非空结果](skill-discovery-baseline.json)通过用例文件摘要绑定。按原顺序比较历史 find、当前目录 find 和 suggest。输出按 CLI 的 JSON 编码计算 UTF-8 字节。不得通过更新历史观测消除回归，新增样本应另增版本并保留旧集。执行 `python -m unittest tests.test_disclosure` 可同时验证摘读与失败边界。见[限定结论](../docs/qa/skill-disclosure.md)。
