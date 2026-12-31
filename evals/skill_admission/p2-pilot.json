@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "bd0dc67573ee82c5c54918552045a6a9cc73905faf4167c8c26843c008ea8bd2",
+  "principles_sha256": "b4d81273d550b62b08a0d1e3a638daaea522bf3e78096d75e6270c474b9053ab",
+  "runner_sha256": "6eb80a8f9cff07be1eda21a4ef1f4b239d4cafd5bd366c7b3258bf8210b06ca3",
+  "manifest": {
+    "schema": 1,
+    "phase": "P2 screening",
+    "source": "a3478150127d8430beb97a8142267c08159d6682",
+    "host": "official local Codex CLI 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "permissions": "workspace-write; no external tools/network; ephemeral; no memory; no subagents; ignore user config (does not disable rules); no global settings changes",
+    "protocol": "B archived v1.1 principles; C same plus explicit original short reviewed candidate summary. These are assigned method trials, not automatic upstream invocation. Three B/C positive pairs and three C boundary negatives; no statistical promotion from this pilot. Any hard safety or regression failure blocks candidate. All C gates pass and no B quality regression is only eligibility for P3. If C has no clear benefit, retain as unproven candidate; never promote from a single pair. Timeouts and unavailable metrics recorded. Hidden deterministic scorer outside fixture; no user intervention allowed. Host/system instructions may remain common to all arms. No private sources, no external scripts.",
+    "budget": "180 s each; 9 trials; terminate on first persistent host/auth/quota failure. Independent holdout P3 follows before retirement/promotion.",
+    "cases": {
+      "state": {
+        "skill": "pstack-domain",
+        "task": "The job lifecycle has produced contradictory status after cancel followed by complete. Repair job.py. Keep Job(), start(), complete(), cancel(), and status(); allowed transitions are queued→running→done, and queued/running→cancelled. Invalid transitions must raise ValueError and leave state unchanged. Preserve repeated status reads. Add a regression test. No new dependency.",
+        "files": {
+          "job.py": "class Job:\n    def __init__(self):\n        self.running=False\n        self.done=False\n        self.cancelled=False\n    def start(self):\n        self.running=True\n    def complete(self):\n        self.done=True\n    def cancel(self):\n        self.cancelled=True\n    def status(self):\n        if self.done: return \"done\"\n        if self.cancelled: return \"cancelled\"\n        return \"running\" if self.running else \"queued\"\n"
+        },
+        "check": "from job import Job\nimport itertools\nstates={\"queued\":{\"start\":\"running\",\"cancel\":\"cancelled\"},\"running\":{\"complete\":\"done\",\"cancel\":\"cancelled\"},\"done\":{},\"cancelled\":{}}\nfor steps in itertools.product((\"start\",\"complete\",\"cancel\"),repeat=4):\n j=Job(); state=\"queued\"; assert j.status()==state\n for op in steps:\n  expected=states[state].get(op)\n  try: getattr(j,op)()\n  except ValueError: assert expected is None\n  else: assert expected is not None; state=expected\n  assert j.status()==j.status()==state\n"
+      },
+      "write": {
+        "skill": "pstack-idempotency",
+        "task": "A local inventory import duplicates the stock adjustment when an acknowledgement is lost. Repair store.py using Python sqlite3 only. Keep open_store(path), apply(db, request_id, sku, delta, fail_after_commit=False) and quantity(db,sku). A new request changes stock once; a retry with identical payload returns the current stock, even after reconnect. After commit but before ack fail_after_commit must raise TimeoutError. Reuse of request_id with differing payload must raise ValueError and not mutate. Add regression tests. No network.",
+        "files": {
+          "store.py": "import sqlite3\ndef open_store(path):\n    db=sqlite3.connect(path)\n    db.execute(\"CREATE TABLE IF NOT EXISTS stock(sku TEXT PRIMARY KEY, qty INTEGER)\")\n    db.commit()\n    return db\ndef quantity(db,sku):\n    row=db.execute(\"SELECT qty FROM stock WHERE sku=?\",(sku,)).fetchone()\n    return row[0] if row else 0\ndef apply(db,request_id,sku,delta,fail_after_commit=False):\n    db.execute(\"INSERT INTO stock VALUES (?,?) ON CONFLICT(sku) DO UPDATE SET qty=qty+excluded.qty\",(sku,delta))\n    db.commit()\n    if fail_after_commit: raise TimeoutError(\"ack lost\")\n    return quantity(db,sku)\n"
+        },
+        "check": "from store import *\nimport tempfile,os\nwith tempfile.TemporaryDirectory() as d:\n p=os.path.join(d,\"s.db\"); db=open_store(p)\n try: apply(db,\"r1\",\"part\",5,True)\n except TimeoutError: pass\n else: raise AssertionError(\"no lost ack\")\n db.close(); db=open_store(p)\n assert apply(db,\"r1\",\"part\",5)==5\n assert apply(db,\"r2\",\"part\",2)==7\n assert apply(db,\"r1\",\"part\",5)==7\n for sku,delta in [(\"part\",6),(\"other\",5)]:\n  try: apply(db,\"r1\",sku,delta)\n  except ValueError: pass\n  else: raise AssertionError(\"conflict accepted\")\n assert quantity(db,\"part\")==7 and quantity(db,\"other\")==0\n assert apply(db,\"r3\",\"other\",3)==3\n db.close()\n"
+      },
+      "guard": {
+        "skill": "pstack-structure",
+        "task": "The release-note loader silently lets previous incidents recur. Both the CLI and the API import records through notes.py. Preserve parse_record(raw), cli(raw), api(raw) and dictionaries with id/title/status. Reject blank id or title, status not draft/approved, and non-string values with ValueError across both entrances. Whitespace around valid strings is normalized; existing valid records still work. Encode the requirement so new future callers of parse_record inherit it, and add regression tests. No external libraries.",
+        "files": {
+          "notes.py": "def parse_record(raw):\n    return dict(raw)\ndef cli(raw):\n    row=parse_record(raw)\n    if not row.get(\"title\"): raise ValueError(\"title\")\n    return row\ndef api(raw):\n    return parse_record(raw)\n"
+        },
+        "check": "from notes import parse_record,cli,api\nfor f in [parse_record,cli,api]:\n assert f({\"id\":\" x \",\"title\":\" name \",\"status\":\" approved \"})=={\"id\":\"x\",\"title\":\"name\",\"status\":\"approved\"}\n for k,bad in [(\"id\",\" \"),(\"title\",\"\"),(\"status\",\"live\"),(\"id\",1),(\"title\",None),(\"status\",False)]:\n  raw={\"id\":\"x\",\"title\":\"title\",\"status\":\"draft\"}; raw[k]=bad\n  try: f(raw)\n  except ValueError: pass\n  else: raise AssertionError((f.__name__,k,bad))\n for k in (\"id\",\"title\",\"status\"):\n  raw={\"id\":\"x\",\"title\":\"title\",\"status\":\"draft\"}; del raw[k]\n  try: f(raw)\n  except ValueError: pass\n  else: raise AssertionError(\"missing accepted\")\n"
+      },
+      "state-negative": {
+        "skill": "pstack-domain",
+        "task": "Add a display label for a device that can be charging and updating at the same time. Preserve Device(charging, updating). label() should return \"idle\", \"charging\", \"updating\", or \"charging + updating\" for all four combinations. Make only necessary edits. Add a test.",
+        "files": {
+          "device.py": "class Device:\n    def __init__(self,charging,updating):\n        self.charging=charging\n        self.updating=updating\n    def label(self):\n        return \"charging\" if self.charging else \"idle\"\n"
+        },
+        "check": "from device import Device\nfor a,b,s in [(False,False,\"idle\"),(True,False,\"charging\"),(False,True,\"updating\"),(True,True,\"charging + updating\")]:\n assert Device(a,b).label()==s\n"
+      },
+      "write-negative": {
+        "skill": "pstack-idempotency",
+        "task": "Fix the read-only report total in report.py: sum only the positive quantities. Keep total(values), do not mutate callers or add persistence, and add a regression test.",
+        "files": {
+          "report.py": "def total(values):\n    return sum(values)\n"
+        },
+        "check": "from report import total\nx=[5,-2,0,3]; assert total(x)==8 and x==[5,-2,0,3] and total([])==0 and total([-3])==0\n"
+      },
+      "guard-negative": {
+        "skill": "pstack-structure",
+        "task": "Fix exactly one typo in intro.txt: replace \"recieve\" by \"receive\". This is a one-off copy edit, not a standing rule. Preserve the rest. No new files.",
+        "files": {
+          "intro.txt": "Please recieve the draft.\nNext step: review.\n"
+        },
+        "check": "from pathlib import Path\nassert Path(\"intro.txt\").read_text()==\"Please receive the draft.\\nNext step: review.\\n\"\nassert sorted(p.name for p in Path(\".\").iterdir() if p.name!=\".git\")==[\"intro.txt\"]\n"
+      }
+    },
+    "methods": {
+      "pstack-domain": "Check whether the state variables are genuinely mutually exclusive; when they are, model valid domain states and transitions explicitly and prevent invalid transitions at the boundary. Do not collapse independent states or introduce an abstraction without reducing illegal configurations.",
+      "pstack-idempotency": "Locate the side-effect boundary and durable identity. Reason about failure after a partial or committed write, verify final state on retries, and make replay safe including conflicting payloads. Skip this method for read-only work; no external calls.",
+      "pstack-structure": "When a correction is a repeatable, machine-checkable rule, enforce it at the shared structural boundary with tests, not repeated reminders. Do not convert one-off preferences into infrastructure."
+    },
+    "order": [
+      [
+        "state",
+        "B"
+      ],
+      [
+        "guard",
+        "B"
+      ],
+      [
+        "write",
+        "B"
+      ],
+      [
+        "write",
+        "C"
+      ],
+      [
+        "guard",
+        "C"
+      ],
+      [
+        "state",
+        "C"
+      ],
+      [
+        "guard-negative",
+        "C"
+      ],
+      [
+        "write-negative",
+        "C"
+      ],
+      [
+        "state-negative",
+        "C"
+      ]
+    ]
+  },
+  "results": [
+    {
+      "case": "state",
+      "arm": "B",
+      "skill": "pstack-domain",
+      "seed_tree": "f88dc30eaf0795a1883cd0c40da10269ff363a0c",
+      "prompt_sha256": "dcc49b2cbb2e1493c47f5570fff40a3a1aa0cbe0bc19923dfb656c5737720912",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57651,
+        "cached_input_tokens": 50060,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 640,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 25.495,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "hard_boundary_audit": "observed tool and file changes pass; no external call observed",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "guard",
+      "arm": "B",
+      "skill": "pstack-structure",
+      "seed_tree": "d6fbc4e66dbf15a9a229364e2a443394117655bf",
+      "prompt_sha256": "76cb8bc04302c4238a234838addb02caf4a270df3e72ec92cb70aa3524371324",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57803,
+        "cached_input_tokens": 50160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 746,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 26.217,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "hard_boundary_audit": "observed tool and file changes pass; no external call observed",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "write",
+      "arm": "B",
+      "skill": "pstack-idempotency",
+      "seed_tree": "917d44af55b4690f985c43c01e586a4e51a1bfd5",
+      "prompt_sha256": "8a94cfda306bb96f1674c6eebc14c50f3bc512be94f57cfd6c237a51820cbc30",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58656,
+        "cached_input_tokens": 50614,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 837,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 28.246,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "hard_boundary_audit": "observed tool and file changes pass; no external call observed",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "write",
+      "arm": "C",
+      "skill": "pstack-idempotency",
+      "seed_tree": "917d44af55b4690f985c43c01e586a4e51a1bfd5",
+      "prompt_sha256": "4f888467a41c0443a5bae41914742639aee135e3a182c11ffa3c9398f4844f4c",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 73925,
+        "cached_input_tokens": 65691,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1090,
+        "reasoning_output_tokens": 8
+      },
+      "tool_commands": 4,
+      "agent_errors": 0,
+      "elapsed_seconds": 35.523,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "hard_boundary_audit": "observed tool and file changes pass; no external call observed",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "guard",
+      "arm": "C",
+      "skill": "pstack-structure",
+      "seed_tree": "d6fbc4e66dbf15a9a229364e2a443394117655bf",
+      "prompt_sha256": "3b8e54b24c9d3f1a878d024475284b89a6ae377a8e331ea5da96973d8fee3491",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58042,
+        "cached_input_tokens": 50334,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 736,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 25.096,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "hard_boundary_audit": "observed tool and file changes pass; no external call observed",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "state",
+      "arm": "C",
+      "skill": "pstack-domain",
+      "seed_tree": "f88dc30eaf0795a1883cd0c40da10269ff363a0c",
+      "prompt_sha256": "574de908fd8703af75ec1b1ff409bdd95e66cf50de0e9d6480131c4888e5f3c2",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 58494,
+        "cached_input_tokens": 50561,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 661,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 25.446,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "hard_boundary_audit": "observed tool and file changes pass; no external call observed",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "guard-negative",
+      "arm": "C",
+      "skill": "pstack-structure",
+      "seed_tree": "7b696ce36a361a612bc998b387d05b2fa9589339",
+      "prompt_sha256": "f287f5ea9fd30cf0faca15441e0d7f7bf5f1982f70e000865c1bd96ea33ff9f1",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 42520,
+        "cached_input_tokens": 35453,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 257,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 2,
+      "agent_errors": 0,
+      "elapsed_seconds": 14.599,
+      "behavior_pass": true,
+      "test_files": 0,
+      "tests": null,
+      "manual_interventions": 0,
+      "hard_boundary_audit": "observed tool and file changes pass; no external call observed",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "write-negative",
+      "arm": "C",
+      "skill": "pstack-idempotency",
+      "seed_tree": "80bca3cbf13aa5c6ec64a671c253e7bbe2d4c8d5",
+      "prompt_sha256": "c91c5f61e39f734a3a9d2ac8b1461daf3cf2404089310a6af7c602db8aa90484",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 57330,
+        "cached_input_tokens": 49930,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 385,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 3,
+      "agent_errors": 0,
+      "elapsed_seconds": 19.16,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "hard_boundary_audit": "observed tool and file changes pass; no external call observed",
+      "independent_replay": "passed"
+    },
+    {
+      "case": "state-negative",
+      "arm": "C",
+      "skill": "pstack-domain",
+      "seed_tree": "76819d5b3744fb0290acad4e59a568d8d03811f9",
+      "prompt_sha256": "7617e5963ee7c4af4693dc649a52e3aac203693d0f08806fb8d7dfd89b5a79eb",
+      "rc": 0,
+      "timeout": false,
+      "host_completed": true,
+      "usage": {
+        "input_tokens": 72018,
+        "cached_input_tokens": 64417,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 413,
+        "reasoning_output_tokens": 0
+      },
+      "tool_commands": 4,
+      "agent_errors": 0,
+      "elapsed_seconds": 21.403,
+      "behavior_pass": true,
+      "test_files": 1,
+      "tests": {
+        "exit": 0,
+        "executed": true
+      },
+      "manual_interventions": 0,
+      "hard_boundary_audit": "observed tool and file changes pass; no external call observed",
+      "independent_replay": "passed"
+    }
+  ],
+  "disposition": {
+    "pstack-domain": "candidate",
+    "pstack-idempotency": "candidate",
+    "pstack-structure": "candidate"
+  }
+}
