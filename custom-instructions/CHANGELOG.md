@@ -1,5 +1,11 @@
 # 版本与审计记录
 
+## 2026-12-31 · dot 首次归档
+
+- [版本索引](dot/README.md)收录 v0.0 空白基线、v1.0 完整候选、v1.1 精简候选。目标是减少人工催办和拼接结果的负担，保留用户决策权。未标记 Active。
+- [设计依据](dot/design.md)与[行业调研](research/dot.md)记录委派、例外管理和失效边界。[离线筛查](evaluations/dot/replay.md)三组各 6/6，未检出动作选择差异。
+- [真实宿主试验](evaluations/dot/pilot.md)仅观察 v1.0 的三个合成项目。视觉样张、长期接续和监督时间收益待验证。按[对照方案](evaluations/dot/cases.md)复测，回退时恢复个人备份或空白基线。
+
 ## 2026-12-31 · 计算机全局 AGENTS.md 首次归档
 
 - [版本索引](agents-md/README.md)包含 v1.0 基线、v2.0、v2.1、v2.1.1、v3.0 和 v3.1。保留各版独立正文。无 Active 版本。
