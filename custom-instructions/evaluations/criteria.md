@@ -4,6 +4,8 @@
 
 计算机全局 AGENTS.md 使用[独立行为评价与消融方案](global-agents/cases.md)。已有的[模型筛查](global-agents/pilot.md)采用单独分组，结果分开统计。
 
+dot 按[完整项目情境](dot/cases.md)评价交付质量、授权边界和监督时间。[离线动作选择](dot/replay.md)与[真实宿主试验](dot/pilot.md)分别报告。项目内部测试数不计作独立项目数。
+
 ## ChatGPT 对照组与评分
 
 Codex 使用[独立分组与用例](codex-cases.md)，共用下方结果模板。
