@@ -22,3 +22,11 @@ python -m router --help
 [个人自定义指令](custom-instructions/README.md) 独立保存 ChatGPT、Codex、计算机全局 AGENTS.md 和 dot 的版本、审计、回放及回滚方法，不进入项目执行包或频道发布。
 
 [技能渐进式披露设计与验收](docs/SKILL_DISCLOSURE.md) · [pstack 上游调查](docs/PSTACK.md)
+
+## 如何改进 Project Router
+
+| 要做的决定 | 查阅 |
+| --- | --- |
+| 两个方案各有代价，优先保留什么？ | [设计原则](docs/DESIGN_PRINCIPLES.md) |
+| 这项改动要改善哪个结果，哪些能力不能退化？ | [项目与子系统目标](docs/PROJECT_GOALS.md) |
+| 怎样用最小实验判断新想法是否值得采用？ | [实证研究方法](docs/EMPIRICAL_RESEARCH.md) |
