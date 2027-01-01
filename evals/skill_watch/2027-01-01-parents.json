@@ -1,0 +1,142 @@
+{
+  "observed_at": "2027-01-01",
+  "schema_version": 1,
+  "sources": {
+    "gh-1061953414": {
+      "archived": false,
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "files": {
+        "skills/doc-coauthoring/LICENSE.txt": "NOT_FOUND",
+        "skills/doc-coauthoring/SKILL.md": "a5a69839ef4a161131d80b6daef10037a9686f4a",
+        "skills/frontend-design/LICENSE.txt": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+        "skills/frontend-design/SKILL.md": "a5333457c414d20d625f307df945842c0952ecc3",
+        "skills/webapp-testing/LICENSE.txt": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "skills/webapp-testing/SKILL.md": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+        "skills/webapp-testing/examples/console_logging.py": "9329b5e232ed53d944bfe95e750070117d31b9ab",
+        "skills/webapp-testing/examples/element_discovery.py": "917ba72f52421a1b324f93ae8e38af72010a87b9",
+        "skills/webapp-testing/examples/static_html_automation.py": "90bbedcc08cdb345c74fb938ebad02c0baf56603",
+        "skills/webapp-testing/scripts/with_server.py": "431f2eba16b268b7f3e2ae4daae9db41c0289b6d"
+      },
+      "id": 1061953414,
+      "repository": "anthropics/skills"
+    },
+    "gh-1073224795": {
+      "archived": false,
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "files": {
+        "LICENSE": "abf0390320aa14406af7a520b9b0739fdda9bf08",
+        "skills/systematic-debugging/SKILL.md": "62fc752aaef59a8bbed5d305f4cadc60f8ae07ed",
+        "skills/systematic-debugging/condition-based-waiting.md": "70994f777c586f7d4c43033aac34c7cf0da6688b",
+        "skills/systematic-debugging/defense-in-depth.md": "e2483354dc2b62478a2624e34ca18bc0efe887b2",
+        "skills/systematic-debugging/root-cause-tracing.md": "0e72e8f9566b7ef85e814633d1feacad9d0c5868",
+        "skills/test-driven-development/SKILL.md": "46838cc9e893c06259e3bdad0fc2425b36242f15",
+        "skills/verification-before-completion/SKILL.md": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc"
+      },
+      "id": 1073224795,
+      "repository": "obra/superpowers"
+    },
+    "gh-1136666433": {
+      "archived": false,
+      "commit": "897c4c2d4ba6af94e842382c0a1df9fea419e121",
+      "files": {
+        "LICENSE": "625297fb778f32eb39d3a5b97e3e3b611b7304d6",
+        "SKILL.md": "64965f62df71424f22830047a1914f0c228de207",
+        "skills/humanizer/SKILL.md": "64965f62df71424f22830047a1914f0c228de207",
+        "tests/edits.md": "8b3e4dc085db9fcec60666ea8658b8ec0466e70c"
+      },
+      "id": 1136666433,
+      "repository": "blader/humanizer"
+    },
+    "gh-1140229822": {
+      "archived": false,
+      "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+      "files": {
+        "pstack/LICENSE": "6b5400237fdf6545be0b8fae370d6f2fcff8fb25",
+        "pstack/skills/principle-encode-lessons-in-structure/SKILL.md": "4a96f77fe70e36cb030f9c5efa142f66877bf58a",
+        "pstack/skills/principle-make-operations-idempotent/SKILL.md": "7c61fe4b203bfae1de7db570af4c57fd0ba0a3d3",
+        "pstack/skills/principle-model-the-domain/SKILL.md": "88ba012f47bd51b2db0758c657610d56f871e1ba"
+      },
+      "id": 1140229822,
+      "repository": "cursor/plugins"
+    },
+    "gh-1148788086": {
+      "archived": false,
+      "commit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+      "files": {
+        "LICENSE": "f1dd2c09108dde1a5f56097cee8461b3ea834499",
+        "skills/engineering/code-review/SKILL.md": "fff8fcd6ef95b61c3d7deaa2b6d65b5be1a71ef5",
+        "skills/engineering/codebase-design/SKILL.md": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+        "skills/engineering/retro/SKILL.md": "9b22ff709f52cb435371bf75dfafca6fd4d1220d",
+        "skills/engineering/setup-matt-pocock-skills/SKILL.md": "13895e3e466d750c350a666ed24097c7ffd74bdd",
+        "skills/engineering/tdd/SKILL.md": "2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
+        "skills/engineering/tdd/mocking.md": "71cbfee674d93244ce81d1830b930ca9a69200bd",
+        "skills/engineering/tdd/tests.md": "7ab86479f925a1f9e8ba680af33cb3b12e015381",
+        "skills/engineering/to-spec/SKILL.md": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+        "skills/productivity/writing-for-agents/SKILL.md": "a37608daf6e835e767deecfb498facecaaba82ba"
+      },
+      "id": 1148788086,
+      "repository": "mattpocock/skills"
+    },
+    "gh-1220899692": {
+      "archived": false,
+      "commit": "f869e0a416b238f6a91a78d2f8f6c4136ebccc57",
+      "files": {
+        "LICENSE": "dedfb8b7880e51fe623fa5ea7e27c118eed4e2b9",
+        "skills/academic-research-suite/SKILL.md": "9dece31343a06f1f224aa712629224451b7bebdb",
+        "skills/academic-research-suite/ars/academic-paper-reviewer/WORKFLOW.md": "301283198873f183350b8485abb6d179f214c4db",
+        "skills/academic-research-suite/ars/academic-paper/WORKFLOW.md": "a3e55a929bfb099961a3e19368e1935fe3099dd4",
+        "skills/academic-research-suite/ars/academic-paper/references/anti_leakage_protocol.md": "ab4530aaa3c6df4cb4099f52908a67c87f610320",
+        "skills/academic-research-suite/ars/academic-pipeline/WORKFLOW.md": "8c89cee42ea1efa7d2a679e8c0e4ebb0043ba2ea",
+        "skills/academic-research-suite/ars/academic-pipeline/references/claim_verification_protocol.md": "3566fdd593df9246bb18b6adf3a37351f0b8e0bf",
+        "skills/academic-research-suite/ars/academic-pipeline/references/integrity_review_protocol.md": "81750ae6eca5534068fc1a8e84bebc797485b330",
+        "skills/academic-research-suite/ars/deep-research/WORKFLOW.md": "9e9f761d56b1478acef9802c079487b56f89421a",
+        "skills/academic-research-suite/ars/deep-research/agents/source_verification_agent.md": "41e4e1eb3c078f948fdd2198b1e1ff9e287bc95c",
+        "skills/academic-research-suite/ars/experiment-agent/WORKFLOW.md": "273abc29e4298a7cacf418537d935446b824e80c",
+        "skills/academic-research-suite/ars/shared/references/routing_core.md": "1ef2ddd5d812b8bd4b9d2a05ad647c84a65247b1",
+        "skills/academic-research-suite/ars/sr-screener/WORKFLOW.md": "e4339baed629ded68193469f6254bd2d01f35c7b",
+        "skills/academic-research-suite/ars/hooks/hooks.json": "6a5a316547e1323091455cb2877883b00a49be7d",
+        "skills/academic-research-suite/ars/scripts/announce-ars-loaded.sh": "be06247864f3ad66e7bf2e116778bfd5907f79d5"
+      },
+      "id": 1220899692,
+      "repository": "Imbad0202/academic-research-skills-codex"
+    },
+    "gh-1410124849": {
+      "archived": false,
+      "commit": "e9488296a44211c42701ff71705b7901470ec78f",
+      "files": {
+        "LICENSE": "aa20733917ffc919b6b04834e6a6e22909df7c76",
+        "SKILL.md": "0d8ec4a317fbe24c0846fa1bad75e378535cdbc2",
+        "kit/audit.mjs": "7fc329342210e9130f3dcdac2537cb9022c36e56",
+        "kit/gl.mjs": "2f3f0ae05021e9c7facf42e91d583c0998599367",
+        "kit/iso-kit.mjs": "248ee01cc00dfaeee9d693f49f63e32913f03115",
+        "kit/lathe.mjs": "b2fb74dfda69aa6296152d76ec70f314ce2955f1",
+        "kit/pdf-button.mjs": "NOT_FOUND",
+        "kit/tube.mjs": "94d1c84a7b7a1d1b1000de9ae3c84f53d093901a",
+        "kit/turn-audit.mjs": "8434d97676d0f0fc5538f23309b5b5635023856e",
+        "kit/turn-build.mjs": "70f2e2f3db70ee3d7c5664ab0674641f045bf11f",
+        "kit/turn.mjs": "c49fb4b6656b8456acf9e2998613a6d889cff5d7",
+        "references/3d.md": "e7cd7c69372ec1ee86cf04314233d536a38053ff",
+        "references/craft.md": "935fa6653cf0dab173055f8396a5a0ee73711e8c",
+        "references/kit.md": "fee710a6185cc2d9a67d68862a3f70d34e69b90f",
+        "references/motion.md": "2274ff6a232f197c32e2e9b77c5403db93deb3ea",
+        "references/print.md": "NOT_FOUND",
+        "references/publish.md": "c8675ef7f03e2860a28c87d8025d449efd49b6ad",
+        "references/react.md": "02bc04ead7b6d2dbe7b7318eac865614f9f85fe3",
+        "references/verify.md": "b2cdd2b77509d0557086f04e2cacfc349a029520",
+        "references/walkthrough.md": "058a88296f22cf0c7c98f898486d54624e288c0b",
+        "references/webgl.md": "e50eefe2af98e146cc4c027f884dbd380b9cf71e",
+        "scripts/capture.mjs": "715b644f657b4c6063ae20efff90f35d8cf58fa9",
+        "scripts/drive.mjs": "825e508407698fbe9e1b5017eb2ed619ce8072c9",
+        "scripts/inline-kit.mjs": "acabd3fd4c5a21d2c93761ed3565a54651ea36f6",
+        "scripts/lines.mjs": "c95e143d7d8f494adcc3c03880be6f29d2395ace",
+        "scripts/print-sheet.mjs": "NOT_FOUND",
+        "scripts/print.mjs": "NOT_FOUND",
+        "scripts/publish.mjs": "257c0f5295ac49d92e6a87816242ff1a38da8271",
+        "scripts/turn-bench.mjs": "cfe425a9c840221effafc45b6aff0cec69e01e60",
+        "scripts/turn-check.mjs": "a3a84bce961757ac3ee31ae65b0f219cb765b572"
+      },
+      "id": 1410124849,
+      "repository": "wheresryan22/anatomy"
+    }
+  }
+}

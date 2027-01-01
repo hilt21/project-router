@@ -85,6 +85,8 @@ entries:
       skills/academic-research-suite/ars/academic-paper/references/anti_leakage_protocol.md: ab4530aaa3c6df4cb4099f52908a67c87f610320
       skills/academic-research-suite/ars/academic-paper/WORKFLOW.md: e4cefd840ac1f4b7b87c454c481148e21158ce0e
       skills/academic-research-suite/ars/experiment-agent/WORKFLOW.md: 273abc29e4298a7cacf418537d935446b824e80c
+      skills/academic-research-suite/ars/hooks/hooks.json: 6a5a316547e1323091455cb2877883b00a49be7d
+      skills/academic-research-suite/ars/scripts/announce-ars-loaded.sh: 775994b15a3cf8638c05b378b84a58534ca0d501
       skills/academic-research-suite/ars/shared/references/routing_core.md: 8fc9d3c84aa5cb19294804611477b62989baa092
       skills/academic-research-suite/ars/academic-pipeline/WORKFLOW.md: fa845ad9f20ae473532571987ead7ad95641673f
       skills/academic-research-suite/ars/sr-screener/WORKFLOW.md: cbe3f3431606fca69048f16de0ca2fce47b16698

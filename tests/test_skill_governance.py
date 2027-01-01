@@ -73,7 +73,7 @@ class GovernanceTests(RepositoryTestCase):
             self.assertEqual([x["id"] for x in view["research_candidates"]], ["superpowers-verify"])
 
     def test_watch_cli_degraded_and_repeated(self):
-        path = "evals/skill_watch/2027-01-01.json"
+        path = "evals/skill_watch/2027-01-01-expanded.json"
         snapshot = self.root / path
         result = self.command("changes", str(snapshot), "--previous", str(snapshot))
         self.assertEqual(result["new_alerts"], [])
@@ -82,6 +82,14 @@ class GovernanceTests(RepositoryTestCase):
         data["sources"].pop("gh-1148788086")
         snapshot.write_text(json.dumps(data))
         self.assertEqual(self.command("changes", str(snapshot), code=2)["counts"]["unverified"], 3)
+
+    def test_invalid_snapshot_cannot_override_evidence(self):
+        sample = self.root / "evals/skill_watch/2027-01-01-expanded.json"
+        path = self.root / "invalid.json"
+        path.write_text(sample.read_text().replace('"archived": false', '"archived": true, "archived": false', 1))
+        self.assertIn("Repeated", self.command("changes", str(path), code=1)["error"])
+        path.write_text("null")
+        self.command("changes", str(sample), "--previous", str(path), code=1)
 
     def test_every_default_packet_independent_of_catalog(self):
         def packets():

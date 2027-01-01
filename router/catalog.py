@@ -332,8 +332,8 @@ def main(argv=None):
         elif args.command == "changes":
             _, entries = validate(root)
             records = skill_watch.inventory(root, entries["entries"])
-            current = json.loads(args.snapshot.read_text(encoding="utf-8"))
-            previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous else None
+            current = skill_watch.read_snapshot(args.snapshot)
+            previous = skill_watch.read_snapshot(args.previous) if args.previous else None
             result = skill_watch.compare(records, current, previous)
             links = catalog_links.checked_links(root, config(root), entries["entries"], registry(root))
             for record in result["records"]:

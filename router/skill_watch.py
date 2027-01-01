@@ -1,9 +1,23 @@
 """Compare observed GitHub file identities with the reviewed scope. No network or writes."""
+import json
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import PurePosixPath
 
 from .repository import REPOSITORY, SHA, load_json, load_yaml, require, safe_path
+
+
+def read_snapshot(path):
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            require(key not in obj, f"Repeated observation field: {key}")
+            obj[key] = value
+        return obj
+
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    require(isinstance(data, dict), "Expected a skill observation snapshot")
+    return data
 
 
 def _sha(value):
@@ -50,10 +64,10 @@ def inventory(root, entries):
     return records
 
 
-def _compare(row, observed):
+def _compare(row, observed, previous=None):
     if not isinstance(observed, dict) or "error" in observed:
         return "unverified", ["source-unavailable"], []
-    if observed.get("id") != int(row["source"][3:]):
+    if type(observed.get("id")) is not int or observed["id"] != int(row["source"][3:]):
         return "unverified", ["identity-mismatch"], []
     name = observed.get("repository")
     if not (isinstance(name, str) and REPOSITORY.fullmatch(name)
@@ -66,9 +80,19 @@ def _compare(row, observed):
                      else "renamed")
     if observed["archived"]:
         flags.append("archived")
+    # A commit fixes file identities. Missing evidence may be filled in, but
+    # two different known values for the same commit and path cannot both hold.
+    prior = {}
+    if previous and previous.get("commit") == observed["commit"]:
+        prior = previous["files"]
     for path, (role, old) in row["paths"].items():
         new = observed["files"].get(path)
-        if new == "NOT_FOUND":
+        before = prior.get(path)
+        if ((_sha(new) or new == "NOT_FOUND") and
+                ((observed["commit"] == row["reviewed"] and old != new) or
+                 ((_sha(before) or before == "NOT_FOUND") and before != new))):
+            reason = "conflicting-evidence"
+        elif new == "NOT_FOUND":
             reason = "unresolved" if old == new else "missing-or-moved"
         elif not _sha(new):
             reason, new = "unknown", None
@@ -77,7 +101,7 @@ def _compare(row, observed):
         else:
             reason = "appeared" if old == "NOT_FOUND" else "changed"
         changes.append(dict(path=path, role=role, reason=reason, reviewed_blob=old, observed_blob=new))
-    if any(c["reason"] == "unknown" for c in changes):
+    if any(c["reason"] in ("unknown", "conflicting-evidence") for c in changes):
         status = "unverified"
     elif flags or any(c["role"] == "license" or c["reason"] in ("missing-or-moved", "unresolved")
                       for c in changes):
@@ -91,6 +115,8 @@ def _compare(row, observed):
 
 def _instant(value):
     instant = datetime.fromisoformat(value)
+    require(instant.tzinfo is not None or value == instant.date().isoformat(),
+            "Observation timestamp needs a UTC offset or a calendar date")
     # Day-only receipts represent the beginning of that UTC day.
     return instant if instant.tzinfo else instant.replace(tzinfo=timezone.utc)
 
@@ -99,7 +125,8 @@ def compare(records, snapshot, previous=None):
     """Compute a view relative to reviewed pins, with alerts relative to the previous observation."""
     for obj in (snapshot, previous):
         if obj is not None:
-            require(obj.get("schema_version") == 1 and isinstance(obj.get("sources"), dict),
+            require(isinstance(obj, dict) and type(obj.get("schema_version")) is int
+                    and obj["schema_version"] == 1 and isinstance(obj.get("sources"), dict),
                     "Expected a skill observation snapshot")
             _instant(obj["observed_at"])
     if previous is not None:
@@ -108,7 +135,11 @@ def compare(records, snapshot, previous=None):
     for key, row in records.items():
         source = row["source"]
         observed = snapshot["sources"].get(source)
-        status, flags, changes = _compare(row, observed)
+        old = previous["sources"].get(source) if previous is not None else None
+        prior = _compare(row, old) if previous is not None else None
+        # A partial snapshot can still contain known values for individual paths.
+        usable = prior and (prior[0] != "unverified" or prior[2])
+        status, flags, changes = _compare(row, observed, old if usable else None)
         counts[status] += 1
         current = observed if isinstance(observed, dict) else {}
         record = dict(id=key, source=source, status=status, flags=flags, changes=changes,
@@ -118,8 +149,6 @@ def compare(records, snapshot, previous=None):
         if status == "no-delta-in-scope":
             continue
         if previous is not None:
-            old = previous["sources"].get(source)
-            prior = _compare(row, old)
             if status == "unverified" and prior[0] != "unverified":
                 record["previous_observation"] = dict(observed_at=previous["observed_at"],
                                                       repository=old["repository"], commit=old["commit"],
