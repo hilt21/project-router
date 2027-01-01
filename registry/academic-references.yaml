@@ -21,7 +21,11 @@ mechanisms:
     local_skill: build-literature-evidence
   - name: Claim and material provenance
     source_path: skills/academic-research-suite/ars/academic-pipeline/references/claim_verification_protocol.md
-    local_contract: workflows/academic-state.md
+    local_contract: templates/academic/claims.example.json
+    implementation_path: router/academic.py
+    historical_contract:
+      commit_sha: 4483122664cab095bfc9a9647169b3721abce5de
+      path: workflows/academic-state.md
   - name: Integrity checkpoints
     source_path: skills/academic-research-suite/ars/academic-pipeline/references/integrity_review_protocol.md
     local_skill: audit-publication-readiness

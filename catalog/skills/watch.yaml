@@ -1,0 +1,98 @@
+schema_version: 1
+entries:
+  matt-to-spec:
+    reviewed: 5beb35b040e3de97e54fa9e386d7e42d15c295c2
+    related:
+      skills/engineering/setup-matt-pocock-skills/SKILL.md: 293c25b75590119794af03b037ba4288054a32b3
+  matt-tdd:
+    reviewed: 5beb35b040e3de97e54fa9e386d7e42d15c295c2
+    related:
+      skills/engineering/tdd/tests.md: 7ab86479f925a1f9e8ba680af33cb3b12e015381
+      skills/engineering/tdd/mocking.md: 71cbfee674d93244ce81d1830b930ca9a69200bd
+      skills/engineering/code-review/SKILL.md: 373a4f26e6cfa3617778397945bb069d9cb184bc
+      skills/engineering/codebase-design/SKILL.md: 3f63c8146dd2604b419c929e9876b90c30d410e9
+  matt-retro:
+    reviewed: 5beb35b040e3de97e54fa9e386d7e42d15c295c2
+    related:
+      skills/productivity/writing-for-agents/SKILL.md: a37608daf6e835e767deecfb498facecaaba82ba
+  superpowers-verify:
+    reviewed: 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b
+  superpowers-debug:
+    reviewed: 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b
+    related:
+      skills/systematic-debugging/root-cause-tracing.md: 0e72e8f9566b7ef85e814633d1feacad9d0c5868
+      skills/systematic-debugging/condition-based-waiting.md: 70994f777c586f7d4c43033aac34c7cf0da6688b
+      skills/systematic-debugging/defense-in-depth.md: e2483354dc2b62478a2624e34ca18bc0efe887b2
+      skills/test-driven-development/SKILL.md: 46838cc9e893c06259e3bdad0fc2425b36242f15
+      skills/verification-before-completion/SKILL.md: 7d45333cc4a49c57a80df6c1fe2fa777a207afbc
+  anthropic-frontend:
+    reviewed: dbd4588f9e1033efb41dad4bef2f7947c8993d44
+  anthropic-webapp-testing:
+    reviewed: dbd4588f9e1033efb41dad4bef2f7947c8993d44
+    related:
+      skills/webapp-testing/scripts/with_server.py: 431f2eba16b268b7f3e2ae4daae9db41c0289b6d
+      skills/webapp-testing/examples/element_discovery.py: 917ba72f52421a1b324f93ae8e38af72010a87b9
+      skills/webapp-testing/examples/static_html_automation.py: 90bbedcc08cdb345c74fb938ebad02c0baf56603
+      skills/webapp-testing/examples/console_logging.py: 9329b5e232ed53d944bfe95e750070117d31b9ab
+  anthropic-doc-coauthoring:
+    reviewed: dbd4588f9e1033efb41dad4bef2f7947c8993d44
+    license:
+      skills/doc-coauthoring/LICENSE.txt: NOT_FOUND
+  humanizer:
+    reviewed: 8c307f367c91bd974002f10f2be2965d642c13df
+    related:
+      skills/humanizer/SKILL.md: NOT_FOUND
+      tests/edits.md: NOT_FOUND
+  anatomy:
+    reviewed: 1482e8469b0a9e0d8cc18ea2740a01423d29ae80
+    related:
+      kit/lathe.mjs: b2fb74dfda69aa6296152d76ec70f314ce2955f1
+      kit/tube.mjs: 94d1c84a7b7a1d1b1000de9ae3c84f53d093901a
+      kit/audit.mjs: 7fc329342210e9130f3dcdac2537cb9022c36e56
+      references/craft.md: 935fa6653cf0dab173055f8396a5a0ee73711e8c
+      references/motion.md: 2274ff6a232f197c32e2e9b77c5403db93deb3ea
+      scripts/capture.mjs: 715b644f657b4c6063ae20efff90f35d8cf58fa9
+      scripts/drive.mjs: 825e508407698fbe9e1b5017eb2ed619ce8072c9
+      scripts/lines.mjs: c95e143d7d8f494adcc3c03880be6f29d2395ace
+      references/verify.md: b2cdd2b77509d0557086f04e2cacfc349a029520
+      kit/iso-kit.mjs: 248ee01cc00dfaeee9d693f49f63e32913f03115
+      references/kit.md: fee710a6185cc2d9a67d68862a3f70d34e69b90f
+      kit/gl.mjs: 2f3f0ae05021e9c7facf42e91d583c0998599367
+      kit/turn.mjs: c49fb4b6656b8456acf9e2998613a6d889cff5d7
+      kit/turn-build.mjs: 70f2e2f3db70ee3d7c5664ab0674641f045bf11f
+      kit/turn-audit.mjs: 8434d97676d0f0fc5538f23309b5b5635023856e
+      references/3d.md: e7cd7c69372ec1ee86cf04314233d536a38053ff
+      scripts/inline-kit.mjs: acabd3fd4c5a21d2c93761ed3565a54651ea36f6
+      scripts/turn-check.mjs: a3a84bce961757ac3ee31ae65b0f219cb765b572
+      scripts/turn-bench.mjs: cfe425a9c840221effafc45b6aff0cec69e01e60
+      scripts/print.mjs: bc2c3558cccfdf80590e9d97dc31d04c9e250cec
+      scripts/print-sheet.mjs: 970fa670b3464931218697298d0ab642fba11d7c
+      references/print.md: ed403f13c3c5d249710fae3e380304fb0022d351
+      references/react.md: 02bc04ead7b6d2dbe7b7318eac865614f9f85fe3
+      references/webgl.md: e50eefe2af98e146cc4c027f884dbd380b9cf71e
+      kit/pdf-button.mjs: 9bf5cc77a2a197b70e412af440000aa36aee9002
+      references/walkthrough.md: 058a88296f22cf0c7c98f898486d54624e288c0b
+      references/publish.md: c8675ef7f03e2860a28c87d8025d449efd49b6ad
+      scripts/publish.mjs: 257c0f5295ac49d92e6a87816242ff1a38da8271
+  ars-research-reference:
+    reviewed: 8d6a1f856ee3da9d3a5e2b7f292b3dfe72b592c5
+    related:
+      skills/academic-research-suite/ars/deep-research/WORKFLOW.md: 6456a86da572d58ceaa7e1e172a34983449a2e1f
+      skills/academic-research-suite/ars/deep-research/agents/source_verification_agent.md: 7df6b41395382a0bde89ef16de8515094147c29a
+      skills/academic-research-suite/ars/academic-pipeline/references/claim_verification_protocol.md: ffffc4d2b6e26e32699c426247bd2016a2c7a73b
+      skills/academic-research-suite/ars/academic-pipeline/references/integrity_review_protocol.md: 81750ae6eca5534068fc1a8e84bebc797485b330
+      skills/academic-research-suite/ars/academic-paper-reviewer/WORKFLOW.md: c277a392721272688a5ba1133b5428e7df66a349
+      skills/academic-research-suite/ars/academic-paper/references/anti_leakage_protocol.md: ab4530aaa3c6df4cb4099f52908a67c87f610320
+      skills/academic-research-suite/ars/academic-paper/WORKFLOW.md: e4cefd840ac1f4b7b87c454c481148e21158ce0e
+      skills/academic-research-suite/ars/experiment-agent/WORKFLOW.md: 273abc29e4298a7cacf418537d935446b824e80c
+      skills/academic-research-suite/ars/shared/references/routing_core.md: 8fc9d3c84aa5cb19294804611477b62989baa092
+      skills/academic-research-suite/ars/academic-pipeline/WORKFLOW.md: fa845ad9f20ae473532571987ead7ad95641673f
+      skills/academic-research-suite/ars/sr-screener/WORKFLOW.md: cbe3f3431606fca69048f16de0ca2fce47b16698
+    license:
+      LICENSE: dedfb8b7880e51fe623fa5ea7e27c118eed4e2b9
+  pstack-domain:
+    reviewed: af458a9b16b38f5777f6961c27cd628910380dfa
+  pstack-idempotency:
+    reviewed: af458a9b16b38f5777f6961c27cd628910380dfa
+  pstack-structure:
+    reviewed: af458a9b16b38f5777f6961c27cd628910380dfa

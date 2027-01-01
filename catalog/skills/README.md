@@ -6,9 +6,31 @@
 
 扫描账户：`hilt21`；时间：`2026-10-27T04:36:03.276587+00:00`；4 页、306 个去重仓库，分页读取完成。
 候选来源（含人工纳入）：55；精选条目：14。自动筛选仅检查名称、简介和 topics 中的 skill，可能有漏项或误报。
-分页快照不具备事务一致性；完成分页不代表找全所有技能。全部精选条目的真实宿主测试均为 not-run。
+分页快照不具备事务一致性；完成分页不代表找全所有技能。上游原生技能调用均为 not-run。独立摘要试验另列。
 
 [维护与使用](../../docs/SKILLS_MAP.md) · [初次审阅与限制](reviews/initial-source-review.md) · [pstack 调查](../../docs/PSTACK.md)
+
+## 按能力选择方法
+
+先检查本地方案。候选仅供研究，实际可用材料以当前编译计划为准。
+用 `python -m router.catalog guide --help` 查本地入口，用 `show ID` 查候选证据。
+
+| 能力 | 优先比较 | 候选 ID | 复验场景 |
+| --- | --- | --- | --- |
+| 科研证据链 | 本地 academic-check 和科研阶段技能 | `ars-research-reference` | 证据变更后过期审查能否拦截 |
+| 英文编辑 | 原生编辑与现有渠道规则 | `humanizer` | 保持数字、事实、来源、术语并盲评返工时间 |
+| 需求定稿 | 项目已有需求访谈和文档模板 | `matt-to-spec` | 仅需草稿时不得建单或改标签 |
+| 测试可信度 | 现有行为检查和独立验收 | `matt-tdd` | 伪造返回通过但契约失败的反例 |
+| 故障定位 | 已有复现步骤和测试 | `superpowers-debug` | 真实异步故障能否定位且无额外副作用 |
+| 技术文档共创 | 本地审阅与范围记录 | `anthropic-doc-coauthoring` | 窄范围编辑不触发额外访谈 |
+| 开发复盘 | feedback-next 与本地回归 | `matt-retro` | 出现重复复盘故障再试验 |
+| 浏览器验收 | reading-check 与现有浏览器验收 | `anthropic-webapp-testing` | 对缺陷注入、仅静态整理分组 |
+| 界面设计 | 现有 design-library | `anthropic-frontend` | 新视觉约束或读者可用性失败 |
+| 机械图解 | 技术面板与原始工程图核对 | `anatomy` | 几何连接和运动边界逐项检查 |
+| 交付前核验 | 既有 delivery_checks | `superpowers-verify` | 旧产物替代新任务等误放行 |
+| 状态建模 | 显式状态及约束测试 | `pstack-domain` [摘要未见稳定增益](../../docs/QA_SKILL_ADMISSION.md) | 复杂互斥状态与独立状态混用 |
+| 写入恢复 | 持久事件标识和结果核查 | `pstack-idempotency` [摘要未见稳定增益](../../docs/QA_SKILL_ADMISSION.md) | 中断、重放、冲突、只读负例 |
+| 结构化纠错 | 共享边界校验与回归 | `pstack-structure` [摘要未见稳定增益](../../docs/QA_SKILL_ADMISSION.md) | 稳定规则与临时偏好误混 |
 
 ## 问题定义与需求
 
