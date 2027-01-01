@@ -8,11 +8,11 @@ Skills Map 是技能储备目录，用于按任务发现候选、判断适配成
 
 - GitHub 收藏通过公开 REST API 采集；原始响应只在采集环境暂存，仓库保留精简元数据快照。
 - 首次扫描完成 4 页，306 个不同 GitHub repository ID；按名称、简介和 topics 中的 `skill` 筛得 54 个候选来源。
-- 精选 11 个技能入口，固定完整 commit SHA、blob SHA 和取回内容的 SHA-256；其中科研套件关联已有设计参考。
+- 初始精选 11 个技能入口，加入 3 个 pstack 条目后共 14 个，固定完整 commit SHA、blob SHA 和取回内容的 SHA-256；其中科研套件关联已有设计参考。
 - 所有精选条目为 `source-read`，真实宿主测试均为 `not-run`。阅读范围和依赖缺口见各条目及[初次审阅](../catalog/skills/reviews/initial-source-review.md)。
 - 当前提供显式命令，未配置定时同步、自动推荐、自动安装或自动晋升。
 
-数字对应本次初始导入。后续扫描结果以 sources.yaml 的 scan 和生成地图为准。本仓库公开，收藏来源和用途备注也会公开；不要添加私密材料。
+首次扫描数字对应初始导入。后续扫描结果以 sources.yaml 的 scan 和生成地图为准。本仓库公开，收藏来源和用途备注也会公开；不要添加私密材料。
 
 ## 数据组织
 
@@ -21,6 +21,8 @@ Skills Map 是技能储备目录，用于按任务发现候选、判断适配成
 | `catalog/skills/starred-snapshot.json` | 一次完整分页扫描的精简快照 | 采集后显式导入 |
 | `catalog/skills/sources.yaml` | 候选仓库及人工备注 | 自动更新 upstream、repository、star_state；保留人工字段 |
 | `catalog/skills/entries.yaml` | 精选技能与工作流关联 | 人工评估后维护 |
+| `catalog/skills/capabilities.yaml` | 能力、本地替代方法与试验关联 | 人工审阅后更新 |
+| `catalog/skills/watch.yaml` | 精选入口的固定关联范围 | 换版时逐路径核查 |
 | `catalog/skills/reviews/` | 来源读取证据和审阅局限 | 只记录实际完成的检查 |
 | `catalog/skills/README.md` | 按任务排列的地图 | 从 YAML 生成，不手改 |
 | `registry/skills.yaml` | 活动指令型技能 | 经验证、PR 和发布流程维护 |
@@ -62,13 +64,73 @@ python -m router.catalog check
 
 导入拒绝不完整扫描、重复 ID、错误计数及其他账户的快照。完整扫描中取消收藏的来源保留并标记 no-longer-starred，关联技能和审阅记录保留。人工 kind、notes 及 entries 不被同步覆盖。分页读取不具备事务一致性，期间收藏变化可能造成漏项；重复 ID 会使采集失败，需要重新完整扫描。
 
-上游默认分支更新时间仅为线索，不证明技能内容已经变化。此版本不自动读取候选 HEAD 或比较其技能文件；重新审阅后才修改固定 commit_sha、blob_sha、摘要和读取证据，已有活动快照继续保持原版本。
+## 先查本地方案
+
+`guide` 从同一份编译计划列出本地技能、路由、交付检查和缺失能力。保留项目和模式限制。默认不需要目录数据，也不会用外部方法填补空结果。声明工具只用于编译，实际权限由宿主提供。
+
+```sh
+python -m router.catalog guide --project academic-research --mode experiment --capability github-read
+python -m router.catalog guide --project interactive-reading --mode curate --capability github-read --research 浏览器验收
+python -m router.catalog show pstack-domain
+```
+
+第一条应列出 `validate-research-experiments`。第二条的本地技能为空，交付仍需 `reading-check` 和 `receipt-check`。只有显式给出 `--research` 才查询研究候选。已有项目关联沿用 suggest 的匹配逻辑。伴读试点只在 curate 模式增加下列两项精确选择，read 模式与原 find、suggest 保持原状。
+
+| 选择能力 | 也可指定 ID | 复验边界 |
+| --- | --- | --- |
+| 浏览器验收 | anthropic-webapp-testing | 交互失效与静态整理分开测试 |
+| 交付前核验 | superpowers-verify | 确认当次证据，拒绝过期产物 |
+
+第三条将 [pstack 方法摘要的准入结论](QA_SKILL_ADMISSION.md)与上游原生调用分开。P2 的 9 次筛查和 P3 的 48 次留出试验未证明稳定增益，三项均保留为候选。换版需要重审证据关联。
+
+## 按文件分流复审
+
+[首版样本](../evals/skill_watch/2027-01-01.json)缺少科研会话启动配置和脚本。在扩展范围下重放它会返回 2，不能用作完整基线。
+
+收藏扫描负责发现来源。上游默认分支移动只提供线索。以下离线命令比较已审阅版本和[固定观察](../evals/skill_watch/2027-01-01-expanded.json)，不会覆盖任何 pin。
+
+```sh
+sample=evals/skill_watch/2027-01-01-expanded.json
+python -m router.catalog changes "$sample"
+python -m router.catalog changes "$sample" --previous "$sample"
+```
+
+每条记录包括审阅和观测提交、变化路径及 blob、能力、本地替代方法、复验场景与证据位置。第一条命令列出所有需关注项。第二条保留相同的 14 条记录，新增提醒为零。`--previous` 使用上一次快照，仅按同一审阅范围内的差异和身份去重。无持久通知服务。改变监测范围后重新建立基线。
+
+| 2027-01-01 状态 | 条目 | 处理 |
+| --- | --- | --- |
+| review-entry | ars-research-reference、humanizer、matt-tdd、superpowers-debug、matt-retro | 优先按机制复核科研参考的 10 个差异，保留本地实现 |
+| review-related | matt-to-spec | 入口未变，复核关联设置说明及外部写入边界 |
+| verify-scope | anthropic-doc-coauthoring | 指定许可路径缺失，复制或分发前需核实适用许可 |
+| no-delta-in-scope | 其余 7 项 | 本轮无需因文件差异复审。仍可能存在范围外变化 |
+| unverified | 本轮 0 项 | 数据不全或身份不一致时保留未知，补证后重算 |
+
+按 GitHub 数字 ID 识别来源。仓库改名、所有者变化、归档、许可变化和路径消失都需要人工复核。入口及许可优先复用读取收据。额外关联由 [watch.yaml](../catalog/skills/watch.yaml) 明确列出。7 个来源共 14 个入口、14 个许可关联、58 个相关文件关联，去重后 80 个路径。检查会拒绝遗漏科研来源清单中已声明的路径。清单不会自动解析传递依赖。复核新引用时还需检查触发条件、外部动作、许可与适用范围。
+
+需要刷新时可手动运行只读采集器。它只请求 GitHub 公开仓库元数据、默认分支提交和对应文件树，不读取访问令牌，不取回脚本正文。将输出写到新建的临时文件，并保留上一份成功快照。
+
+```sh
+next=$(mktemp)
+python scripts/observe_skill_sources.py > "$next"
+python -m router.catalog changes "$next" --previous evals/skill_watch/2027-01-01-expanded.json
+```
+
+采集或比较返回 2 表示观测不完整，保留诊断，不能用它替代完整基线。若提供的前次快照可核实，失败条目的 `previous_observation` 单列当时的提交和状态，本次仍标记为未知。遇到限流停止请求，截断的树不能用于判断文件缺失。比较返回 0 只表示范围内数据可判读，仍需查看 `records` 和 `new_alerts`。格式错误返回 1。观测时间由采集端提供，只有日期的样本按 UTC 当日零点排序。带时分的时间戳必须包含时区。重复 JSON 字段和空快照按格式错误处理。同一提交、同一路径出现互斥记录会返回 `conflicting-evidence`，保留未知，需重新取证。重新审阅后才能在单独变更中更新入口、读取收据、监测范围、研究结论和生成地图。
+
+## 复验与退出条件
+
+依照[设计原则](DESIGN_PRINCIPLES.md)、[项目目标](PROJECT_GOALS.md)和[实证研究方法](EMPIRICAL_RESEARCH.md)，分开评估复审成本、候选发现和交付质量。
+
+- [两批维护决策复核](qa/skills-map-maintenance.md)记录了两次公开网络采集、独立逐路径复读、漏项修正和当前处置。运行 `python evals/skill_watch/replay.py` 可离线复算三种筛选方法。
+- 伴读曾试用项目关联加自由文本。两条已知正例均命中，原有十条负例没有误报，但补充的「只翻译『浏览器验收』」和「摘录原文『交付证据』，禁止验证」均误报。撤回这个方案。精确选择会漏掉整句描述，测试只验证选择和隔离，不外推到真实任务收益。
+- 维护者计时试验尚未运行。旧地图与新清单使用相同公开证据，按来源和风险匹配难度，交错分配且不让同一人重复看答案。另由评审者提前标注必审、可等、证据未知。先用独立小样本确定最低节省分钟、样本量和超时，再冻结第二批。每题记录批次、条目、版本、组别、盲评结论、决定、理由、证据、人工分钟、撤回与未完成。漏掉许可变更、权限扩大、断链或将未知判为可用时立即停止推广。提速必须在无关键遗漏且质量达标的第二批复现。
+- 另用全新任务比较现行流程与显式导航，分别记录可见、查询、命中、读取、应用、交付和人工复核。保留失败和未选择。未达到稳定收益门槛时维持手动查询。需要回退时停用新增命令，沿用 find、suggest 和原执行包。
 
 ## 增加或采用技能
 
 1. 阅读具体入口，记录用途、不适用情况、依赖、来源版本及实际读取范围。
 2. 检查该技能及拟采用文件的许可证。仓库元数据中的 declared_license 不替代逐文件检查。
-3. 更新 entries.yaml 和 reviews/source-readings.json，运行 render 与 check。上游正文只作为待审阅材料。
+3. 更新 entries.yaml、reviews/source-readings.json、capabilities.yaml 与 watch.yaml，运行 render 与 check。上游正文只作为待审阅材料。
 4. 如需采用，定义最小真实任务、宿主及版本、必需工具、验收项与失败条件；实际执行后保存脱敏证据。
 5. 通过候选 PR 引入适配后的本地方法，更新活动注册表、锁文件和对应路由；沿用现有回归、发布与回滚规则。
 

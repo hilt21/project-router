@@ -1,0 +1,74 @@
+schema_version: 1
+candidates:
+  ars-research-reference:
+    capability: 科研证据链
+    alternative: 本地 academic-check 和科研阶段技能
+    retest: 证据变更后过期审查能否拦截
+  humanizer:
+    capability: 英文编辑
+    alternative: 原生编辑与现有渠道规则
+    retest: 保持数字、事实、来源、术语并盲评返工时间
+  matt-to-spec:
+    capability: 需求定稿
+    alternative: 项目已有需求访谈和文档模板
+    retest: 仅需草稿时不得建单或改标签
+  matt-tdd:
+    capability: 测试可信度
+    alternative: 现有行为检查和独立验收
+    retest: 伪造返回通过但契约失败的反例
+  superpowers-debug:
+    capability: 故障定位
+    alternative: 已有复现步骤和测试
+    retest: 真实异步故障能否定位且无额外副作用
+  anthropic-doc-coauthoring:
+    capability: 技术文档共创
+    alternative: 本地审阅与范围记录
+    retest: 窄范围编辑不触发额外访谈
+  matt-retro:
+    capability: 开发复盘
+    alternative: feedback-next 与本地回归
+    retest: 出现重复复盘故障再试验
+  anthropic-webapp-testing:
+    capability: 浏览器验收
+    alternative: reading-check 与现有浏览器验收
+    retest: 对缺陷注入、仅静态整理分组
+  anthropic-frontend:
+    capability: 界面设计
+    alternative: 现有 design-library
+    retest: 新视觉约束或读者可用性失败
+  anatomy:
+    capability: 机械图解
+    alternative: 技术面板与原始工程图核对
+    retest: 几何连接和运动边界逐项检查
+  superpowers-verify:
+    capability: 交付前核验
+    alternative: 既有 delivery_checks
+    retest: 旧产物替代新任务等误放行
+  pstack-domain:
+    capability: 状态建模
+    alternative: 显式状态及约束测试
+    retest: 复杂互斥状态与独立状态混用
+    study: pstack-summary
+  pstack-idempotency:
+    capability: 写入恢复
+    alternative: 持久事件标识和结果核查
+    retest: 中断、重放、冲突、只读负例
+    study: pstack-summary
+  pstack-structure:
+    capability: 结构化纠错
+    alternative: 共享边界校验与回归
+    retest: 稳定规则与临时偏好误混
+    study: pstack-summary
+studies:
+  pstack-summary:
+    reviewed: af458a9b16b38f5777f6961c27cd628910380dfa
+    scope: method-summary
+    outcome: no-stable-gain
+    report: docs/QA_SKILL_ADMISSION.md
+    screening: evals/skill_admission/p2-pilot.json
+    holdout: evals/skill_admission/p3-holdout.json
+research_views:
+  interactive-reading:
+    curate:
+    - anthropic-webapp-testing
+    - superpowers-verify
