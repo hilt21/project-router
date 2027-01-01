@@ -62,6 +62,15 @@ class WatchTests(unittest.TestCase):
         del self.current["sources"][self.source]
         self.assertEqual(compare(self.records, self.current)["status"], "partial")
 
+    def test_previous_evidence_cannot_mask_outage(self):
+        self.current["sources"][self.source] = {"error": "HTTP 503"}
+        row = self.result()
+        self.assertEqual(row["status"], "unverified")
+        self.assertIsNone(row["observed"])
+        self.assertEqual(row["previous_observation"]["commit"], self.repo["commit"])
+        self.assertEqual(row["previous_observation"]["status"], "review-related")
+        self.assertEqual(compare(self.records, self.current, self.current)["new_alerts"], [])
+
     def test_license_and_chronology(self):
         self.repo["files"]["LICENSE"] = "3" * 40
         self.assertEqual(self.result()["status"], "verify-scope")

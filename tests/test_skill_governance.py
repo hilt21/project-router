@@ -22,6 +22,10 @@ class GovernanceTests(RepositoryTestCase):
         (self.root / "templates/academic/claims.example.json").unlink()
         self.assertIn("claims.example", self.command("check", code=1)["error"])
 
+    def test_provenance_coverage(self):
+        self.edit("registry/academic-references.yaml", "source_verification_agent.md", "other_agent.md")
+        self.assertIn("Unwatched provenance path", self.command("check", code=1)["error"])
+
     def test_missing_trial_fails(self):
         (self.root / "evals/skill_admission/p3-holdout.json").unlink()
         self.assertIn("p3-holdout", self.command("check", code=1)["error"])

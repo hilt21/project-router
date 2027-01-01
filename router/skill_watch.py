@@ -36,6 +36,15 @@ def inventory(root, entries):
                 require(path not in paths and str(PurePosixPath(path)) == path and
                         (_sha(pin) or pin == "NOT_FOUND"), f"Invalid watch path or pin: {key}/{path}")
                 paths[path] = (role, pin)
+        if entry.get("provenance"):
+            origin = load_yaml(root, entry["provenance"])
+            require(origin["source"]["repository"] == receipt["repository"]
+                    and origin["source"]["commit_sha"] == entry["commit_sha"],
+                    f"Different provenance baseline: {key}")
+            for item in origin["mechanisms"]:
+                path = item["source_path"]
+                require(path in paths and _sha(paths[path][1]),
+                        f"Unwatched provenance path: {key}/{path}")
         records[key] = dict(source=entry["source"], repository=receipt["repository"],
                             reviewed=entry["commit_sha"], paths=paths)
     return records
@@ -110,8 +119,13 @@ def compare(records, snapshot, previous=None):
             continue
         if previous is not None:
             old = previous["sources"].get(source)
-            if (isinstance(old, dict) and _compare(row, old) == (status, flags, changes)
-                    and old.get("repository") == record["observed_repository"]):
+            prior = _compare(row, old)
+            if status == "unverified" and prior[0] != "unverified":
+                record["previous_observation"] = dict(observed_at=previous["observed_at"],
+                                                      repository=old["repository"], commit=old["commit"],
+                                                      status=prior[0])
+            if (prior == (status, flags, changes)
+                    and (old.get("repository") if isinstance(old, dict) else None) == record["observed_repository"]):
                 continue
         alerts.append(key)
     return dict(schema_version=1, observed_at=snapshot["observed_at"], activation="none",
